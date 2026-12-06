@@ -16,6 +16,7 @@ import {
 import { ConnectionStatusStore } from "./connection-status";
 import { matchMdnsResult } from "./mdns-match";
 import { describeFeatureState, isFeatureWritableNow } from "./feature-state";
+import { planCapabilitySync } from "./capability-sync";
 
 // Gentle on purpose: an appliance that refuses us (other controller, wrong key)
 // shouldn't be hammered.
@@ -674,21 +675,17 @@ export class ApplianceDevice extends Homey.Device {
   private async syncCapabilities(): Promise<void> {
     const declared = new Set<string>(this.driver.manifest.capabilities ?? []);
 
-    const usableCapabilities = new Set<string>();
-    for (const [featureName, entry] of Object.entries(CAPABILITY_MAP)) {
-      if (this.findFeature(featureName, this.capabilitySyncFeatures) != null) {
-        usableCapabilities.add(entry.capability);
-      }
+    const plan = planCapabilitySync(
+      Object.fromEntries(Object.entries(CAPABILITY_MAP).map(([name, entry]) => [name, entry.capability])),
+      new Set(Object.values(this.capabilitySyncFeatures).map((feature) => feature.name)),
+      declared,
+      new Set(this.getCapabilities()),
+    );
+    for (const capability of plan.add) {
+      await this.addCapability(capability).catch(this.error);
     }
-    for (const capability of new Set(Object.values(CAPABILITY_MAP).map((e) => e.capability))) {
-      if (!declared.has(capability)) continue;
-      const usable = usableCapabilities.has(capability);
-      const has = this.hasCapability(capability);
-      if (usable && !has) {
-        await this.addCapability(capability).catch(this.error);
-      } else if (!usable && has) {
-        await this.removeCapability(capability).catch(this.error);
-      }
+    for (const capability of plan.remove) {
+      await this.removeCapability(capability).catch(this.error);
     }
 
     for (const [derived, source] of Object.entries(DERIVED_CAPABILITIES)) {

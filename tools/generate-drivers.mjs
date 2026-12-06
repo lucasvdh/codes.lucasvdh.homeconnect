@@ -953,7 +953,26 @@ function applyDe(node) {
   }
 }
 
+// The most used card per kind and appliance, shown first in the Flow editor.
+const HIGHLIGHTED = new Set([
+  "oven_program_finished", "oven_preheat_finished", "oven_is_running", "oven_start_program",
+  "dishwasher_program_finished", "dishwasher_rinse_aid_low", "dishwasher_is_running",
+  "dishwasher_door_is_open", "dishwasher_start_program",
+  "washer_program_finished", "washer_idos_low", "washer_is_running", "washer_start_program",
+  "dryer_program_finished", "dryer_is_running", "dryer_start_program",
+  "hood_grease_filter_saturated", "hood_is_running", "hood_set_venting_level",
+  "coffeemaker_bean_container_empty", "coffeemaker_water_tank_empty", "coffeemaker_is_running",
+  "coffeemaker_make_beverage",
+]);
+
+const highlight = (card) => {
+  if (!HIGHLIGHTED.has(card.id)) return card;
+  const { id, ...rest } = card;
+  return { id, highlight: true, ...rest };
+};
+
 function writeFlow(p, flow) {
+  for (const kind of Object.keys(flow)) flow[kind] = flow[kind].map(highlight);
   applyDe(flow);
   writeJson(p, flow);
 }

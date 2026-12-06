@@ -18,7 +18,7 @@ import { matchMdnsResult } from "./mdns-match";
 import { describeFeatureState, isFeatureWritableNow } from "./feature-state";
 import { AlertKind, AppFlowCards } from "./app-flow";
 import { ReachabilityReporter } from "./reachability";
-import { planCapabilitySync } from "./capability-sync";
+import { featureForCapability, planCapabilitySync } from "./capability-sync";
 import {
   Decoder,
   Encoder,
@@ -486,6 +486,9 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
   },
 };
 
+const capabilityByFeature = (): Record<string, string> =>
+  Object.fromEntries(Object.entries(CAPABILITY_MAP).map(([name, entry]) => [name, entry.capability]));
+
 // Numeric copies of enum options, for Flow comparisons like "spin speed > 1000 rpm".
 const NUMERIC_MIRRORS: Record<string, string> = {
   homeconnect_spin_speed: "homeconnect_spin_speed_rpm",
@@ -612,7 +615,7 @@ export class ApplianceDevice extends Homey.Device {
     const declared = new Set<string>(this.driver.manifest.capabilities ?? []);
 
     const plan = planCapabilitySync(
-      Object.fromEntries(Object.entries(CAPABILITY_MAP).map(([name, entry]) => [name, entry.capability])),
+      capabilityByFeature(),
       new Set(Object.values(this.capabilitySyncFeatures).map((feature) => feature.name)),
       declared,
       new Set(this.getCapabilities()),
@@ -657,11 +660,14 @@ export class ApplianceDevice extends Homey.Device {
   }
 
   private registerWritableCapabilities(): void {
-    for (const [featureName, entry] of Object.entries(CAPABILITY_MAP)) {
-      if (!entry.encode) continue;
-      if (!this.hasCapability(entry.capability)) continue;
-      this.registerCapabilityListener(entry.capability, async (value: unknown) => {
-        await this.setMappedCapabilityValue(entry.capability, value);
+    const writable = new Set(
+      Object.values(CAPABILITY_MAP)
+        .filter((entry) => entry.encode && this.hasCapability(entry.capability))
+        .map((entry) => entry.capability),
+    );
+    for (const capability of writable) {
+      this.registerCapabilityListener(capability, async (value: unknown) => {
+        await this.setMappedCapabilityValue(capability, value);
       });
     }
   }
@@ -1106,11 +1112,15 @@ export class ApplianceDevice extends Homey.Device {
 
   // Doesn't set the capability: the appliance reports the new value itself.
   async setMappedCapabilityValue(capability: string, value: unknown): Promise<void> {
-    const row = Object.entries(CAPABILITY_MAP).find(([, entry]) => entry.capability === capability);
-    if (!row) {
+    const featureName = featureForCapability(
+      capabilityByFeature(),
+      capability,
+      new Set(Object.values(this.config.features ?? {}).map((feature) => feature.name)),
+    );
+    const entry = featureName ? CAPABILITY_MAP[featureName] : undefined;
+    if (!featureName || !entry) {
       throw new Error(this.homey.__("device.error.feature_not_supported"));
     }
-    const [featureName, entry] = row;
     if (!entry.encode) {
       throw new Error(this.homey.__("device.error.feature_not_supported"));
     }

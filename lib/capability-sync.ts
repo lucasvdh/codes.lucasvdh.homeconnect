@@ -23,3 +23,13 @@ export function planCapabilitySync(
   }
   return plan;
 }
+
+// The feature to write a capability through: the alias the appliance has, else the first one.
+export function featureForCapability(
+  capabilityByFeature: Record<string, string>,
+  capability: string,
+  presentFeatures: ReadonlySet<string>,
+): string | undefined {
+  const names = Object.keys(capabilityByFeature).filter((name) => capabilityByFeature[name] === capability);
+  return names.find((name) => presentFeatures.has(name)) ?? names[0];
+}

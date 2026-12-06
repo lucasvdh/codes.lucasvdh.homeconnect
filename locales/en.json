@@ -107,7 +107,8 @@
     "type_FridgeFreezer": "Fridge freezer",
     "type_Refrigerator": "Fridge",
     "type_Freezer": "Freezer",
-    "type_CookProcessor": "Cook processor"
+    "type_CookProcessor": "Cook processor",
+    "type_WarmingDrawer": "Warming drawer"
   },
   "alert": {
     "AquaStopOccured": "Aqua-Stop triggered",

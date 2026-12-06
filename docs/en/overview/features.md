@@ -68,6 +68,26 @@ Strength, fill quantity, cup warmer and drink counter. Actions to make a drink w
 Coffee machine support is new and built from the Home Connect documentation. Please report how it works for your model.
 {% endhint %}
 
+## Warming drawer
+
+Programs such as keep warm, plates, cups, dough proving and slow cooking, with the drawer temperature, door, progress and remaining time. Start a program with a temperature and duration, or set the target temperature of the running program. Triggers for preheating finished and the operating time limit, and a condition for the temperature.
+
+{% hint style="info" %}
+Warming drawer support is new and built from one tester's appliance data. Please report how it works for your model.
+{% endhint %}
+
+## Fridge and freezer
+
+One driver for fridges, freezers and combinations. The target temperature per compartment (adjustable within the appliance's own range), the fridge and freezer doors, super cooling, super freezing, eco mode and vacation mode. Triggers for a door opened or closed, a door left open, a temperature alarm and the water filter. Conditions for an open door, super mode and vacation mode, and actions to set the temperature and the modes.
+
+Fridges don't report the temperature inside over the local connection, only the temperature they are set to.
+
+A typical Flow: when you leave on holiday, switch on vacation mode.
+
+{% hint style="info" %}
+Fridge support is new and built from other projects that use the same local protocol, not from a tester's appliance. Please report how it works for your model.
+{% endhint %}
+
 ## Not supported yet
 
-Fridges, freezers and other appliance types don't have a driver yet. They show as **Not supported yet** in the app settings.
+Wine coolers and other appliance types don't have a driver yet. They show as **Not supported yet** in the app settings.

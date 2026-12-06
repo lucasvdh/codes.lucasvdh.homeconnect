@@ -4,6 +4,7 @@ import Homey from "homey";
 
 import { DeviceConfig } from "./types";
 import { ApplianceDevice, EventSpec } from "./appliance-device";
+import { withCommonEvents } from "./common-events";
 
 // Keys come from the settings page, so pairing only lists the imported appliances of this type.
 // Flow card ids carry a per-driver prefix because Homey card ids are unique app-wide.
@@ -56,7 +57,7 @@ export abstract class ApplianceDriver extends Homey.Driver {
   }
 
   getEventMap(): Record<string, EventSpec> {
-    return this.eventMap();
+    return withCommonEvents(this.eventMap());
   }
 
   private registerStandardTriggers(): void {

@@ -387,6 +387,8 @@ const NOUNS = {
   hood: { en: "hood", nl: "afzuigkap", de: "an der Dunstabzugshaube" },
   hob: { en: "hob", nl: "kookplaat", de: "am Kochfeld" },
   coffeemaker: { en: "coffee machine", nl: "koffiemachine", de: "am Kaffeevollautomaten" },
+  warmingdrawer: { en: "warming drawer", nl: "warmhoudlade", de: "an der Wärmeschublade" },
+  fridge: { en: "fridge", nl: "koelkast", de: "am Kühlschrank" },
 };
 
 function sharedActions(prefix) {
@@ -953,7 +955,29 @@ function applyDe(node) {
   }
 }
 
+// The most used card per kind and appliance, shown first in the Flow editor.
+const HIGHLIGHTED = new Set([
+  "oven_program_finished", "oven_preheat_finished", "oven_is_running", "oven_start_program",
+  "dishwasher_program_finished", "dishwasher_rinse_aid_low", "dishwasher_is_running",
+  "dishwasher_door_is_open", "dishwasher_start_program",
+  "washer_program_finished", "washer_idos_low", "washer_is_running", "washer_start_program",
+  "dryer_program_finished", "dryer_is_running", "dryer_start_program",
+  "hood_grease_filter_saturated", "hood_is_running", "hood_set_venting_level",
+  "coffeemaker_bean_container_empty", "coffeemaker_water_tank_empty", "coffeemaker_is_running",
+  "coffeemaker_make_beverage",
+  "warmingdrawer_program_finished", "warmingdrawer_preheat_finished", "warmingdrawer_is_running",
+  "warmingdrawer_start_program",
+  "fridge_door_opened", "fridge_door_alarm", "fridge_door_is_open", "fridge_set_temperature",
+]);
+
+const highlight = (card) => {
+  if (!HIGHLIGHTED.has(card.id)) return card;
+  const { id, ...rest } = card;
+  return { id, highlight: true, ...rest };
+};
+
 function writeFlow(p, flow) {
+  for (const kind of Object.keys(flow)) flow[kind] = flow[kind].map(highlight);
   applyDe(flow);
   writeJson(p, flow);
 }
@@ -1613,6 +1637,327 @@ const COFFEEMAKER_ACTIONS = [
   },
 ];
 
+// ---- Warming drawer ------------------------------------------------------
+
+// Speaks the oven's Cooking.Oven.* names, but without Cavity.001, meat probe or child lock.
+const WARMINGDRAWER_CAPS = [
+  ...SHARED_CAPS.filter(
+    (c) => c !== "homeconnect_child_lock" && c !== "homeconnect_program_count_started",
+  ),
+  "measure_temperature",
+];
+
+const WARMINGDRAWER_SHARED = {
+  triggers: [
+    "program_finished",
+    "program_started",
+    "program_aborted",
+    "door_changed",
+    "door_opened",
+    "door_closed",
+    "operation_state_changed",
+    "program_progress_changed",
+    "remaining_time_changed",
+    "elapsed_time_changed",
+    "remote_start_allowed_changed",
+    "remote_control_active_changed",
+    "local_control_changed",
+    "error_occurred",
+    "software_update_available",
+  ],
+  conditions: [
+    "is_running",
+    "is_finished",
+    "is_paused",
+    "is_inactive",
+    "is_in_delayed_start",
+    "has_error",
+    "door_is_open",
+    "remote_start_allowed",
+    "remote_control_is_active",
+    "local_control_is_active",
+    "remaining_time_below",
+    "program_progress_above",
+    "current_program_is",
+    "selected_program_is",
+  ],
+  actions: [
+    "start_program",
+    "start_selected_program",
+    "select_program",
+    "start_program_delayed",
+    "stop_program",
+    "pause_program",
+    "resume_program",
+    "acknowledge_event",
+    "power_off",
+  ],
+};
+
+const WARMINGDRAWER_CELSIUS = { min: 30, max: 80, step: 1 };
+
+const celsiusArg = { name: "celsius", type: "number", title: { en: "°C", nl: "°C", de: "°C" }, ...WARMINGDRAWER_CELSIUS };
+
+const WARMINGDRAWER_TRIGGERS = [
+  {
+    id: "warmingdrawer_preheat_finished",
+    title: {
+      en: "Preheating finished",
+      nl: "Voorverwarmen is klaar",
+      de: "Vorheizen abgeschlossen",
+    },
+  },
+  {
+    id: "warmingdrawer_operating_time_limit_reached",
+    title: {
+      en: "Operating time limit reached",
+      nl: "Maximale bedrijfstijd bereikt",
+      de: "Maximale Betriebszeit erreicht",
+    },
+    hint: {
+      en: "The warming drawer switched itself off after running for its maximum time.",
+      nl: "De warmhoudlade heeft zichzelf uitgeschakeld na de maximale bedrijfstijd.",
+      de: "Die Wärmeschublade hat sich nach der maximalen Betriebszeit selbst ausgeschaltet.",
+    },
+  },
+];
+
+const WARMINGDRAWER_CONDITIONS = [
+  {
+    id: "warmingdrawer_temperature_above",
+    title: {
+      en: "Temperature !{{is|is not}} above ...",
+      nl: "Temperatuur !{{is|is niet}} hoger dan ...",
+      de: "Temperatur !{{ist|ist nicht}} über ...",
+    },
+    titleFormatted: {
+      en: "Temperature !{{is|is not}} above [[celsius]] °C",
+      nl: "Temperatuur !{{is|is niet}} hoger dan [[celsius]] °C",
+      de: "Temperatur !{{ist|ist nicht}} über [[celsius]] °C",
+    },
+    args: [{ ...celsiusArg, min: 0 }],
+  },
+];
+
+const WARMINGDRAWER_ACTIONS = [
+  {
+    id: "warmingdrawer_set_target_temperature",
+    title: {
+      en: "Set target temperature",
+      nl: "Stel insteltemperatuur in",
+      de: "Solltemperatur einstellen",
+    },
+    titleFormatted: {
+      en: "Set target to [[celsius]] °C",
+      nl: "Stel instel in op [[celsius]] °C",
+      de: "Solltemperatur auf [[celsius]] °C",
+    },
+    hint: {
+      en: "Only works while a program is selected or running.",
+      nl: "Werkt alleen als er een programma geselecteerd is of loopt.",
+      de: "Funktioniert nur, wenn ein Programm ausgewählt ist oder läuft.",
+    },
+    args: [celsiusArg],
+  },
+];
+
+function warmingDrawerStartProgram() {
+  const card = ovenStartProgramOverride();
+  card.id = "warmingdrawer_start_program";
+  card.hint = {
+    en: "Requires remote start to be enabled on the warming drawer first.",
+    nl: "Vereist dat op afstand starten eerst op de warmhoudlade is ingeschakeld.",
+    de: "Erfordert, dass Fernstart zuerst an der Wärmeschublade aktiviert ist.",
+  };
+  card.args = card.args.map((arg) => (arg.name === "temperature" ? { ...arg, ...WARMINGDRAWER_CELSIUS } : arg));
+  return card;
+}
+
+function warmingDrawerProgramFinished(card) {
+  return {
+    ...card,
+    hint: {
+      en: "Triggers when the warming drawer's operation state becomes Finished.",
+      nl: card.hint.nl,
+      de: "Wird ausgelöst, wenn der Betriebszustand der Wärmeschublade Fertig wird.",
+    },
+  };
+}
+
+// ---- Fridge / freezer ----------------------------------------------------
+
+// One driver for fridges, freezers and combinations; a device drops what its appliance lacks.
+const FRIDGE_CAPS = [
+  "target_temperature.fridge",
+  "target_temperature.freezer",
+  "alarm_contact.fridge",
+  "alarm_contact.freezer",
+  "homeconnect_super_fridge",
+  "homeconnect_super_freezer",
+  "homeconnect_eco_mode",
+  "homeconnect_vacation_mode",
+];
+
+const FRIDGE_SHARED = {
+  triggers: ["error_occurred", "software_update_available"],
+  actions: ["acknowledge_event"],
+};
+
+// Must stay in step with COMPARTMENT_TITLES in lib/fridge.ts.
+const COMPARTMENTS = [
+  { id: "fridge", title: { en: "Fridge", nl: "Koelkast", de: "Kühlschrank" } },
+  { id: "freezer", title: { en: "Freezer", nl: "Vriezer", de: "Gefrierschrank" } },
+];
+const ANY_DOOR = { id: "any", title: { en: "Any door", nl: "Een van de deuren", de: "Beliebige Tür" } };
+
+const compartmentArg = (values) => ({
+  name: "compartment",
+  type: "dropdown",
+  title: { en: "Compartment", nl: "Vak", de: "Fach" },
+  values,
+});
+
+const compartmentToken = {
+  name: "compartment",
+  type: "string",
+  title: { en: "Compartment", nl: "Vak", de: "Fach" },
+  example: { en: "Fridge", nl: "Koelkast", de: "Kühlschrank" },
+};
+
+const enabledArg = { name: "enabled", type: "checkbox", title: { en: "Enabled", nl: "Aan", de: "Ein" } };
+
+const FRIDGE_TRIGGERS = [
+  {
+    id: "fridge_door_opened",
+    title: { en: "A door was opened", nl: "Een deur is geopend", de: "Eine Tür wurde geöffnet" },
+    titleFormatted: {
+      en: "[[compartment]] was opened",
+      nl: "[[compartment]] is geopend",
+      de: "[[compartment]] wurde geöffnet",
+    },
+    args: [compartmentArg([ANY_DOOR, ...COMPARTMENTS])],
+    tokens: [compartmentToken],
+  },
+  {
+    id: "fridge_door_closed",
+    title: { en: "A door was closed", nl: "Een deur is gesloten", de: "Eine Tür wurde geschlossen" },
+    titleFormatted: {
+      en: "[[compartment]] was closed",
+      nl: "[[compartment]] is gesloten",
+      de: "[[compartment]] wurde geschlossen",
+    },
+    args: [compartmentArg([ANY_DOOR, ...COMPARTMENTS])],
+    tokens: [compartmentToken],
+  },
+  {
+    id: "fridge_door_alarm",
+    title: { en: "A door was left open", nl: "Een deur staat te lang open", de: "Eine Tür steht zu lange offen" },
+    hint: {
+      en: "Triggers when the appliance sounds its door alarm.",
+      nl: "Wordt geactiveerd wanneer het apparaat het deuralarm laat horen.",
+      de: "Wird ausgelöst, wenn das Gerät den Türalarm auslöst.",
+    },
+    tokens: [compartmentToken],
+  },
+  {
+    id: "fridge_temperature_alarm",
+    title: { en: "It is too warm inside", nl: "Het is binnen te warm", de: "Es ist innen zu warm" },
+    hint: {
+      en: "Triggers when the appliance raises its temperature alarm, for example after a power cut.",
+      nl: "Wordt geactiveerd wanneer het apparaat een temperatuuralarm geeft, bijvoorbeeld na een stroomstoring.",
+      de: "Wird ausgelöst, wenn das Gerät einen Temperaturalarm meldet, zum Beispiel nach einem Stromausfall.",
+    },
+    tokens: [compartmentToken],
+  },
+  {
+    id: "fridge_water_filter",
+    title: {
+      en: "The water filter needs replacing",
+      nl: "Het waterfilter moet vervangen worden",
+      de: "Der Wasserfilter muss gewechselt werden",
+    },
+  },
+];
+
+const FRIDGE_CONDITIONS = [
+  {
+    id: "fridge_door_is_open",
+    title: { en: "A door !{{is|is not}} open", nl: "Een deur !{{is|is niet}} open", de: "Eine Tür !{{ist|ist nicht}} offen" },
+    titleFormatted: {
+      en: "[[compartment]] !{{is|is not}} open",
+      nl: "[[compartment]] !{{is|is niet}} open",
+      de: "[[compartment]] !{{ist|ist nicht}} offen",
+    },
+    args: [compartmentArg([ANY_DOOR, ...COMPARTMENTS])],
+  },
+  {
+    id: "fridge_super_mode_is_on",
+    title: { en: "Super mode !{{is|is not}} on", nl: "Supermodus !{{is|is niet}} aan", de: "Supermodus !{{ist|ist nicht}} an" },
+    titleFormatted: {
+      en: "Super mode of [[compartment]] !{{is|is not}} on",
+      nl: "Supermodus van [[compartment]] !{{is|is niet}} aan",
+      de: "Supermodus von [[compartment]] !{{ist|ist nicht}} an",
+    },
+    args: [compartmentArg(COMPARTMENTS)],
+  },
+  {
+    id: "fridge_vacation_mode_is_on",
+    title: {
+      en: "Vacation mode !{{is|is not}} on",
+      nl: "Vakantiemodus !{{is|is niet}} aan",
+      de: "Urlaubsmodus !{{ist|ist nicht}} an",
+    },
+  },
+];
+
+const FRIDGE_ACTIONS = [
+  {
+    id: "fridge_set_temperature",
+    title: { en: "Set the temperature", nl: "Stel de temperatuur in", de: "Temperatur einstellen" },
+    titleFormatted: {
+      en: "Set [[compartment]] to [[celsius]] °C",
+      nl: "Stel [[compartment]] in op [[celsius]] °C",
+      de: "[[compartment]] auf [[celsius]] °C einstellen",
+    },
+    hint: {
+      en: "The appliance refuses a temperature outside its own range.",
+      nl: "Het apparaat weigert een temperatuur buiten zijn eigen bereik.",
+      de: "Das Gerät lehnt eine Temperatur außerhalb seines Bereichs ab.",
+    },
+    args: [
+      compartmentArg(COMPARTMENTS),
+      { name: "celsius", type: "number", title: { en: "°C", nl: "°C", de: "°C" }, min: -30, max: 15, step: 1 },
+    ],
+  },
+  {
+    id: "fridge_set_super_mode",
+    title: { en: "Set super mode", nl: "Zet supermodus", de: "Supermodus einstellen" },
+    titleFormatted: {
+      en: "Set super mode of [[compartment]] to [[enabled]]",
+      nl: "Zet supermodus van [[compartment]] op [[enabled]]",
+      de: "Supermodus von [[compartment]] auf [[enabled]]",
+    },
+    hint: {
+      en: "Super cooling or super freezing; the appliance switches it off again by itself.",
+      nl: "Superkoelen of supervriezen; het apparaat zet het zelf weer uit.",
+      de: "Superkühlen oder Supergefrieren; das Gerät schaltet es selbst wieder aus.",
+    },
+    args: [compartmentArg(COMPARTMENTS), enabledArg],
+  },
+  {
+    id: "fridge_set_vacation_mode",
+    title: { en: "Set vacation mode", nl: "Zet vakantiemodus", de: "Urlaubsmodus einstellen" },
+    titleFormatted: { en: "Vacation mode [[enabled]]", nl: "Vakantiemodus [[enabled]]", de: "Urlaubsmodus [[enabled]]" },
+    args: [enabledArg],
+  },
+  {
+    id: "fridge_set_eco_mode",
+    title: { en: "Set eco mode", nl: "Zet eco-modus", de: "Eco-Modus einstellen" },
+    titleFormatted: { en: "Eco mode [[enabled]]", nl: "Eco-modus [[enabled]]", de: "Eco-Modus [[enabled]]" },
+    args: [enabledArg],
+  },
+];
+
 const ONLY = process.argv[2];
 const want = (id) => !ONLY || ONLY === id;
 
@@ -1709,6 +2054,44 @@ if (want("coffeemaker")) {
       ...COFFEEMAKER_CONDITIONS,
     ],
     actions: [...pick(sharedActions(p), p, COFFEEMAKER_SHARED.actions), ...COFFEEMAKER_ACTIONS],
+  });
+}
+
+if (want("warmingdrawer")) {
+  const compose = readJson("drivers/warmingdrawer/driver.compose.json");
+  compose.capabilities = WARMINGDRAWER_CAPS;
+  writeJson("drivers/warmingdrawer/driver.compose.json", compose);
+
+  const p = "warmingdrawer";
+  const start = warmingDrawerStartProgram();
+  writeFlow("drivers/warmingdrawer/driver.flow.compose.json", {
+    triggers: [
+      ...pick(sharedTriggers(p), p, WARMINGDRAWER_SHARED.triggers).map((t) =>
+        t.id === `${p}_program_finished` ? warmingDrawerProgramFinished(t) : t,
+      ),
+      ...WARMINGDRAWER_TRIGGERS,
+    ],
+    conditions: [
+      ...pick(sharedConditions(p), p, WARMINGDRAWER_SHARED.conditions),
+      ...WARMINGDRAWER_CONDITIONS,
+    ],
+    actions: [
+      ...pick(sharedActions(p), p, WARMINGDRAWER_SHARED.actions).map((a) => (a.id === start.id ? start : a)),
+      ...WARMINGDRAWER_ACTIONS,
+    ],
+  });
+}
+
+if (want("fridge")) {
+  const compose = readJson("drivers/fridge/driver.compose.json");
+  compose.capabilities = FRIDGE_CAPS;
+  writeJson("drivers/fridge/driver.compose.json", compose);
+
+  const p = "fridge";
+  writeFlow("drivers/fridge/driver.flow.compose.json", {
+    triggers: [...pick(sharedTriggers(p), p, FRIDGE_SHARED.triggers), ...FRIDGE_TRIGGERS],
+    conditions: FRIDGE_CONDITIONS,
+    actions: [...pick(sharedActions(p), p, FRIDGE_SHARED.actions), ...FRIDGE_ACTIONS],
   });
 }
 

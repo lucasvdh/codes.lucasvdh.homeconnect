@@ -1,0 +1,11 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Eco mode",
+    "nl": "Eco-modus",
+    "de": "Eco-Modus"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle"
+}

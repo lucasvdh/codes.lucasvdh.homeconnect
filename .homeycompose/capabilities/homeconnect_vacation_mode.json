@@ -1,0 +1,11 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Vacation mode",
+    "nl": "Vakantiemodus",
+    "de": "Urlaubsmodus"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle"
+}

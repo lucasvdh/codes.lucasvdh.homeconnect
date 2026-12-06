@@ -1,0 +1,11 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Super freezing",
+    "nl": "Supervriezen",
+    "de": "Supergefrieren"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle"
+}

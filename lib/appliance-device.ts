@@ -36,6 +36,7 @@ import {
   encodeEnumIndex,
   encodePowerState,
   decodePowerState,
+  decodeDoorOpen,
 } from "./codecs";
 
 // Gentle on purpose: an appliance that refuses us (other controller, wrong key)
@@ -483,6 +484,84 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
   "ConsumerProducts.CoffeeMaker.Status.BeverageCounterCoffee": {
     capability: "homeconnect_beverage_count_coffee",
     decode: decodeNumber,
+  },
+  // ===== Fridge / freezer (Refrigeration) ==================================
+  // Older appliances use Refrigeration.FridgeFreezer.*, newer ones Refrigeration.Common.*.
+  "Refrigeration.FridgeFreezer.Setting.SetpointTemperatureRefrigerator": {
+    capability: "target_temperature.fridge",
+    decode: decodeNumber,
+    encode: encodeNumber,
+  },
+  "Refrigeration.Common.Setting.Refrigerator.SetpointTemperature": {
+    capability: "target_temperature.fridge",
+    decode: decodeNumber,
+    encode: encodeNumber,
+  },
+  "Refrigeration.FridgeFreezer.Setting.SetpointTemperatureFreezer": {
+    capability: "target_temperature.freezer",
+    decode: decodeNumber,
+    encode: encodeNumber,
+  },
+  "Refrigeration.Common.Setting.Freezer.SetpointTemperature": {
+    capability: "target_temperature.freezer",
+    decode: decodeNumber,
+    encode: encodeNumber,
+  },
+  "Refrigeration.FridgeFreezer.Status.DoorRefrigerator": {
+    capability: "alarm_contact.fridge",
+    decode: decodeDoorOpen,
+  },
+  "Refrigeration.Common.Status.Door.Refrigerator": {
+    capability: "alarm_contact.fridge",
+    decode: decodeDoorOpen,
+  },
+  "Refrigeration.FridgeFreezer.Status.DoorFreezer": {
+    capability: "alarm_contact.freezer",
+    decode: decodeDoorOpen,
+  },
+  "Refrigeration.Common.Status.Door.Freezer": {
+    capability: "alarm_contact.freezer",
+    decode: decodeDoorOpen,
+  },
+  "Refrigeration.FridgeFreezer.Setting.SuperModeRefrigerator": {
+    capability: "homeconnect_super_fridge",
+    decode: decodeBool,
+    encode: encodeBool,
+  },
+  "Refrigeration.Common.Setting.Refrigerator.SuperMode": {
+    capability: "homeconnect_super_fridge",
+    decode: decodeBool,
+    encode: encodeBool,
+  },
+  "Refrigeration.FridgeFreezer.Setting.SuperModeFreezer": {
+    capability: "homeconnect_super_freezer",
+    decode: decodeBool,
+    encode: encodeBool,
+  },
+  "Refrigeration.Common.Setting.Freezer.SuperMode": {
+    capability: "homeconnect_super_freezer",
+    decode: decodeBool,
+    encode: encodeBool,
+  },
+  "Refrigeration.FridgeFreezer.Setting.EcoMode": {
+    capability: "homeconnect_eco_mode",
+    decode: decodeBool,
+    encode: encodeBool,
+  },
+  "Refrigeration.Common.Setting.EcoMode": {
+    capability: "homeconnect_eco_mode",
+    decode: decodeBool,
+    encode: encodeBool,
+  },
+  "Refrigeration.FridgeFreezer.Setting.VacationMode": {
+    capability: "homeconnect_vacation_mode",
+    decode: decodeBool,
+    encode: encodeBool,
+  },
+  "Refrigeration.Common.Setting.VacationMode": {
+    capability: "homeconnect_vacation_mode",
+    decode: decodeBool,
+    encode: encodeBool,
   },
 };
 

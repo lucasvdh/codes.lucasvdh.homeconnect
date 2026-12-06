@@ -388,6 +388,7 @@ const NOUNS = {
   hob: { en: "hob", nl: "kookplaat", de: "am Kochfeld" },
   coffeemaker: { en: "coffee machine", nl: "koffiemachine", de: "am Kaffeevollautomaten" },
   warmingdrawer: { en: "warming drawer", nl: "warmhoudlade", de: "an der Wärmeschublade" },
+  fridge: { en: "fridge", nl: "koelkast", de: "am Kühlschrank" },
 };
 
 function sharedActions(prefix) {
@@ -966,6 +967,7 @@ const HIGHLIGHTED = new Set([
   "coffeemaker_make_beverage",
   "warmingdrawer_program_finished", "warmingdrawer_preheat_finished", "warmingdrawer_is_running",
   "warmingdrawer_start_program",
+  "fridge_door_opened", "fridge_door_alarm", "fridge_door_is_open", "fridge_set_temperature",
 ]);
 
 const highlight = (card) => {
@@ -1782,6 +1784,180 @@ function warmingDrawerProgramFinished(card) {
   };
 }
 
+// ---- Fridge / freezer ----------------------------------------------------
+
+// One driver for fridges, freezers and combinations; a device drops what its appliance lacks.
+const FRIDGE_CAPS = [
+  "target_temperature.fridge",
+  "target_temperature.freezer",
+  "alarm_contact.fridge",
+  "alarm_contact.freezer",
+  "homeconnect_super_fridge",
+  "homeconnect_super_freezer",
+  "homeconnect_eco_mode",
+  "homeconnect_vacation_mode",
+];
+
+const FRIDGE_SHARED = {
+  triggers: ["error_occurred", "software_update_available"],
+  actions: ["acknowledge_event"],
+};
+
+// Must stay in step with COMPARTMENT_TITLES in lib/fridge.ts.
+const COMPARTMENTS = [
+  { id: "fridge", title: { en: "Fridge", nl: "Koelkast", de: "Kühlschrank" } },
+  { id: "freezer", title: { en: "Freezer", nl: "Vriezer", de: "Gefrierschrank" } },
+];
+const ANY_DOOR = { id: "any", title: { en: "Any door", nl: "Een van de deuren", de: "Beliebige Tür" } };
+
+const compartmentArg = (values) => ({
+  name: "compartment",
+  type: "dropdown",
+  title: { en: "Compartment", nl: "Vak", de: "Fach" },
+  values,
+});
+
+const compartmentToken = {
+  name: "compartment",
+  type: "string",
+  title: { en: "Compartment", nl: "Vak", de: "Fach" },
+  example: { en: "Fridge", nl: "Koelkast", de: "Kühlschrank" },
+};
+
+const enabledArg = { name: "enabled", type: "checkbox", title: { en: "Enabled", nl: "Aan", de: "Ein" } };
+
+const FRIDGE_TRIGGERS = [
+  {
+    id: "fridge_door_opened",
+    title: { en: "A door was opened", nl: "Een deur is geopend", de: "Eine Tür wurde geöffnet" },
+    titleFormatted: {
+      en: "[[compartment]] was opened",
+      nl: "[[compartment]] is geopend",
+      de: "[[compartment]] wurde geöffnet",
+    },
+    args: [compartmentArg([ANY_DOOR, ...COMPARTMENTS])],
+    tokens: [compartmentToken],
+  },
+  {
+    id: "fridge_door_closed",
+    title: { en: "A door was closed", nl: "Een deur is gesloten", de: "Eine Tür wurde geschlossen" },
+    titleFormatted: {
+      en: "[[compartment]] was closed",
+      nl: "[[compartment]] is gesloten",
+      de: "[[compartment]] wurde geschlossen",
+    },
+    args: [compartmentArg([ANY_DOOR, ...COMPARTMENTS])],
+    tokens: [compartmentToken],
+  },
+  {
+    id: "fridge_door_alarm",
+    title: { en: "A door was left open", nl: "Een deur staat te lang open", de: "Eine Tür steht zu lange offen" },
+    hint: {
+      en: "Triggers when the appliance sounds its door alarm.",
+      nl: "Wordt geactiveerd wanneer het apparaat het deuralarm laat horen.",
+      de: "Wird ausgelöst, wenn das Gerät den Türalarm auslöst.",
+    },
+    tokens: [compartmentToken],
+  },
+  {
+    id: "fridge_temperature_alarm",
+    title: { en: "It is too warm inside", nl: "Het is binnen te warm", de: "Es ist innen zu warm" },
+    hint: {
+      en: "Triggers when the appliance raises its temperature alarm, for example after a power cut.",
+      nl: "Wordt geactiveerd wanneer het apparaat een temperatuuralarm geeft, bijvoorbeeld na een stroomstoring.",
+      de: "Wird ausgelöst, wenn das Gerät einen Temperaturalarm meldet, zum Beispiel nach einem Stromausfall.",
+    },
+    tokens: [compartmentToken],
+  },
+  {
+    id: "fridge_water_filter",
+    title: {
+      en: "The water filter needs replacing",
+      nl: "Het waterfilter moet vervangen worden",
+      de: "Der Wasserfilter muss gewechselt werden",
+    },
+  },
+];
+
+const FRIDGE_CONDITIONS = [
+  {
+    id: "fridge_door_is_open",
+    title: { en: "A door !{{is|is not}} open", nl: "Een deur !{{is|is niet}} open", de: "Eine Tür !{{ist|ist nicht}} offen" },
+    titleFormatted: {
+      en: "[[compartment]] !{{is|is not}} open",
+      nl: "[[compartment]] !{{is|is niet}} open",
+      de: "[[compartment]] !{{ist|ist nicht}} offen",
+    },
+    args: [compartmentArg([ANY_DOOR, ...COMPARTMENTS])],
+  },
+  {
+    id: "fridge_super_mode_is_on",
+    title: { en: "Super mode !{{is|is not}} on", nl: "Supermodus !{{is|is niet}} aan", de: "Supermodus !{{ist|ist nicht}} an" },
+    titleFormatted: {
+      en: "Super mode of [[compartment]] !{{is|is not}} on",
+      nl: "Supermodus van [[compartment]] !{{is|is niet}} aan",
+      de: "Supermodus von [[compartment]] !{{ist|ist nicht}} an",
+    },
+    args: [compartmentArg(COMPARTMENTS)],
+  },
+  {
+    id: "fridge_vacation_mode_is_on",
+    title: {
+      en: "Vacation mode !{{is|is not}} on",
+      nl: "Vakantiemodus !{{is|is niet}} aan",
+      de: "Urlaubsmodus !{{ist|ist nicht}} an",
+    },
+  },
+];
+
+const FRIDGE_ACTIONS = [
+  {
+    id: "fridge_set_temperature",
+    title: { en: "Set the temperature", nl: "Stel de temperatuur in", de: "Temperatur einstellen" },
+    titleFormatted: {
+      en: "Set [[compartment]] to [[celsius]] °C",
+      nl: "Stel [[compartment]] in op [[celsius]] °C",
+      de: "[[compartment]] auf [[celsius]] °C einstellen",
+    },
+    hint: {
+      en: "The appliance refuses a temperature outside its own range.",
+      nl: "Het apparaat weigert een temperatuur buiten zijn eigen bereik.",
+      de: "Das Gerät lehnt eine Temperatur außerhalb seines Bereichs ab.",
+    },
+    args: [
+      compartmentArg(COMPARTMENTS),
+      { name: "celsius", type: "number", title: { en: "°C", nl: "°C", de: "°C" }, min: -30, max: 15, step: 1 },
+    ],
+  },
+  {
+    id: "fridge_set_super_mode",
+    title: { en: "Set super mode", nl: "Zet supermodus", de: "Supermodus einstellen" },
+    titleFormatted: {
+      en: "Set super mode of [[compartment]] to [[enabled]]",
+      nl: "Zet supermodus van [[compartment]] op [[enabled]]",
+      de: "Supermodus von [[compartment]] auf [[enabled]]",
+    },
+    hint: {
+      en: "Super cooling or super freezing; the appliance switches it off again by itself.",
+      nl: "Superkoelen of supervriezen; het apparaat zet het zelf weer uit.",
+      de: "Superkühlen oder Supergefrieren; das Gerät schaltet es selbst wieder aus.",
+    },
+    args: [compartmentArg(COMPARTMENTS), enabledArg],
+  },
+  {
+    id: "fridge_set_vacation_mode",
+    title: { en: "Set vacation mode", nl: "Zet vakantiemodus", de: "Urlaubsmodus einstellen" },
+    titleFormatted: { en: "Vacation mode [[enabled]]", nl: "Vakantiemodus [[enabled]]", de: "Urlaubsmodus [[enabled]]" },
+    args: [enabledArg],
+  },
+  {
+    id: "fridge_set_eco_mode",
+    title: { en: "Set eco mode", nl: "Zet eco-modus", de: "Eco-Modus einstellen" },
+    titleFormatted: { en: "Eco mode [[enabled]]", nl: "Eco-modus [[enabled]]", de: "Eco-Modus [[enabled]]" },
+    args: [enabledArg],
+  },
+];
+
 const ONLY = process.argv[2];
 const want = (id) => !ONLY || ONLY === id;
 
@@ -1903,6 +2079,19 @@ if (want("warmingdrawer")) {
       ...pick(sharedActions(p), p, WARMINGDRAWER_SHARED.actions).map((a) => (a.id === start.id ? start : a)),
       ...WARMINGDRAWER_ACTIONS,
     ],
+  });
+}
+
+if (want("fridge")) {
+  const compose = readJson("drivers/fridge/driver.compose.json");
+  compose.capabilities = FRIDGE_CAPS;
+  writeJson("drivers/fridge/driver.compose.json", compose);
+
+  const p = "fridge";
+  writeFlow("drivers/fridge/driver.flow.compose.json", {
+    triggers: [...pick(sharedTriggers(p), p, FRIDGE_SHARED.triggers), ...FRIDGE_TRIGGERS],
+    conditions: FRIDGE_CONDITIONS,
+    actions: [...pick(sharedActions(p), p, FRIDGE_SHARED.actions), ...FRIDGE_ACTIONS],
   });
 }
 

@@ -76,6 +76,18 @@ Programma's zoals warmhouden, borden, kopjes, deeg laten rijzen en garen op lage
 Ondersteuning voor warmhoudlades is nieuw en gebouwd op basis van de gegevens van één tester. Laat weten hoe het werkt met jouw model.
 {% endhint %}
 
+## Koelkast en vriezer
+
+Eén driver voor koelkasten, vriezers en combinaties. De ingestelde temperatuur per vak (aan te passen binnen het bereik van het apparaat), de deuren van koelkast en vriezer, superkoelen, supervriezen, eco-modus en vakantiemodus. Triggers voor een deur die open of dicht gaat, een deur die te lang open staat, een temperatuuralarm en het waterfilter. Condities voor een open deur, supermodus en vakantiemodus, en acties om de temperatuur en de modi in te stellen.
+
+Via de lokale verbinding geven koelkasten niet de temperatuur binnenin door, alleen de temperatuur waarop ze ingesteld staan.
+
+Een typische Flow: zet de vakantiemodus aan als je op vakantie gaat.
+
+{% hint style="info" %}
+Ondersteuning voor koelkasten is nieuw en gebouwd op basis van andere projecten die hetzelfde lokale protocol gebruiken, niet op basis van het apparaat van een tester. Laat weten hoe het werkt met jouw model.
+{% endhint %}
+
 ## Nog niet ondersteund
 
-Koelkasten, vriezers en andere types hebben nog geen driver. In de app-instellingen staan ze als **Nog niet ondersteund**.
+Wijnkoelkasten en andere types hebben nog geen driver. In de app-instellingen staan ze als **Nog niet ondersteund**.

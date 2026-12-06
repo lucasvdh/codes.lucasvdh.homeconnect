@@ -93,3 +93,11 @@ export const encodePowerState: Encoder = (v, feature) => {
 
 export const decodePowerState: Decoder = (v) =>
   v === "On" || v === 2 || v === "BSH.Common.EnumType.PowerState.On";
+
+// Door enums end in Open or Closed; anything else is unknown rather than closed.
+export const decodeDoorOpen: Decoder = (v) => {
+  const state = decodeLastSegment(v);
+  if (state === "Open") return true;
+  if (state === "Closed") return false;
+  return null;
+};

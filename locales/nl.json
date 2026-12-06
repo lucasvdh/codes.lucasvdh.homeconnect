@@ -107,7 +107,8 @@
     "type_FridgeFreezer": "Koel-vriescombinatie",
     "type_Refrigerator": "Koelkast",
     "type_Freezer": "Vriezer",
-    "type_CookProcessor": "Keukenmachine"
+    "type_CookProcessor": "Keukenmachine",
+    "type_WarmingDrawer": "Warmhoudlade"
   },
   "alert": {
     "AquaStopOccured": "Aqua-Stop is geactiveerd",

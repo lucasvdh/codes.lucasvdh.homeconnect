@@ -68,6 +68,14 @@ Sterkte, hoeveelheid, kopjeswarmer en drankenteller. Acties om een drankje te ma
 Ondersteuning voor koffiemachines is nieuw en gebouwd op basis van de Home Connect-documentatie. Laat weten hoe het werkt met jouw model.
 {% endhint %}
 
+## Warmhoudlade
+
+Programma's zoals warmhouden, borden, kopjes, deeg laten rijzen en garen op lage temperatuur, met de temperatuur in de lade, de deur, de voortgang en de resterende tijd. Start een programma met een temperatuur en duur, of stel de insteltemperatuur van het lopende programma in. Triggers voor voorverwarmen klaar en de maximale bedrijfstijd, en een conditie voor de temperatuur.
+
+{% hint style="info" %}
+Ondersteuning voor warmhoudlades is nieuw en gebouwd op basis van de gegevens van één tester. Laat weten hoe het werkt met jouw model.
+{% endhint %}
+
 ## Nog niet ondersteund
 
 Koelkasten, vriezers en andere types hebben nog geen driver. In de app-instellingen staan ze als **Nog niet ondersteund**.

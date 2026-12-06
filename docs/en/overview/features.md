@@ -68,6 +68,14 @@ Strength, fill quantity, cup warmer and drink counter. Actions to make a drink w
 Coffee machine support is new and built from the Home Connect documentation. Please report how it works for your model.
 {% endhint %}
 
+## Warming drawer
+
+Programs such as keep warm, plates, cups, dough proving and slow cooking, with the drawer temperature, door, progress and remaining time. Start a program with a temperature and duration, or set the target temperature of the running program. Triggers for preheating finished and the operating time limit, and a condition for the temperature.
+
+{% hint style="info" %}
+Warming drawer support is new and built from one tester's appliance data. Please report how it works for your model.
+{% endhint %}
+
 ## Not supported yet
 
 Fridges, freezers and other appliance types don't have a driver yet. They show as **Not supported yet** in the app settings.

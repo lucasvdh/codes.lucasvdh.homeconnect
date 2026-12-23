@@ -20,7 +20,7 @@ De meeste types hebben ook deurstatus, kinderslot, uitgesteld starten en de acti
 
 ## Een programma kiezen
 
-Ovens, vaatwassers, wasmachines, drogers, koffiemachines en warmhoudlades hebben een keuzelijst **Programma** op het apparaat. Een programma kiezen selecteert het op het apparaat, maar **start** het niet. Start het op het apparaat of, behalve bij koffiemachines, met de actie **Start het geselecteerde programma**. De keuzelijst volgt ook wat je op het apparaat selecteert.
+Ovens, vaatwassers, wasmachines, drogers, was-droogcombinaties, koffiemachines en warmhoudlades hebben een keuzelijst **Programma** op het apparaat. Een programma kiezen selecteert het op het apparaat, maar **start** het niet. Start het op het apparaat of, behalve bij koffiemachines, met de actie **Start het geselecteerde programma**. De keuzelijst volgt ook wat je op het apparaat selecteert.
 
 - Favorieten die je op het apparaat hebt opgeslagen staan bovenaan, met de naam die je ze gaf.
 - Ovens hebben honderden automatische recepten. Die staan niet in de keuzelijst, zodat die bruikbaar blijft. Je vindt ze door te typen in het programmaveld van een Flow-kaart. Een recept dat je op het apparaat selecteert zie je wel in de keuzelijst.
@@ -60,6 +60,14 @@ Wastemperatuur en centrifugetoerental (ook als getal voor vergelijkingen in Flow
 ## Wasdroger
 
 Droogdoel, kreukbescherming, voorzichtig drogen en procesfase. Triggers voor **Het pluizenfilter moet worden gereinigd** en **Het condenswaterreservoir is vol**. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om het droogdoel in te stellen.
+
+## Was-droogcombinatie
+
+Alles wat een wasmachine heeft, plus de modus (wassen, wassen en drogen, of drogen), het droogdoel en HygieneCare. Een conditie en een actie voor de modus, en een actie om het droogdoel in te stellen. Welke opties je kunt aanpassen hangt af van het gekozen programma.
+
+{% hint style="info" %}
+Ondersteuning voor was-droogcombinaties is nieuw en gebouwd op basis van apparaatgegevens van andere projecten die hetzelfde lokale protocol gebruiken, niet op basis van het apparaat van een tester. Laat weten hoe het werkt met jouw model.
+{% endhint %}
 
 ## Afzuigkap
 

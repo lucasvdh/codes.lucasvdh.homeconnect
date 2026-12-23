@@ -25,3 +25,9 @@ test("i-Dos is picked up and written under either spelling", () => {
 test("an oven without Cavity.001 gets its meat probe state", () => {
   assert.deepEqual(added(["Cooking.Oven.Status.MeatprobePlugged"]), ["homeconnect_meat_probe_plugged"]);
 });
+
+test("a washer dryer gets its drying target and SpeedPerfect", () => {
+  const features = ["LaundryCare.WasherDryer.Option.DryingTarget", "LaundryCare.Common.Option.SpeedPerfect"];
+  assert.deepEqual(added(features), ["homeconnect_drying_target", "homeconnect_speed_perfect"]);
+  assert.equal(featureForCapability(rows, "homeconnect_drying_target", new Set(features)), features[0]);
+});

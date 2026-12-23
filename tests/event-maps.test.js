@@ -22,6 +22,18 @@ const laundry = [
   "SupplyPower.BlackedOut",
   "SupplyPower.SupplyVoltageTooLow",
 ].map((n) => `LaundryCare.Common.Event.${n}`);
+const WASHER_FAULTS = [
+  ...laundry,
+  ...[
+    "Circulation.Pump.ErrorLockedRotor",
+    "Circulation.Pump.ErrorMaxTorque",
+    "IDosUnitDefect",
+    "PumpError",
+    "Spin.SpinAbort",
+    "WaterSupply.WarmWaterAbsent",
+  ].map((n) => `LaundryCare.Washer.Event.${n}`),
+  "LaundryCare.Common.Event.DoorLock.WaterLevelTooHigh",
+];
 const coffee = (names) => names.map((n) => `ConsumerProducts.CoffeeMaker.Event.${n}`);
 const COFFEE_FAULTS = [
   "DeviceIsToCold4C",
@@ -56,18 +68,9 @@ const PROBLEMS = {
   "SIEMENS EX87BNX68E": [HOB_MODULE],
   EX851LYV5E: [HOB_MODULE],
   "SIEMENS BI710C1B1": [HOB_MODULE],
-  WGB244A7NL: [
-    ...laundry,
-    ...[
-      "Circulation.Pump.ErrorLockedRotor",
-      "Circulation.Pump.ErrorMaxTorque",
-      "IDosUnitDefect",
-      "PumpError",
-      "Spin.SpinAbort",
-      "WaterSupply.WarmWaterAbsent",
-    ].map((n) => `LaundryCare.Washer.Event.${n}`),
-    "LaundryCare.Common.Event.DoorLock.WaterLevelTooHigh",
-  ],
+  WGB244A7NL: WASHER_FAULTS,
+  WNC254AS0: WASHER_FAULTS,
+  WNC244070: WASHER_FAULTS.filter((name) => !name.endsWith("IDosUnitDefect")),
   WQB246C7NL: [...laundry, "LaundryCare.Dryer.Event.EvaporatorFrozen"],
   CT836LEB6: coffee(COFFEE_FAULTS),
   TQ703D07: coffee([

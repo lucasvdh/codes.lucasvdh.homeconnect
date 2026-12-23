@@ -382,11 +382,6 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
     decode: decodeLastSegment,
     encode: encodeEnumIndex,
   },
-  "LaundryCare.Washer.Option.SpeedPerfect": {
-    capability: "homeconnect_speed_perfect",
-    decode: decodeBool,
-    encode: encodeBool,
-  },
   "LaundryCare.Washer.Option.EcoPerfect": {
     capability: "homeconnect_eco_perfect",
     decode: decodeBool,
@@ -427,12 +422,18 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
     decode: decodeBool,
     encode: encodeBool,
   },
-  // ===== Dryer (LaundryCare.Dryer) =========================================
-  "LaundryCare.Dryer.Option.DryingTarget": {
-    capability: "homeconnect_drying_target",
+  // ===== Washer dryer (LaundryCare.WasherDryer) ============================
+  "LaundryCare.WasherDryer.Option.ProgramMode": {
+    capability: "homeconnect_laundry_mode",
     decode: decodeLastSegment,
     encode: encodeEnumIndex,
   },
+  "LaundryCare.WasherDryer.Option.LowTemperatureHygiene": {
+    capability: "homeconnect_hygiene_care",
+    decode: decodeBool,
+    encode: encodeBool,
+  },
+  // ===== Dryer (LaundryCare.Dryer) =========================================
   "LaundryCare.Dryer.Option.WrinkleGuard": {
     capability: "homeconnect_dryer_wrinkle_guard",
     decode: decodeLastSegment,

@@ -723,6 +723,33 @@ const caps = [
     },
     svg: svg(`<path d="M12 3C7 10 6 14 6 16a6 6 0 0 0 12 0c0-2-1-6-6-13z"/>`),
   },
+  {
+    id: "homeconnect_ambient_light_color",
+    json: {
+      type: "enum",
+      title: { en: "Ambient light colour", nl: "Kleur sfeerverlichting", de: "Farbe Ambientelicht" },
+      getable: true,
+      setable: true,
+      uiComponent: "picker",
+      values: [
+        { id: "CustomColor", title: { en: "Custom", nl: "Eigen kleur", de: "Eigene Farbe" } },
+        { id: "Color32", title: { en: "Blue", nl: "Blauw", de: "Blau" } },
+        { id: "Color33", title: { en: "Warm white", nl: "Warmwit", de: "Warmweiß" } },
+        { id: "Color34", title: { en: "White", nl: "Wit", de: "Weiß" } },
+        { id: "Color35", title: { en: "Cool white", nl: "Koelwit", de: "Kaltweiß" } },
+        { id: "Color36", title: { en: "Red", nl: "Rood", de: "Rot" } },
+        { id: "Color37", title: { en: "Orange", nl: "Oranje", de: "Orange" } },
+        { id: "Color38", title: { en: "Yellow", nl: "Geel", de: "Gelb" } },
+        { id: "Color39", title: { en: "Green", nl: "Groen", de: "Grün" } },
+        { id: "Color40", title: { en: "Cyan", nl: "Cyaan", de: "Cyan" } },
+      ],
+    },
+    svg: svg(`<circle cx="12" cy="12" r="9"/>
+<circle cx="8" cy="10" r="1"/>
+<circle cx="12" cy="8" r="1"/>
+<circle cx="16" cy="10" r="1"/>
+<path d="M12 21c-2 0-1-3 1-4s5 1 7-2"/>`),
+  },
 ];
 
 function writeFile(p, content) {

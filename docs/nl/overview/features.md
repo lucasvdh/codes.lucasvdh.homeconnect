@@ -27,7 +27,7 @@ Ovens, vaatwassers, wasmachines, drogers, koffiemachines en warmhoudlades hebben
 - Vervolgprogramma's zoals warmhouden na het bakken, en programma's die het apparaat niet op afstand kan uitvoeren, staan ook niet in de keuzelijst.
 - Programmanamen komen van het apparaat en zijn in het Engels.
 
-Weigert het apparaat een programma, dan springt de keuzelijst terug en krijg je een foutmelding. Sommige ovens accepteren een verwarmingsstand niet vanuit Homey zonder instellingen. Kies die dan op het apparaat, of gebruik de actie **Start een programma** met een temperatuur.
+Weigert het apparaat een programma, dan springt de keuzelijst terug en krijg je een foutmelding. Sommige ovens accepteren een verwarmingsstand alleen samen met de standaardtemperatuur en -duur. Stond je oven al in Homey, log dan één keer opnieuw in bij de app-instellingen en herstart de app, zodat Homey die waarden kent.
 
 De afzuigkap heeft een eigen moduskeuze. Kookplaten en koelkasten hebben geen programma's om te kiezen.
 
@@ -63,7 +63,7 @@ Droogdoel, kreukbescherming, voorzichtig drogen en procesfase. Triggers voor **H
 
 ## Afzuigkap
 
-Modus (uit, handmatig, automatisch, nalooptijd), ventilatorstand, intensiefstand, verlichting, helderheid en sfeerverlichting. Triggers voor een gewijzigde ventilatorstand, verlichting die aan- of uitgaat en een vet- of koolstoffilter dat bijna of helemaal verzadigd is. De kaarten voor het koolstoffilter geven het soort filter als token: `standard`, `regenerative` of `long_life`. Acties om de ventilator- en intensiefstand in te stellen, automatisch of nalooptijd te starten en de verlichting te bedienen.
+Modus (uit, handmatig, automatisch, nalooptijd), ventilatorstand, intensiefstand, verlichting, helderheid, sfeerverlichting en, bij afzuigkappen die dat hebben, de kleur daarvan (negen voorkeuzes, of een eigen kleur vanuit een Flow). Triggers voor een gewijzigde ventilatorstand, verlichting die aan- of uitgaat en een vet- of koolstoffilter dat bijna of helemaal verzadigd is. De kaarten voor het koolstoffilter geven het soort filter als token: `standard`, `regenerative` of `long_life`. Acties om de ventilator- en intensiefstand in te stellen, automatisch of nalooptijd te starten, de verlichting te bedienen en de kleur van de sfeerverlichting in te stellen. Een kleur instellen zet de sfeerverlichting aan.
 
 {% hint style="info" %}
 Ondersteuning voor afzuigkappen is nieuw en gebouwd op basis van de Home Connect-documentatie. Laat weten hoe het werkt met jouw model.

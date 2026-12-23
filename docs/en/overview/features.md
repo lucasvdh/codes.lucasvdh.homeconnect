@@ -27,7 +27,7 @@ Ovens, dishwashers, washing machines, tumble dryers, coffee machines and warming
 - Follow-up programs such as keeping warm after baking, and programs the appliance can't run remotely, are not in the picker either.
 - Program names come from the appliance and are in English.
 
-If the appliance refuses a program, the picker goes back and you see an error. Some ovens don't accept a heating mode from Homey without settings. Choose it on the appliance in that case, or use the **Start a program** action with a temperature.
+If the appliance refuses a program, the picker goes back and you see an error. Some ovens only accept a heating mode together with its default temperature and duration. If yours was already in Homey, log in again in the app settings and restart the app once, so Homey knows those defaults.
 
 The extractor hood has its own mode picker. Hobs and fridges have no programs to choose.
 
@@ -63,7 +63,7 @@ Drying target, wrinkle guard, gentle drying and process phase. Triggers for **Th
 
 ## Extractor hood
 
-Mode (off, manual, automatic, run-on), fan level, intensive level, light, light brightness and ambient light. Triggers for fan level changed, the light turned on or off, and the grease or carbon filter nearly saturated or saturated. The carbon filter cards have the filter type as a token: `standard`, `regenerative` or `long_life`. Actions to set the fan level and intensive level, start automatic mode or run-on, and control the lights.
+Mode (off, manual, automatic, run-on), fan level, intensive level, light, light brightness, ambient light and, on hoods that have it, its colour (nine presets, or your own colour from a Flow). Triggers for fan level changed, the light turned on or off, and the grease or carbon filter nearly saturated or saturated. The carbon filter cards have the filter type as a token: `standard`, `regenerative` or `long_life`. Actions to set the fan level and intensive level, start automatic mode or run-on, control the lights and set the ambient light colour. Setting a colour switches the ambient light on.
 
 {% hint style="info" %}
 Hood support is new and built from the Home Connect documentation. Please report how it works for your model.

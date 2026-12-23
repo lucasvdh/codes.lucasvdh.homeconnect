@@ -37,6 +37,13 @@ import { ALIASED_ROWS } from "./feature-aliases";
 import { ChangeTracker, changeToken } from "./change-trigger";
 import { CONSUMPTION_COUNTERS, ConsumptionCounter, nextConsumptionValue } from "./consumption";
 import {
+  AMBIENT_COLOR,
+  AMBIENT_CUSTOM_COLOR,
+  AmbientColor,
+  decodeAmbientColor,
+  setAmbientColor,
+} from "./ambient-light";
+import {
   Decoder,
   Encoder,
   passthrough,
@@ -116,6 +123,11 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
   "BSH.Common.Status.LocalControlActive": {
     capability: "homeconnect_local_control_active",
     decode: decodeBool,
+  },
+  // Read-only here: writing it takes a sequence, see setAmbientLightColor.
+  "BSH.Common.Setting.AmbientLightColor": {
+    capability: "homeconnect_ambient_light_color",
+    decode: decodeAmbientColor,
   },
   "BSH.Common.Status.InteriorIlluminationActive": {
     capability: "homeconnect_interior_light",
@@ -857,6 +869,27 @@ export class ApplianceDevice extends Homey.Device {
         if (value !== before) this.fireMappedChangeTrigger(capability, value);
       });
     }
+    if (this.hasCapability("homeconnect_ambient_light_color")) {
+      this.registerCapabilityListener("homeconnect_ambient_light_color", async (value: unknown) => {
+        await this.setAmbientLightColor({ preset: String(value) });
+      });
+    }
+  }
+
+  async setAmbientLightColor(color: AmbientColor): Promise<void> {
+    const needed = "hex" in color ? [AMBIENT_COLOR, AMBIENT_CUSTOM_COLOR] : [AMBIENT_COLOR];
+    if (needed.some((name) => this.findUid(name) == null)) {
+      throw new Error(this.homey.__("device.error.feature_not_supported"));
+    }
+    await setAmbientColor(
+      {
+        isOn: () => this.getCapabilityValue("homeconnect_ambient_light") === true,
+        isWritable: (name) => isFeatureWritableNow(this.findFeature(name)),
+        write: (name, value) => this.setSettingValue(name, value),
+        sleep: (ms) => new Promise((resolve) => this.homey.setTimeout(resolve, ms)),
+      },
+      color,
+    );
   }
 
   private async connect(): Promise<void> {

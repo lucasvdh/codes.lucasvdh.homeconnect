@@ -61,6 +61,15 @@ class HoodDriver extends ApplianceDriver {
         device.setMappedCapabilityValue("homeconnect_ambient_light", enabled),
     );
 
+    action("set_ambient_light_color").registerRunListener(
+      async ({ device, color }: { device: Hood; color: string }) =>
+        device.setAmbientLightColor({ preset: color }),
+    );
+    action("set_ambient_light_custom_color").registerRunListener(
+      async ({ device, color }: { device: Hood; color: string }) =>
+        device.setAmbientLightColor({ hex: color }),
+    );
+
     condition("venting_level_is").registerRunListener(
       async ({ device, level }: { device: Hood; level: string }) =>
         device.getCapabilityValue("homeconnect_venting_level") === level,

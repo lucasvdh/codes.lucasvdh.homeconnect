@@ -1,0 +1,94 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Ambient light colour",
+    "nl": "Kleur sfeerverlichting",
+    "de": "Farbe Ambientelicht"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "values": [
+    {
+      "id": "CustomColor",
+      "title": {
+        "en": "Custom",
+        "nl": "Eigen kleur",
+        "de": "Eigene Farbe"
+      }
+    },
+    {
+      "id": "Color32",
+      "title": {
+        "en": "Blue",
+        "nl": "Blauw",
+        "de": "Blau"
+      }
+    },
+    {
+      "id": "Color33",
+      "title": {
+        "en": "Warm white",
+        "nl": "Warmwit",
+        "de": "Warmweiß"
+      }
+    },
+    {
+      "id": "Color34",
+      "title": {
+        "en": "White",
+        "nl": "Wit",
+        "de": "Weiß"
+      }
+    },
+    {
+      "id": "Color35",
+      "title": {
+        "en": "Cool white",
+        "nl": "Koelwit",
+        "de": "Kaltweiß"
+      }
+    },
+    {
+      "id": "Color36",
+      "title": {
+        "en": "Red",
+        "nl": "Rood",
+        "de": "Rot"
+      }
+    },
+    {
+      "id": "Color37",
+      "title": {
+        "en": "Orange",
+        "nl": "Oranje",
+        "de": "Orange"
+      }
+    },
+    {
+      "id": "Color38",
+      "title": {
+        "en": "Yellow",
+        "nl": "Geel",
+        "de": "Gelb"
+      }
+    },
+    {
+      "id": "Color39",
+      "title": {
+        "en": "Green",
+        "nl": "Groen",
+        "de": "Grün"
+      }
+    },
+    {
+      "id": "Color40",
+      "title": {
+        "en": "Cyan",
+        "nl": "Cyaan",
+        "de": "Cyan"
+      }
+    }
+  ],
+  "icon": "/assets/capability/homeconnect_ambient_light_color.svg"
+}

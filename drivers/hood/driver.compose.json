@@ -15,6 +15,7 @@
     "homeconnect_light_brightness",
     "homeconnect_ambient_light",
     "homeconnect_ambient_light_brightness",
+    "homeconnect_ambient_light_color",
     "homeconnect_program_progress",
     "homeconnect_remaining_time",
     "homeconnect_remaining_time_display",

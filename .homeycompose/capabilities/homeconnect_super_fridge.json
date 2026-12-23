@@ -1,0 +1,11 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Super cooling",
+    "nl": "Superkoelen",
+    "de": "Superkühlen"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle"
+}

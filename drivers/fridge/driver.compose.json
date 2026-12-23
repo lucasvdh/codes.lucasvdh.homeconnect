@@ -1,0 +1,88 @@
+{
+  "name": {
+    "en": "Fridge / freezer",
+    "nl": "Koelkast / vriezer",
+    "de": "Kühl- / Gefrierschrank"
+  },
+  "class": "fridge_and_freezer",
+  "capabilities": [
+    "target_temperature.fridge",
+    "target_temperature.freezer",
+    "alarm_contact.fridge",
+    "alarm_contact.freezer",
+    "homeconnect_super_fridge",
+    "homeconnect_super_freezer",
+    "homeconnect_eco_mode",
+    "homeconnect_vacation_mode"
+  ],
+  "capabilitiesOptions": {
+    "target_temperature.fridge": {
+      "title": {
+        "en": "Fridge temperature",
+        "nl": "Temperatuur koelkast",
+        "de": "Temperatur Kühlschrank"
+      },
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "decimals": 0
+    },
+    "target_temperature.freezer": {
+      "title": {
+        "en": "Freezer temperature",
+        "nl": "Temperatuur vriezer",
+        "de": "Temperatur Gefrierschrank"
+      },
+      "min": -24,
+      "max": -16,
+      "step": 1,
+      "decimals": 0
+    },
+    "alarm_contact.fridge": {
+      "title": {
+        "en": "Fridge door",
+        "nl": "Deur koelkast",
+        "de": "Tür Kühlschrank"
+      }
+    },
+    "alarm_contact.freezer": {
+      "title": {
+        "en": "Freezer door",
+        "nl": "Deur vriezer",
+        "de": "Tür Gefrierschrank"
+      }
+    }
+  },
+  "discovery": "homeconnect-mdns",
+  "images": {
+    "small": "/drivers/fridge/assets/images/small.png",
+    "large": "/drivers/fridge/assets/images/large.png",
+    "xlarge": "/drivers/fridge/assets/images/xlarge.png"
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      },
+      "options": {
+        "title": {
+          "en": "Select the fridges and freezers to add",
+          "nl": "Selecteer de koelkasten en vriezers om toe te voegen",
+          "de": "Wähle die Kühl- und Gefrierschränke aus, die hinzugefügt werden sollen"
+        }
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

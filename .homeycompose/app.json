@@ -13,9 +13,9 @@
     "de": "Home Connect (Lokal)"
   },
   "description": {
-    "en": "Keep your Bosch and Siemens appliances connected, even without the cloud",
-    "nl": "Houd je Bosch- en Siemens-apparaten verbonden, ook zonder cloud",
-    "de": "Halte deine Bosch- und Siemens-Geräte verbunden, auch ohne Cloud"
+    "en": "Keep your Bosch, Siemens and Neff appliances connected, even without the cloud",
+    "nl": "Houd je Bosch-, Siemens- en Neff-apparaten verbonden, ook zonder cloud",
+    "de": "Halte deine Bosch-, Siemens- und Neff-Geräte verbunden, auch ohne Cloud"
   },
   "category": [
     "appliances"
@@ -77,5 +77,6 @@
   },
   "source": "https://github.com/lucasvdh/codes.lucasvdh.homeconnect",
   "homepage": "https://homey-home-connect.gitbook.io/en/",
-  "support": "https://homey-home-connect.gitbook.io/en/overview/faq"
+  "support": "https://homey-home-connect.gitbook.io/en/overview/faq",
+  "homeyCommunityTopicId": 163189
 }

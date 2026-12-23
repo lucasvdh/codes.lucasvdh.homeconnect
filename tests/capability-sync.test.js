@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("path");
 
-const { planCapabilitySync } = require(
+const { planCapabilitySync, featureForCapability } = require(
   path.resolve(__dirname, "..", ".homeybuild", "lib", "capability-sync.js"),
 );
 
@@ -80,4 +80,31 @@ test("a capability is removed only when none of its feature names is present", (
     add: [],
     remove: ["measure_temperature", "homeconnect_meat_probe_temp"],
   });
+});
+
+const SETPOINT_ROWS = {
+  "Refrigeration.FridgeFreezer.Setting.SetpointTemperatureRefrigerator": "target_temperature.fridge",
+  "Refrigeration.Common.Setting.Refrigerator.SetpointTemperature": "target_temperature.fridge",
+  "Refrigeration.Common.Setting.Freezer.SetpointTemperature": "target_temperature.freezer",
+};
+
+test("a capability is written through the alias the appliance has", () => {
+  const newer = new Set(["Refrigeration.Common.Setting.Refrigerator.SetpointTemperature"]);
+  assert.equal(
+    featureForCapability(SETPOINT_ROWS, "target_temperature.fridge", newer),
+    "Refrigeration.Common.Setting.Refrigerator.SetpointTemperature",
+  );
+  const older = new Set(["Refrigeration.FridgeFreezer.Setting.SetpointTemperatureRefrigerator"]);
+  assert.equal(
+    featureForCapability(SETPOINT_ROWS, "target_temperature.fridge", older),
+    "Refrigeration.FridgeFreezer.Setting.SetpointTemperatureRefrigerator",
+  );
+});
+
+test("without a matching feature the first alias is used, and unknown capabilities have none", () => {
+  assert.equal(
+    featureForCapability(SETPOINT_ROWS, "target_temperature.fridge", new Set()),
+    "Refrigeration.FridgeFreezer.Setting.SetpointTemperatureRefrigerator",
+  );
+  assert.equal(featureForCapability(SETPOINT_ROWS, "onoff", new Set()), undefined);
 });

@@ -25,14 +25,7 @@ class HobDriver extends ApplianceDriver {
       "Cooking.Hob.Event.Error.OperatingTimeLimitReached": { triggerKey: "operatingTimeLimitReached", alert: "problem" },
       "Cooking.Common.Event.PreheatFinished": { triggerKey: "preheatFinished" },
       "BSH.Common.Event.SoftwareUpdateAvailable": { triggerKey: "softwareUpdateAvailable" },
-      // Everyday hob notifications, not errors (a zone timer or the minute minder running out).
-      "BSH.Common.Event.ProgramFinished": ignore,
-      "BSH.Common.Event.AlarmClockElapsed": ignore,
-      "BSH.Common.Event.SoftwareDownloadAvailable": ignore,
-      "BSH.Common.Event.SoftwareUpdateSuccessful": ignore,
-      "BSH.Common.Event.DemoModeRunning": ignore,
-      "BSH.Common.Event.ConnectLocalWiFi": ignore,
-      "BSH.Common.Event.CustomerServiceRequest": ignore,
+      // Hob notifications that aren't errors; the shared ones are in COMMON_EVENTS.
       "BSH.Common.Event.Favorite.001.ExternalTrigger": ignore,
       "BSH.Common.Event.Favorite.002.ExternalTrigger": ignore,
       "Cooking.Common.Event.ConfirmActionAtAppliance": ignore,

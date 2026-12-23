@@ -107,7 +107,8 @@
     "type_FridgeFreezer": "Kühl-Gefrierkombination",
     "type_Refrigerator": "Kühlschrank",
     "type_Freezer": "Gefrierschrank",
-    "type_CookProcessor": "Küchenmaschine"
+    "type_CookProcessor": "Küchenmaschine",
+    "type_WarmingDrawer": "Wärmeschublade"
   },
   "alert": {
     "AquaStopOccured": "Aqua-Stop ausgelöst",

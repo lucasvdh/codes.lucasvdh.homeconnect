@@ -73,7 +73,8 @@ function ovenEvents(prefix: string): Record<string, EventSpec> {
     FillWaterContainer: water("fill"),
     WaterContainerEmpty: water("fill"),
     WaterContainerNearlyEmpty: water("nearly_empty"),
-    EmptyWaterContainer: water("empty"),
+    // Comes after every steam program, so no maintenance alert.
+    EmptyWaterContainer: withToken("waterContainerAttention", "kind", "empty"),
     InsertWaterContainer: water("insert"),
   };
   return {

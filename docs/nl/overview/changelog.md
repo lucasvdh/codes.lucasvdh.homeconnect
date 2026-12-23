@@ -4,6 +4,10 @@ description: Wat er per versie veranderd is
 
 # Wijzigingen
 
+## 1.7.1
+
+Koelkasten, vriezers en warmhoudlades hebben nu een echte foto.
+
 ## 1.7.0
 
 Nieuwe apparaten: kookplaten, warmhoudlades, koelkasten, vriezers en was-droogcombinaties. Kies een programma op het apparaat zelf, met je favorieten bovenaan. Afzuigkappen: de ventilatorstand wijzigen en uitzetten zou nu op meer modellen moeten werken. Een verbinding die stilletjes wegvalt wordt binnen een minuut opgemerkt en hersteld. Nieuw zijn energie- en waterverbruik voor apparaten die dat bijhouden, magnetronvermogen, de binnenverlichting, de kleur van de sfeerverlichting van een afzuigkap, en Flow-kaarten voor onderhoud en voor al je apparaten tegelijk. Alledaagse meldingen tellen niet meer als probleem. Veel hiervan is nieuw, laat weten hoe het werkt.

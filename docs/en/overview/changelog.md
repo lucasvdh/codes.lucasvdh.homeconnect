@@ -4,6 +4,10 @@ description: What changed in each version
 
 # Changelog
 
+## 1.7.1
+
+Fridges, freezers and warming drawers now have a proper photo.
+
 ## 1.7.0
 
 New appliances: hobs, warming drawers, fridges, freezers and washer dryers. Choose a program on the device itself, with your favorites first. Extractor hoods: changing the fan level and switching off should now work on more models. A connection that dies silently is noticed within a minute and restored. New are energy and water use for appliances that keep count, microwave power, the interior light, a hood's ambient light colour, and Flow cards for maintenance and for all appliances at once. Everyday notifications no longer count as a problem. A lot of this is new, please report how it works for you.

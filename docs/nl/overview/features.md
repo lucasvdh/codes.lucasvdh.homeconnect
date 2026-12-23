@@ -31,6 +31,12 @@ Weigert het apparaat een programma, dan springt de keuzelijst terug en krijg je 
 
 De afzuigkap heeft een eigen moduskeuze. Kookplaten en koelkasten hebben geen programma's om te kiezen.
 
+## Energie en water
+
+Apparaten die dit bijhouden, vooral nieuwere wasmachines en was-droogcombinaties, krijgen een energiemeter (kWh) en een watermeter (m³) die Homey Energie gebruikt, plus de energie en het water van het laatste programma. Ze verschijnen zodra het apparaat voor het eerst een waarde meldt, meestal als een programma klaar is, en veranderen alleen aan het einde van een programma. Een actueel vermogen in watt is er niet: het apparaat stuurt dat niet.
+
+Meet je het apparaat al met een slimme stekker, sluit dan een van de twee uit van Homey Energie (apparaatinstellingen), anders telt het dubbel.
+
 ## Flows voor alle apparaten
 
 Deze kaarten horen niet bij één apparaat. Kies een apparaat, of **Elk apparaat** zodat één Flow ze allemaal afvangt.

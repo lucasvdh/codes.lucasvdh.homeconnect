@@ -31,6 +31,12 @@ If the appliance refuses a program, the picker goes back and you see an error. S
 
 The extractor hood has its own mode picker. Hobs and fridges have no programs to choose.
 
+## Energy and water
+
+Appliances that keep count, mostly newer washing machines and washer-dryers, get an energy meter (kWh) and a water meter (m³) that Homey Energy uses, plus the energy and water of the last program. They appear once the appliance first reports a value, usually when a program finishes, and only change at the end of a program. There is no live power reading in watts: the appliance doesn't send one.
+
+If you already measure the appliance with a smart plug, exclude one of the two from Homey Energy (device settings), otherwise it is counted twice.
+
 ## Flows for all appliances
 
 These cards aren't tied to one appliance. Pick a specific appliance, or **Any appliance** so one Flow covers them all.

@@ -35,6 +35,7 @@ import { ReachabilityReporter } from "./reachability";
 import { featureForCapability, planCapabilitySync } from "./capability-sync";
 import { ALIASED_ROWS } from "./feature-aliases";
 import { ChangeTracker, changeToken } from "./change-trigger";
+import { CONSUMPTION_COUNTERS, ConsumptionCounter, nextConsumptionValue } from "./consumption";
 import {
   Decoder,
   Encoder,
@@ -1000,6 +1001,12 @@ export class ApplianceDevice extends Homey.Device {
         continue;
       }
 
+      const counter = CONSUMPTION_COUNTERS[name];
+      if (counter) {
+        await this.applyConsumption(counter, raw);
+        continue;
+      }
+
       const mapping = CAPABILITY_MAP[name];
       if (!mapping || !this.hasCapability(mapping.capability)) continue;
 
@@ -1042,6 +1049,17 @@ export class ApplianceDevice extends Homey.Device {
     this.reconcileDerivedState();
     await this.observePrograms(values);
     await this.onValuesApplied(values);
+  }
+
+  private async applyConsumption(counter: ConsumptionCounter, raw: unknown): Promise<void> {
+    const { capability } = counter;
+    const current = this.hasCapability(capability) ? this.getCapabilityValue(capability) : null;
+    const value = nextConsumptionValue(counter, raw, current);
+    if (value == null) return;
+    if (!this.hasCapability(capability)) {
+      await this.addCapability(capability).catch(this.error);
+    }
+    await this.setCapabilityValue(capability, value as never).catch(this.error);
   }
 
   protected async onValuesApplied(_values: Record<string, unknown>): Promise<void> {}

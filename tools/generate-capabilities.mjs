@@ -693,6 +693,36 @@ const caps = [
 <path d="M10 21h4"/>
 <path d="M12 3a6 6 0 0 0-4 10.5c1 .9 1 1.8 1 2.500h6c0-.7 0-1.600 1-2.500A6 6 0 0 0 12 3z"/>`),
   },
+  {
+    id: "homeconnect_last_program_energy",
+    json: {
+      type: "number",
+      title: { en: "Energy last program", nl: "Energie laatste programma", de: "Energie letztes Programm" },
+      units: { en: "kWh", nl: "kWh", de: "kWh" },
+      decimals: 2,
+      min: 0,
+      getable: true,
+      setable: false,
+      insights: true,
+      uiComponent: "sensor",
+    },
+    svg: svg(`<path d="M13 2L5 13h6l-1 9 8-11h-6l1-9z"/>`),
+  },
+  {
+    id: "homeconnect_last_program_water",
+    json: {
+      type: "number",
+      title: { en: "Water last program", nl: "Water laatste programma", de: "Wasser letztes Programm" },
+      units: { en: "L", nl: "L", de: "l" },
+      decimals: 1,
+      min: 0,
+      getable: true,
+      setable: false,
+      insights: true,
+      uiComponent: "sensor",
+    },
+    svg: svg(`<path d="M12 3C7 10 6 14 6 16a6 6 0 0 0 12 0c0-2-1-6-6-13z"/>`),
+  },
 ];
 
 function writeFile(p, content) {

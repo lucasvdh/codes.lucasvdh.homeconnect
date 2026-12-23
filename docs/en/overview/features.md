@@ -27,7 +27,7 @@ Ovens, dishwashers, washing machines, tumble dryers, washer dryers, coffee machi
 - Follow-up programs such as keeping warm after baking, and programs the appliance can't run remotely, are not in the picker either.
 - Program names come from the appliance and are in English.
 
-If the appliance refuses a program, the picker goes back and you see an error. Some ovens only accept a heating mode together with its default temperature and duration. If yours was already in Homey, log in again in the app settings and restart the app once, so Homey knows those defaults.
+If the appliance refuses a program, the picker goes back and you see an error. Some ovens only accept a heating mode together with its default temperature and duration. If yours was already in Homey, press **Refresh appliances** in the app settings and restart the app once, so Homey knows those defaults. If you paired with a `devices.json`, that button is greyed out: log in with your browser once via **Pair again** instead.
 
 The extractor hood has its own mode picker. Hobs and fridges have no programs to choose.
 

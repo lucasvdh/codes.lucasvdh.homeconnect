@@ -813,6 +813,14 @@
         "nl": "Ovenverlichting !{{is|is niet}} aan",
         "de": "Backofenbeleuchtung !{{ist|ist nicht}} eingeschaltet"
       }
+    },
+    {
+      "id": "oven_interior_light_is_on",
+      "title": {
+        "en": "The interior light !{{is|is not}} on",
+        "nl": "De binnenverlichting !{{is|is niet}} aan",
+        "de": "Die Innenbeleuchtung !{{ist|ist nicht}} an"
+      }
     }
   ],
   "actions": [

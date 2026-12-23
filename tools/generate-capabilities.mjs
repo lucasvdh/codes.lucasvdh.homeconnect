@@ -680,6 +680,19 @@ const caps = [
 <path d="M6 10q1.5-1.5 3 0t3 0"/>
 <path d="M6 14q1.5-1.5 3 0t3 0"/>`),
   },
+  {
+    id: "homeconnect_interior_light",
+    json: {
+      type: "boolean",
+      title: { en: "Interior light active", nl: "Binnenverlichting brandt", de: "Innenbeleuchtung an" },
+      getable: true,
+      setable: false,
+      uiComponent: "sensor",
+    },
+    svg: svg(`<path d="M9 18h6"/>
+<path d="M10 21h4"/>
+<path d="M12 3a6 6 0 0 0-4 10.5c1 .9 1 1.8 1 2.500h6c0-.7 0-1.600 1-2.500A6 6 0 0 0 12 3z"/>`),
+  },
 ];
 
 function writeFile(p, content) {

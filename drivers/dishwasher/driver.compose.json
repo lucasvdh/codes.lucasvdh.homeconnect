@@ -22,6 +22,7 @@
     "homeconnect_local_control_active",
     "homeconnect_program_count_started",
     "homeconnect_child_lock",
+    "homeconnect_interior_light",
     "homeconnect_program_phase",
     "homeconnect_energy_forecast",
     "homeconnect_water_forecast",

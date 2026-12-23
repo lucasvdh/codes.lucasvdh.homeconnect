@@ -34,6 +34,7 @@ const SHARED_CAPS = [
 const OVEN_CAPS = [
   ...SHARED_CAPS,
   "measure_temperature",
+  "homeconnect_interior_light",
   "homeconnect_program_duration",
   "homeconnect_microwave_power",
   "homeconnect_meat_probe_plugged",
@@ -51,6 +52,7 @@ const OVEN_CAPS = [
 
 const DISHWASHER_CAPS = [
   ...SHARED_CAPS,
+  "homeconnect_interior_light",
   "homeconnect_program_phase",
   "homeconnect_energy_forecast",
   "homeconnect_water_forecast",
@@ -485,6 +487,17 @@ function sharedActions(prefix) {
       title: { en: "Turn off (standby)", nl: "Uitschakelen (stand-by)" },
     },
   ];
+}
+
+function interiorLightCondition(prefix) {
+  return {
+    id: `${prefix}_interior_light_is_on`,
+    title: {
+      en: "The interior light !{{is|is not}} on",
+      nl: "De binnenverlichting !{{is|is niet}} aan",
+      de: "Die Innenbeleuchtung !{{ist|ist nicht}} an",
+    },
+  };
 }
 
 // ---- Oven-only -----------------------------------------------------------
@@ -2085,7 +2098,7 @@ if (want("oven")) {
 
   writeFlow("drivers/oven/driver.flow.compose.json", {
     triggers: [...sharedTriggers("oven"), ...OVEN_EVENT_TRIGGERS],
-    conditions: [...sharedConditions("oven"), ...OVEN_CONDITIONS],
+    conditions: [...sharedConditions("oven"), ...OVEN_CONDITIONS, interiorLightCondition("oven")],
     actions: [...ovenActions, ...OVEN_ACTIONS],
   });
 }
@@ -2097,7 +2110,11 @@ if (want("dishwasher")) {
 
   writeFlow("drivers/dishwasher/driver.flow.compose.json", {
     triggers: [...sharedTriggers("dishwasher"), ...DISHWASHER_EVENT_TRIGGERS],
-    conditions: [...sharedConditions("dishwasher"), ...DISHWASHER_CONDITIONS],
+    conditions: [
+      ...sharedConditions("dishwasher"),
+      ...DISHWASHER_CONDITIONS,
+      interiorLightCondition("dishwasher"),
+    ],
     actions: sharedActions("dishwasher"),
   });
 }

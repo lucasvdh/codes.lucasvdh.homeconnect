@@ -39,11 +39,11 @@ These cards aren't tied to one appliance. Pick a specific appliance, or **Any ap
 
 ## Oven
 
-Cavity temperature, meat probe (plugged in, temperature, target), microwave power on combination ovens, fast preheat, oven light, kitchen timer, pyrolysis level and display settings. Triggers for preheat finished, meat probe target reached, kitchen timer elapsed, insert or turn food, and cleaning reminders. Steam ovens also get **Descaling is needed** and **The water tank needs attention**, with the reason as a token: `fill`, `nearly_empty`, `empty` or `insert`. Actions to start a program, set the target temperature, microwave power (for the selected or running program), meat probe target, kitchen timer, oven light and fast preheat.
+Cavity temperature, meat probe (plugged in, temperature, target), microwave power on combination ovens, whether the interior light is on, fast preheat, oven light, kitchen timer, pyrolysis level and display settings. Triggers for preheat finished, meat probe target reached, kitchen timer elapsed, insert or turn food, and cleaning reminders. Steam ovens also get **Descaling is needed** and **The water tank needs attention**, with the reason as a token: `fill`, `nearly_empty`, `empty` or `insert`. Actions to start a program, set the target temperature, microwave power (for the selected or running program), meat probe target, kitchen timer, oven light and fast preheat.
 
 ## Dishwasher
 
-Program phase, energy and water forecast, half load, silence, extra dry, hygiene and other options, rinse aid level and machine care counter. Triggers for salt or rinse aid low, filter check, machine care, drain problems and AquaStop. Actions to start, select, pause, resume or delay a program and to set the child lock.
+Program phase, energy and water forecast, half load, silence, extra dry, hygiene and other options, rinse aid level, machine care counter and whether the interior light is on. Triggers for salt or rinse aid low, filter check, machine care, drain problems and AquaStop. Actions to start, select, pause, resume or delay a program and to set the child lock.
 
 ## Washing machine
 

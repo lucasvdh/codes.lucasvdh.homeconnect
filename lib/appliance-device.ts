@@ -116,6 +116,10 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
     capability: "homeconnect_local_control_active",
     decode: decodeBool,
   },
+  "BSH.Common.Status.InteriorIlluminationActive": {
+    capability: "homeconnect_interior_light",
+    decode: decodeBool,
+  },
   "BSH.Common.Status.Program.All.Count.Started": {
     capability: "homeconnect_program_count_started",
     decode: decodeNumber,

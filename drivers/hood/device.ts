@@ -1,13 +1,13 @@
 "use strict";
 
 import { ApplianceDevice } from "../../lib/appliance-device";
+import { ApplianceRejectedError } from "../../lib/home-connect-client";
 import { HoodMode, PickedMode, hoodModeFor, modeToShow } from "../../lib/hood-mode";
+import { INTENSIVE_LEVEL, VENTING_LEVEL, ventingAttempts } from "../../lib/hood-venting";
 
 const VENTING_PROGRAM = "Cooking.Common.Program.Hood.Venting";
 const AUTOMATIC_PROGRAM = "Cooking.Common.Program.Hood.Automatic";
 const DELAYED_SHUTOFF_PROGRAM = "Cooking.Common.Program.Hood.DelayedShutOff";
-const VENTING_LEVEL = "Cooking.Common.Option.Hood.VentingLevel";
-const INTENSIVE_LEVEL = "Cooking.Common.Option.Hood.IntensiveLevel";
 const ABORT_PROGRAM = "BSH.Common.Command.AbortProgram";
 
 const PROGRAM_BY_MODE: Record<string, string> = {
@@ -16,14 +16,16 @@ const PROGRAM_BY_MODE: Record<string, string> = {
   DelayedShutOff: DELAYED_SHUTOFF_PROGRAM,
 };
 
-// The fan stage is an option of the running program, not a setting: picking one starts Venting
-// unless it already runs.
+// The fan stage is an option of the running program, not a setting. Written as a value it is
+// acknowledged but often ignored, so every change starts Venting again, like the Home Connect app.
 class HoodDevice extends ApplianceDevice {
   private pickedMode: PickedMode | null = null;
 
   async onInit(): Promise<void> {
     await super.onInit();
     await this.syncModeCapability();
+    await this.offerSupportedOptions("homeconnect_venting_level", VENTING_LEVEL);
+    await this.offerSupportedOptions("homeconnect_intensive_level", INTENSIVE_LEVEL);
     if (this.hasCapability("homeconnect_hood_mode")) {
       this.registerCapabilityListener("homeconnect_hood_mode", (value: unknown) =>
         this.setMode(String(value)),
@@ -45,22 +47,29 @@ class HoodDevice extends ApplianceDevice {
   }
 
   async setVentingLevel(level: string): Promise<void> {
-    if (level === "FanOff") {
-      await this.stopFan();
-    } else if (this.isRunning(VENTING_PROGRAM)) {
-      await this.setSettingValue(VENTING_LEVEL, level);
-    } else {
-      await this.startProgramWithOptions(VENTING_PROGRAM, { [VENTING_LEVEL]: level });
-    }
+    if (level === "FanOff") await this.stopFan();
+    else await this.startVenting({ [VENTING_LEVEL]: level });
   }
 
   async setIntensiveLevel(level: string): Promise<void> {
-    if (this.isProgramRunning()) {
-      // The appliance rejects it for programs without the option; that error reaches the Flow.
-      await this.setSettingValue(INTENSIVE_LEVEL, level);
-    } else if (level !== "IntensiveStageOff") {
-      await this.startProgramWithOptions(VENTING_PROGRAM, { [INTENSIVE_LEVEL]: level });
+    if (level !== "IntensiveStageOff") {
+      await this.startVenting({ [INTENSIVE_LEVEL]: level });
+    } else if (this.isRunning(VENTING_PROGRAM)) {
+      await this.startVenting({ [VENTING_LEVEL]: this.currentOrLowestFanStage() });
     }
+  }
+
+  private async startVenting(chosen: Record<string, unknown>): Promise<void> {
+    const attempts = ventingAttempts(chosen, (name) => this.findFeature(name));
+    for (const options of attempts.slice(0, -1)) {
+      try {
+        await this.startProgramWithOptions(VENTING_PROGRAM, options);
+        return;
+      } catch (err) {
+        if (!(err instanceof ApplianceRejectedError)) throw err;
+      }
+    }
+    await this.startProgramWithOptions(VENTING_PROGRAM, attempts[attempts.length - 1]);
   }
 
   async setMode(mode: string): Promise<void> {
@@ -78,9 +87,7 @@ class HoodDevice extends ApplianceDevice {
       await this.stopFan();
     } else if (mode === "Venting") {
       if (this.isRunning(VENTING_PROGRAM)) return;
-      await this.startProgramWithOptions(VENTING_PROGRAM, {
-        [VENTING_LEVEL]: this.currentOrLowestFanStage(),
-      });
+      await this.startVenting({ [VENTING_LEVEL]: this.currentOrLowestFanStage() });
     } else if (Object.prototype.hasOwnProperty.call(PROGRAM_BY_MODE, mode)) {
       await this.startProgramWithOptions(PROGRAM_BY_MODE[mode]);
     } else {
@@ -128,11 +135,10 @@ class HoodDevice extends ApplianceDevice {
     if (!this.isProgramRunning()) return;
     if (this.findUid(ABORT_PROGRAM) != null) {
       await this.sendCommand("AbortProgram");
-    } else if (this.isRunning(VENTING_PROGRAM)) {
-      // No AbortProgram on this model: dropping the stage ends Venting.
-      await this.setSettingValue(VENTING_LEVEL, "FanOff");
     } else {
-      throw new Error(this.homey.__("device.error.feature_not_supported"));
+      // Without AbortProgram the Home Connect app switches the hood off; not every hood accepts
+      // stage 0 as a way to stop.
+      await this.setMappedCapabilityValue("onoff", false);
     }
   }
 

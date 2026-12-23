@@ -445,6 +445,8 @@ export const EVENT_MAPS = {
   hob,
   warmingdrawer,
   washer,
+  // Two appliance descriptions list exactly the events of a washer, none of a dryer.
+  washerdryer: washer,
   dryer,
   dishwasher,
   coffeemaker,

@@ -20,7 +20,7 @@ Most types also have door state, child lock, delayed start, and the **Start the 
 
 ## Choosing a program
 
-Ovens, dishwashers, washing machines, tumble dryers, coffee machines and warming drawers have a **Program** picker on the device. Picking a program selects it on the appliance, it does **not** start it. Start it on the appliance or, except on coffee machines, with the **Start the selected program** action. The picker also follows what you select on the appliance.
+Ovens, dishwashers, washing machines, tumble dryers, washer dryers, coffee machines and warming drawers have a **Program** picker on the device. Picking a program selects it on the appliance, it does **not** start it. Start it on the appliance or, except on coffee machines, with the **Start the selected program** action. The picker also follows what you select on the appliance.
 
 - Favorites you saved on the appliance are listed first, under the name you gave them.
 - Ovens have hundreds of automatic recipes. These are not in the picker, to keep it usable. You can find them by typing in the program field of a Flow card. A recipe you select on the appliance does show in the picker.
@@ -60,6 +60,14 @@ Wash temperature and spin speed (also as plain numbers for Flow comparisons), pr
 ## Tumble dryer
 
 Drying target, wrinkle guard, gentle drying and process phase. Triggers for **The lint filter needs cleaning** and **The condensate container is full**. Actions to start, select, pause, resume or delay a program and to set the drying target.
+
+## Washer dryer
+
+Everything a washing machine has, plus the mode (wash, wash and dry, or dry), the drying target and HygieneCare. A condition and an action for the mode, and an action to set the drying target. Which options you can change depends on the selected program.
+
+{% hint style="info" %}
+Washer dryer support is new and built from appliance data of other projects that use the same local protocol, not from a tester's appliance. Please report how it works for your model.
+{% endhint %}
 
 ## Extractor hood
 

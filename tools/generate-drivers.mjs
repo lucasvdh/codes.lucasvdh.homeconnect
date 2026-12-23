@@ -116,6 +116,13 @@ const WASHER_CAPS = [
   "homeconnect_water_forecast",
 ];
 
+const WASHERDRYER_CAPS = [
+  ...WASHER_CAPS,
+  "homeconnect_laundry_mode",
+  "homeconnect_drying_target",
+  "homeconnect_hygiene_care",
+];
+
 const DRYER_CAPS = [
   ...SHARED_CAPS,
   "homeconnect_drying_target",
@@ -158,7 +165,7 @@ function sharedTriggers(prefix) {
       id: `${prefix}_program_finished`,
       title: { en: "A program finished", nl: "Een programma is klaar" },
       hint: {
-        en: `Triggers when the ${prefix}'s operation state becomes Finished.`,
+        en: `Triggers when the ${prefix === "washerdryer" ? NOUNS.washerdryer.en : prefix}'s operation state becomes Finished.`,
         nl: "Wordt geactiveerd wanneer de bedrijfstoestand Klaar wordt.",
       },
     },
@@ -388,6 +395,7 @@ const NOUNS = {
   oven: { en: "oven", nl: "oven", de: "am Backofen" },
   dishwasher: { en: "dishwasher", nl: "vaatwasser", de: "am Geschirrspüler" },
   washer: { en: "washing machine", nl: "wasmachine", de: "an der Waschmaschine" },
+  washerdryer: { en: "washer dryer", nl: "was-droogcombinatie", de: "am Waschtrockner" },
   dryer: { en: "dryer", nl: "droger", de: "am Trockner" },
   hood: { en: "hood", nl: "afzuigkap", de: "an der Dunstabzugshaube" },
   hob: { en: "hob", nl: "kookplaat", de: "am Kochfeld" },
@@ -964,6 +972,8 @@ const DE_DICT = {
   "Start [[program]]": "[[program]] starten",
   "Requires remote start to be enabled on the dishwasher first.": "Erfordert, dass Fernstart zuerst am Geschirrspüler aktiviert ist.",
   "Triggers when the washer's operation state becomes Finished.": "Wird ausgelöst, wenn der Betriebszustand der Waschmaschine Fertig wird.",
+  "Triggers when the washer dryer's operation state becomes Finished.": "Wird ausgelöst, wenn der Betriebszustand des Waschtrockners Fertig wird.",
+  "Requires remote start to be enabled on the washer dryer first.": "Erfordert, dass Fernstart zuerst am Waschtrockner aktiviert ist.",
   "Triggers when the dryer's operation state becomes Finished.": "Wird ausgelöst, wenn der Betriebszustand des Wäschetrockners Fertig wird.",
   "Requires remote start to be enabled on the washing machine first.": "Erfordert, dass Fernstart zuerst an der Waschmaschine aktiviert ist.",
   "Requires remote start to be enabled on the dryer first.": "Erfordert, dass Fernstart zuerst am Wäschetrockner aktiviert ist.",
@@ -1027,6 +1037,7 @@ const HIGHLIGHTED = new Set([
   "dishwasher_program_finished", "dishwasher_rinse_aid_low", "dishwasher_is_running",
   "dishwasher_door_is_open", "dishwasher_start_program",
   "washer_program_finished", "washer_idos_low", "washer_is_running", "washer_start_program",
+  "washerdryer_program_finished", "washerdryer_is_running", "washerdryer_start_program",
   "dryer_program_finished", "dryer_is_running", "dryer_start_program",
   "hood_grease_filter_saturated", "hood_is_running", "hood_set_venting_level",
   "coffeemaker_bean_container_empty", "coffeemaker_water_tank_empty", "coffeemaker_is_running",
@@ -1155,6 +1166,63 @@ const DRYING_TARGET_VALUES = [
   { id: "CupboardDryPlus", label: { en: "Cupboard dry plus", nl: "Kastdroog plus" } },
   { id: "ExtraDry", label: { en: "Extra dry", nl: "Extra droog" } },
 ];
+
+const LAUNDRY_MODE_ARG = {
+  name: "value",
+  type: "dropdown",
+  title: { en: "Mode", nl: "Modus", de: "Modus" },
+  values: [
+    { id: "Washing", label: { en: "wash", nl: "wassen", de: "Waschen" } },
+    { id: "WashingAndDrying", label: { en: "wash and dry", nl: "wassen en drogen", de: "Waschen und Trocknen" } },
+    { id: "Drying", label: { en: "dry", nl: "drogen", de: "Trocknen" } },
+  ],
+};
+
+const WASHERDRYER_CONDITIONS = [
+  {
+    id: "washerdryer_mode_is",
+    title: { en: "The mode !{{is|is not}}", nl: "De modus !{{is|is niet}}", de: "Der Modus !{{ist|ist nicht}}" },
+    titleFormatted: {
+      en: "The mode !{{is|is not}} [[value]]",
+      nl: "De modus !{{is|is niet}} [[value]]",
+      de: "Der Modus !{{ist|ist nicht}} [[value]]",
+    },
+    args: [LAUNDRY_MODE_ARG],
+  },
+];
+
+const WASHERDRYER_ACTIONS = [
+  {
+    id: "washerdryer_set_mode",
+    title: { en: "Set the mode", nl: "Stel de modus in", de: "Modus einstellen" },
+    titleFormatted: {
+      en: "Set the mode to [[value]]",
+      nl: "Stel de modus in op [[value]]",
+      de: "Modus auf [[value]] einstellen",
+    },
+    args: [LAUNDRY_MODE_ARG],
+  },
+  {
+    id: "washerdryer_set_drying_target",
+    title: { en: "Set drying target", nl: "Stel droogdoel in" },
+    titleFormatted: {
+      en: "Set drying target to [[value]]",
+      nl: "Stel droogdoel in op [[value]]",
+    },
+    args: [
+      {
+        name: "value",
+        type: "dropdown",
+        title: { en: "Drying target", nl: "Droogdoel" },
+        values: DRYING_TARGET_VALUES.filter(({ id }) => id !== "ExtraDry"),
+      },
+    ],
+  },
+];
+
+// Washer cards under another driver's prefix.
+const asWasherDryer = (cards) =>
+  cards.map((card) => ({ ...card, id: card.id.replace(/^washer_/, "washerdryer_") }));
 
 const DRYER_EVENT_TRIGGERS = [
   {
@@ -2195,6 +2263,27 @@ if (want("washer")) {
       estimatedTimeCondition("washer"),
     ],
     actions: [...sharedActions("washer"), ...WASHER_ACTIONS],
+  });
+}
+
+if (want("washerdryer")) {
+  const compose = readJson("drivers/washerdryer/driver.compose.json");
+  compose.capabilities = WASHERDRYER_CAPS;
+  writeJson("drivers/washerdryer/driver.compose.json", compose);
+
+  writeFlow("drivers/washerdryer/driver.flow.compose.json", {
+    triggers: [...sharedTriggers("washerdryer"), ...asWasherDryer(WASHER_EVENT_TRIGGERS)],
+    conditions: [
+      ...sharedConditions("washerdryer"),
+      ...asWasherDryer(WASHER_CONDITIONS),
+      ...WASHERDRYER_CONDITIONS,
+      estimatedTimeCondition("washerdryer"),
+    ],
+    actions: [
+      ...sharedActions("washerdryer"),
+      ...asWasherDryer(WASHER_ACTIONS),
+      ...WASHERDRYER_ACTIONS,
+    ],
   });
 }
 

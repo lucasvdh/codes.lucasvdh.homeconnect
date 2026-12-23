@@ -1,0 +1,12 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "HygieneCare",
+    "nl": "HygieneCare",
+    "de": "HygieneCare"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "icon": "/assets/capability/homeconnect_hygiene_plus.svg"
+}

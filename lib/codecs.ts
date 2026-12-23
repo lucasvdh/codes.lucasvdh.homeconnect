@@ -18,6 +18,13 @@ export function formatMinutes(minutes: unknown): string | null {
 
 export const decodeBool: Decoder = (v) => v === true || v === "true" || v === 1 || v === "1";
 
+// "600Watt" -> "600 W"; "Max" has no wattage.
+export const decodeMicrowavePower: Decoder = (v) => {
+  if (v === "Max") return v;
+  const watts = typeof v === "string" ? /^(\d+)Watt$/.exec(v) : null;
+  return watts ? `${watts[1]} W` : null;
+};
+
 export const decodeSecondsToMinutes: Decoder = (v) => {
   if (v == null) return null;
   const n = typeof v === "number" ? v : Number(v);

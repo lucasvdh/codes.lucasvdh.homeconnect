@@ -118,3 +118,12 @@ test("decodePowerState is only true for On", () => {
     assert.equal(c.decodePowerState(value), false, String(value));
   }
 });
+
+// Member names from the MicrowavePower enum of a Siemens HN978GMB1.
+test("decodeMicrowavePower shows watts, and nothing when the magnetron is off", () => {
+  assert.equal(c.decodeMicrowavePower("90Watt"), "90 W");
+  assert.equal(c.decodeMicrowavePower("600Watt"), "600 W");
+  assert.equal(c.decodeMicrowavePower("Max"), "Max");
+  assert.equal(c.decodeMicrowavePower("Off"), null);
+  assert.equal(c.decodeMicrowavePower(72), null);
+});

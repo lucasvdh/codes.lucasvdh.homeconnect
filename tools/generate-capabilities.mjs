@@ -666,6 +666,20 @@ const caps = [
 <path d="M16 18l3 3"/>
 <path d="M19 18l-3 3"/>`),
   },
+  {
+    id: "homeconnect_microwave_power",
+    json: {
+      type: "string",
+      title: { en: "Microwave power", nl: "Magnetronvermogen", de: "Mikrowellenleistung" },
+      getable: true,
+      setable: false,
+      uiComponent: "sensor",
+    },
+    svg: svg(`<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="M15 5v14"/>
+<path d="M6 10q1.5-1.5 3 0t3 0"/>
+<path d="M6 14q1.5-1.5 3 0t3 0"/>`),
+  },
 ];
 
 function writeFile(p, content) {

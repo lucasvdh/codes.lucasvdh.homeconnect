@@ -39,7 +39,7 @@ Deze kaarten horen niet bij één apparaat. Kies een apparaat, of **Elk apparaat
 
 ## Oven
 
-Ovenruimtetemperatuur, kerntemperatuurmeter (aangesloten, temperatuur, doel), snel voorverwarmen, ovenlamp, kookwekker, pyrolyseniveau en display-instellingen. Triggers voor voorverwarmen klaar, kerntemperatuur bereikt, kookwekker afgelopen, gerecht plaatsen of omdraaien en schoonmaakherinneringen. Stoomovens hebben ook **Ontkalken is nodig** en **Het waterreservoir vraagt aandacht**, met de reden als token: `fill` (vullen), `nearly_empty` (bijna leeg), `empty` (legen) of `insert` (plaatsen). Acties om een programma te starten en de doeltemperatuur, kerntemperatuur, kookwekker, ovenlamp en snel voorverwarmen in te stellen.
+Ovenruimtetemperatuur, kerntemperatuurmeter (aangesloten, temperatuur, doel), magnetronvermogen bij combi-ovens, snel voorverwarmen, ovenlamp, kookwekker, pyrolyseniveau en display-instellingen. Triggers voor voorverwarmen klaar, kerntemperatuur bereikt, kookwekker afgelopen, gerecht plaatsen of omdraaien en schoonmaakherinneringen. Stoomovens hebben ook **Ontkalken is nodig** en **Het waterreservoir vraagt aandacht**, met de reden als token: `fill` (vullen), `nearly_empty` (bijna leeg), `empty` (legen) of `insert` (plaatsen). Acties om een programma te starten en de doeltemperatuur, het magnetronvermogen (van het geselecteerde of lopende programma), kerntemperatuur, kookwekker, ovenlamp en snel voorverwarmen in te stellen.
 
 ## Vaatwasser
 

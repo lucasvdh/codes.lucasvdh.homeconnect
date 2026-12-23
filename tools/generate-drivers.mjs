@@ -35,6 +35,7 @@ const OVEN_CAPS = [
   ...SHARED_CAPS,
   "measure_temperature",
   "homeconnect_program_duration",
+  "homeconnect_microwave_power",
   "homeconnect_meat_probe_plugged",
   "homeconnect_meat_probe_temp",
   "homeconnect_meat_probe_target",
@@ -639,6 +640,16 @@ const OVEN_ACTIONS = [
     ],
   },
   {
+    id: "oven_set_microwave_power",
+    title: { en: "Set microwave power", nl: "Stel magnetronvermogen in" },
+    titleFormatted: { en: "Set microwave power to [[power]]", nl: "Stel magnetronvermogen in op [[power]]" },
+    hint: {
+      en: "For the selected or running program. Programs without a microwave setting refuse it.",
+      nl: "Voor het geselecteerde of lopende programma. Programma's zonder magnetroninstelling weigeren dit.",
+    },
+    args: [{ name: "power", type: "autocomplete", title: { en: "Power", nl: "Vermogen" } }],
+  },
+  {
     id: "oven_set_meat_probe_target",
     title: { en: "Set meat probe target", nl: "Stel vleesthermometer-streefwaarde in" },
     titleFormatted: {
@@ -783,6 +794,10 @@ const DISHWASHER_CONDITIONS = [
 // ---------------------------------------------------------------------------
 
 const DE_DICT = {
+  "Set microwave power": "Mikrowellenleistung einstellen",
+  "Set microwave power to [[power]]": "Mikrowellenleistung auf [[power]] einstellen",
+  "For the selected or running program. Programs without a microwave setting refuse it.": "Für das ausgewählte oder laufende Programm. Programme ohne Mikrowelleneinstellung lehnen dies ab.",
+  "Power": "Leistung",
   "1": "1",
   "2": "2",
   "A program finished": "Ein Programm ist fertig",

@@ -1045,6 +1045,35 @@
       ]
     },
     {
+      "id": "oven_set_microwave_power",
+      "title": {
+        "en": "Set microwave power",
+        "nl": "Stel magnetronvermogen in",
+        "de": "Mikrowellenleistung einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set microwave power to [[power]]",
+        "nl": "Stel magnetronvermogen in op [[power]]",
+        "de": "Mikrowellenleistung auf [[power]] einstellen"
+      },
+      "hint": {
+        "en": "For the selected or running program. Programs without a microwave setting refuse it.",
+        "nl": "Voor het geselecteerde of lopende programma. Programma's zonder magnetroninstelling weigeren dit.",
+        "de": "Für das ausgewählte oder laufende Programm. Programme ohne Mikrowelleneinstellung lehnen dies ab."
+      },
+      "args": [
+        {
+          "name": "power",
+          "type": "autocomplete",
+          "title": {
+            "en": "Power",
+            "nl": "Vermogen",
+            "de": "Leistung"
+          }
+        }
+      ]
+    },
+    {
       "id": "oven_set_meat_probe_target",
       "title": {
         "en": "Set meat probe target",

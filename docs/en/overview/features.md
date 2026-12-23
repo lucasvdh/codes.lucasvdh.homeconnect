@@ -39,7 +39,7 @@ These cards aren't tied to one appliance. Pick a specific appliance, or **Any ap
 
 ## Oven
 
-Cavity temperature, meat probe (plugged in, temperature, target), fast preheat, oven light, kitchen timer, pyrolysis level and display settings. Triggers for preheat finished, meat probe target reached, kitchen timer elapsed, insert or turn food, and cleaning reminders. Steam ovens also get **Descaling is needed** and **The water tank needs attention**, with the reason as a token: `fill`, `nearly_empty`, `empty` or `insert`. Actions to start a program, set the target temperature, meat probe target, kitchen timer, oven light and fast preheat.
+Cavity temperature, meat probe (plugged in, temperature, target), microwave power on combination ovens, fast preheat, oven light, kitchen timer, pyrolysis level and display settings. Triggers for preheat finished, meat probe target reached, kitchen timer elapsed, insert or turn food, and cleaning reminders. Steam ovens also get **Descaling is needed** and **The water tank needs attention**, with the reason as a token: `fill`, `nearly_empty`, `empty` or `insert`. Actions to start a program, set the target temperature, microwave power (for the selected or running program), meat probe target, kitchen timer, oven light and fast preheat.
 
 ## Dishwasher
 

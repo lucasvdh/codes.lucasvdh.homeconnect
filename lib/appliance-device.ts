@@ -53,6 +53,7 @@ import {
   encodePowerState,
   decodePowerState,
   decodeDoorOpen,
+  decodeMicrowavePower,
 } from "./codecs";
 
 // Gentle on purpose: an appliance that refuses us (other controller, wrong key)
@@ -165,6 +166,10 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
   "Cooking.Oven.Status.CurrentCavityTemperature": {
     capability: "measure_temperature",
     decode: decodeNumber,
+  },
+  "Cooking.Oven.Status.Cavity.001.MicrowavePower": {
+    capability: "homeconnect_microwave_power",
+    decode: decodeMicrowavePower,
   },
   // SetpointTemperature is deliberately a Flow action (oven_set_target_temperature), not a
   // capability: it only means something while a program is selected.
@@ -1208,6 +1213,15 @@ export class ApplianceDevice extends Homey.Device {
         id,
       }))
       .filter((p) => !q || `${p.name} ${p.description} ${p.id}`.toLowerCase().includes(q));
+  }
+
+  listMicrowavePowers(query = ""): Array<{ name: string; id: string }> {
+    const q = query.trim().toLowerCase();
+    const feature = this.findFeature("Cooking.Oven.Option.MicrowavePower");
+    return Object.values(feature?.values ?? {})
+      .filter((member) => member !== "Off")
+      .map((member) => ({ name: String(decodeMicrowavePower(member) ?? member), id: member }))
+      .filter((power) => power.name.toLowerCase().includes(q));
   }
 
   async startProgram(

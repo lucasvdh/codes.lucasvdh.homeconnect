@@ -3,16 +3,15 @@
 import Homey from "homey";
 
 import { ApplianceDriver } from "../../lib/appliance-driver";
-import { ApplianceDevice, EventTriggerSpec } from "../../lib/appliance-device";
+import { ApplianceDevice, EventSpec } from "../../lib/appliance-device";
+import { EVENT_MAPS } from "../../lib/event-maps";
 
 class DryerDriver extends ApplianceDriver {
   protected readonly applianceType = "Dryer";
   protected readonly cardPrefix = "dryer";
 
-  protected eventMap(): Record<string, EventTriggerSpec> {
-    return {
-      "BSH.Common.Event.SoftwareUpdateAvailable": { triggerKey: "softwareUpdateAvailable" },
-    };
+  protected eventMap(): Record<string, EventSpec> {
+    return EVENT_MAPS.dryer;
   }
 
   async onInit(): Promise<void> {

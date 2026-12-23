@@ -33,6 +33,8 @@ import { AlertKind, AppFlowCards } from "./app-flow";
 import { isRunningOnly, stateFirst } from "./running-values";
 import { ReachabilityReporter } from "./reachability";
 import { featureForCapability, planCapabilitySync } from "./capability-sync";
+import { ALIASED_ROWS } from "./feature-aliases";
+import { ChangeTracker, changeToken } from "./change-trigger";
 import {
   Decoder,
   Encoder,
@@ -86,6 +88,7 @@ const DERIVED_CAPABILITIES: Record<string, string> = {
 
 // Shared by all appliance types: a device only applies the rows whose capability it declares.
 const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
+  ...ALIASED_ROWS,
   // ===== Shared (BSH.Common) ===============================================
   "BSH.Common.Setting.PowerState": {
     capability: "onoff",
@@ -165,10 +168,6 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
   },
   // SetpointTemperature is deliberately a Flow action (oven_set_target_temperature), not a
   // capability: it only means something while a program is selected.
-  "Cooking.Oven.Status.Cavity.001.MeatprobePlugged": {
-    capability: "homeconnect_meat_probe_plugged",
-    decode: decodeBool,
-  },
   "Cooking.Oven.Status.Cavity.001.CurrentMeatprobeTemperature": {
     capability: "homeconnect_meat_probe_temp",
     decode: decodeNumber,
@@ -406,16 +405,6 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
     decode: decodeBool,
     encode: encodeBool,
   },
-  "LaundryCare.Washer.Option.IDos1.Active": {
-    capability: "homeconnect_idos1_active",
-    decode: decodeBool,
-    encode: encodeBool,
-  },
-  "LaundryCare.Washer.Option.IDos2.Active": {
-    capability: "homeconnect_idos2_active",
-    decode: decodeBool,
-    encode: encodeBool,
-  },
   // ===== Dryer (LaundryCare.Dryer) =========================================
   "LaundryCare.Dryer.Option.DryingTarget": {
     capability: "homeconnect_drying_target",
@@ -459,6 +448,7 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
     capability: "homeconnect_light",
     decode: decodeBool,
     encode: encodeBool,
+    trigger: { key: "lightChanged", token: "enabled" },
   },
   "Cooking.Common.Setting.LightingBrightness": {
     capability: "homeconnect_light_brightness",
@@ -605,7 +595,7 @@ type TriggerDriver = Homey.Driver & {
 
 export interface EventTriggerSpec {
   /** Fires `<triggerKey>Trigger` on the driver. */
-  triggerKey: string;
+  triggerKey?: string;
   tokens?: (featureName: string) => Record<string, unknown>;
   // Also fires the app-wide card; events missing from the eventMap count as a problem.
   alert?: AlertKind;
@@ -634,7 +624,7 @@ export class ApplianceDevice extends Homey.Device {
   private pickerTimer: NodeJS.Timeout | null = null;
   private pickerUpdate: Promise<void> = Promise.resolve();
   private readonly eventStates = new Map<string, unknown>();
-  private readonly lastTriggeredValues = new Map<string, unknown>();
+  private readonly changes = new ChangeTracker();
   private readonly reachability = new ReachabilityReporter<ConnectionReason>(
     (reachable, reason) => this.app.flow.reachabilityChanged(this, reachable, reason),
     {
@@ -850,7 +840,10 @@ export class ApplianceDevice extends Homey.Device {
     );
     for (const capability of writable) {
       this.registerCapabilityListener(capability, async (value: unknown) => {
+        const before = this.getCapabilityValue(capability);
         await this.setMappedCapabilityValue(capability, value);
+        // Homey stores the value itself, so the appliance's report may skip the trigger.
+        if (value !== before) this.fireMappedChangeTrigger(capability, value);
       });
     }
   }
@@ -1052,7 +1045,7 @@ export class ApplianceDevice extends Homey.Device {
     const code = featureName.split(".").pop() ?? featureName;
     const alert = spec ? spec.alert : "problem";
     if (alert) this.app.flow.alert(alert, this, code);
-    if (spec) {
+    if (spec?.triggerKey) {
       const trigger = this.driverTrigger(spec.triggerKey);
       if (trigger) {
         const tokens = spec.tokens ? spec.tokens(featureName) : {};
@@ -1060,7 +1053,7 @@ export class ApplianceDevice extends Homey.Device {
       } else {
         this.error(`event ${featureName} mapped to unknown trigger ${spec.triggerKey}`);
       }
-    } else if (driver.errorOccurredTrigger) {
+    } else if (!spec && driver.errorOccurredTrigger) {
       driver.errorOccurredTrigger.trigger(this, { error_code: code }, {}).catch(this.error);
     }
     this.acknowledgeEvent();
@@ -1144,13 +1137,13 @@ export class ApplianceDevice extends Homey.Device {
     this.fireMappedChangeTrigger(capability, value);
   }
 
-  // Deduplicated: a tile write is reported by Homey and again by the appliance.
   protected fireMappedChangeTrigger(capability: string, value: unknown): void {
     const row = Object.values(CAPABILITY_MAP).find((e) => e.capability === capability && e.trigger);
     if (!row?.trigger) return;
-    if (this.lastTriggeredValues.get(capability) === value) return;
-    this.lastTriggeredValues.set(capability, value);
-    this.driverTrigger(row.trigger.key)?.trigger(this, { [row.trigger.token]: String(value) }, {}).catch(this.error);
+    if (!this.changes.isNew(capability, value)) return;
+    this.driverTrigger(row.trigger.key)
+      ?.trigger(this, { [row.trigger.token]: changeToken(value) }, {})
+      .catch(this.error);
   }
 
   private async applyIdleValues(): Promise<void> {

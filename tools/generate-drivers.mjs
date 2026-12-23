@@ -528,6 +528,26 @@ const OVEN_EVENT_TRIGGERS = [
   },
   { id: "oven_easy_clean_required", title: { en: "EasyClean required", nl: "EasyClean vereist" } },
   {
+    id: "oven_descaling_required",
+    title: { en: "Descaling is needed", nl: "Ontkalken is nodig", de: "Entkalken ist nötig" },
+  },
+  {
+    id: "oven_water_container_attention",
+    title: {
+      en: "The water tank needs attention",
+      nl: "Het waterreservoir vraagt aandacht",
+      de: "Der Wassertank benötigt Aufmerksamkeit",
+    },
+    tokens: [
+      {
+        name: "kind",
+        type: "string",
+        title: { en: "Reason", nl: "Reden", de: "Grund" },
+        example: { en: "fill", nl: "fill", de: "fill" },
+      },
+    ],
+  },
+  {
     id: "oven_pyrolysis_remove_tank",
     title: { en: "Remove pyrolysis tank", nl: "Verwijder pyrolyse-bakje" },
   },
@@ -996,6 +1016,14 @@ function writeJson(p, body) {
 
 const WASHER_EVENT_TRIGGERS = [
   {
+    id: "washer_drum_clean_reminder",
+    title: {
+      en: "The drum needs cleaning",
+      nl: "De trommel moet worden gereinigd",
+      de: "Die Trommel muss gereinigt werden",
+    },
+  },
+  {
     id: "washer_idos_low",
     title: { en: "i-Dos is low", nl: "i-Dos bijna leeg" },
     tokens: [tokenString("dispenser", "Dispenser", "Reservoir", "1")],
@@ -1084,6 +1112,25 @@ const DRYING_TARGET_VALUES = [
   { id: "ExtraDry", label: { en: "Extra dry", nl: "Extra droog" } },
 ];
 
+const DRYER_EVENT_TRIGGERS = [
+  {
+    id: "dryer_lint_filter_full",
+    title: {
+      en: "The lint filter needs cleaning",
+      nl: "Het pluizenfilter moet worden gereinigd",
+      de: "Das Flusensieb muss gereinigt werden",
+    },
+  },
+  {
+    id: "dryer_condensate_container_full",
+    title: {
+      en: "The condensate container is full",
+      nl: "Het condenswaterreservoir is vol",
+      de: "Der Kondenswasserbehälter ist voll",
+    },
+  },
+];
+
 const DRYER_ACTIONS = [
   {
     id: "dryer_set_drying_target",
@@ -1103,6 +1150,34 @@ const DRYER_ACTIONS = [
 // ---------------------------------------------------------------------------
 
 // ---- Hood ----------------------------------------------------------------
+
+const carbonFilterToken = {
+  name: "filter",
+  type: "string",
+  title: { en: "Filter type", nl: "Soort filter", de: "Filterart" },
+  example: { en: "standard", nl: "standard", de: "standard" },
+};
+
+const carbonFilterTriggers = (prefix) => [
+  {
+    id: `${prefix}_carbon_filter_nearly_saturated`,
+    title: {
+      en: "Carbon filter is nearly saturated",
+      nl: "Koolstoffilter is bijna verzadigd",
+      de: "Aktivkohlefilter ist fast gesättigt",
+    },
+    tokens: [carbonFilterToken],
+  },
+  {
+    id: `${prefix}_carbon_filter_saturated`,
+    title: {
+      en: "Carbon filter is saturated",
+      nl: "Koolstoffilter is verzadigd",
+      de: "Aktivkohlefilter ist gesättigt",
+    },
+    tokens: [carbonFilterToken],
+  },
+];
 
 const HOOD_CAPS = [
   "onoff",
@@ -1203,6 +1278,23 @@ const HOOD_TRIGGERS = [
       nl: "Vetfilter is verzadigd",
       de: "Fettfilter ist gesättigt",
     },
+  },
+  ...carbonFilterTriggers("hood"),
+  {
+    id: "hood_light_changed",
+    title: {
+      en: "The light was turned on or off",
+      nl: "De verlichting is aan- of uitgezet",
+      de: "Die Beleuchtung wurde ein- oder ausgeschaltet",
+    },
+    tokens: [
+      {
+        name: "enabled",
+        type: "boolean",
+        title: { en: "On", nl: "Aan", de: "Ein" },
+        example: { en: "true", nl: "true", de: "true" },
+      },
+    ],
   },
 ];
 
@@ -1440,6 +1532,8 @@ const HOB_TRIGGERS = [
     },
   },
 ];
+
+HOB_TRIGGERS.push(...carbonFilterTriggers("hob"));
 
 const HOB_CONDITIONS = [
   {
@@ -2011,7 +2105,7 @@ if (want("dryer")) {
   writeJson("drivers/dryer/driver.compose.json", dryerCompose);
 
   writeFlow("drivers/dryer/driver.flow.compose.json", {
-    triggers: sharedTriggers("dryer"),
+    triggers: [...sharedTriggers("dryer"), ...DRYER_EVENT_TRIGGERS],
     conditions: sharedConditions("dryer"),
     actions: [...sharedActions("dryer"), ...DRYER_ACTIONS],
   });

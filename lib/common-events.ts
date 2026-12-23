@@ -13,6 +13,10 @@ export const COMMON_EVENTS: Record<string, EventSpec> = {
   "BSH.Common.Event.DemoModeRunning": ignore,
   "BSH.Common.Event.ConnectLocalWiFi": ignore,
   "BSH.Common.Event.CustomerServiceRequest": ignore,
+  "BSH.Common.Event.ConfirmPermanentRemoteStart": ignore,
+  "BSH.Common.Event.HomeConnectApplianceDataMissing": ignore,
+  "BSH.Common.Event.Favorite.001.ExternalTrigger": ignore,
+  "BSH.Common.Event.Favorite.002.ExternalTrigger": ignore,
 };
 
 export function withCommonEvents(driverEvents: Record<string, EventSpec>): Record<string, EventSpec> {

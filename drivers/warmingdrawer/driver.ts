@@ -4,21 +4,14 @@ import Homey from "homey";
 
 import { ApplianceDriver } from "../../lib/appliance-driver";
 import { ApplianceDevice, EventSpec } from "../../lib/appliance-device";
+import { EVENT_MAPS } from "../../lib/event-maps";
 
 class WarmingDrawerDriver extends ApplianceDriver {
   protected readonly applianceType = "WarmingDrawer";
   protected readonly cardPrefix = "warmingdrawer";
 
   protected eventMap(): Record<string, EventSpec> {
-    return {
-      "Cooking.Common.Event.PreheatFinished": { triggerKey: "preheatFinished" },
-      "Cooking.Oven.Event.OperatingTimeLimitReached": {
-        triggerKey: "operatingTimeLimitReached",
-        alert: "problem",
-      },
-      "Cooking.Oven.Event.CavityHeatup": { ignore: true },
-      "BSH.Common.Event.SoftwareUpdateAvailable": { triggerKey: "softwareUpdateAvailable" },
-    };
+    return EVENT_MAPS.warmingdrawer;
   }
 
   async onInit(): Promise<void> {

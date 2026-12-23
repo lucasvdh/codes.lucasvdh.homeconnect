@@ -299,6 +299,14 @@
       }
     },
     {
+      "id": "washer_drum_clean_reminder",
+      "title": {
+        "en": "The drum needs cleaning",
+        "nl": "De trommel moet worden gereinigd",
+        "de": "Die Trommel muss gereinigt werden"
+      }
+    },
+    {
       "id": "washer_idos_low",
       "highlight": true,
       "title": {

@@ -90,7 +90,7 @@ export abstract class ApplianceDriver extends Homey.Driver {
   private registerEventTriggers(): void {
     const seen = new Set<string>();
     for (const spec of Object.values(this.eventMap())) {
-      if ("ignore" in spec || seen.has(spec.triggerKey)) continue;
+      if ("ignore" in spec || !spec.triggerKey || seen.has(spec.triggerKey)) continue;
       seen.add(spec.triggerKey);
       const snake = spec.triggerKey.replace(/[A-Z]/g, (m) => `_${m.toLowerCase()}`);
       const cardId = `${this.cardPrefix}_${snake}`;

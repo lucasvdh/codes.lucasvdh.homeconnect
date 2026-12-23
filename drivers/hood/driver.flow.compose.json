@@ -185,6 +185,78 @@
         "nl": "Vetfilter is verzadigd",
         "de": "Fettfilter ist gesättigt"
       }
+    },
+    {
+      "id": "hood_carbon_filter_nearly_saturated",
+      "title": {
+        "en": "Carbon filter is nearly saturated",
+        "nl": "Koolstoffilter is bijna verzadigd",
+        "de": "Aktivkohlefilter ist fast gesättigt"
+      },
+      "tokens": [
+        {
+          "name": "filter",
+          "type": "string",
+          "title": {
+            "en": "Filter type",
+            "nl": "Soort filter",
+            "de": "Filterart"
+          },
+          "example": {
+            "en": "standard",
+            "nl": "standard",
+            "de": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hood_carbon_filter_saturated",
+      "title": {
+        "en": "Carbon filter is saturated",
+        "nl": "Koolstoffilter is verzadigd",
+        "de": "Aktivkohlefilter ist gesättigt"
+      },
+      "tokens": [
+        {
+          "name": "filter",
+          "type": "string",
+          "title": {
+            "en": "Filter type",
+            "nl": "Soort filter",
+            "de": "Filterart"
+          },
+          "example": {
+            "en": "standard",
+            "nl": "standard",
+            "de": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hood_light_changed",
+      "title": {
+        "en": "The light was turned on or off",
+        "nl": "De verlichting is aan- of uitgezet",
+        "de": "Die Beleuchtung wurde ein- oder ausgeschaltet"
+      },
+      "tokens": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "title": {
+            "en": "On",
+            "nl": "Aan",
+            "de": "Ein"
+          },
+          "example": {
+            "en": "true",
+            "nl": "true",
+            "de": "true"
+          }
+        }
+      ]
     }
   ],
   "conditions": [

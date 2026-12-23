@@ -3,25 +3,15 @@
 import Homey from "homey";
 
 import { ApplianceDriver } from "../../lib/appliance-driver";
-import { ApplianceDevice, EventTriggerSpec } from "../../lib/appliance-device";
+import { ApplianceDevice, EventSpec } from "../../lib/appliance-device";
+import { EVENT_MAPS } from "../../lib/event-maps";
 
 class WasherDriver extends ApplianceDriver {
   protected readonly applianceType = "Washer";
   protected readonly cardPrefix = "washer";
 
-  protected eventMap(): Record<string, EventTriggerSpec> {
-    const idosLow = (dispenser: string): EventTriggerSpec => ({
-      triggerKey: "idosLow",
-      alert: "maintenance",
-      tokens: () => ({ dispenser }),
-    });
-    return {
-      "LaundryCare.Washer.Event.IDos1FillLevelPoor": idosLow("1"),
-      "LaundryCare.Washer.Event.IDos2FillLevelPoor": idosLow("2"),
-      "BSH.Common.Event.AquaStopOccured": { triggerKey: "aquaStopOccurred", alert: "problem" },
-      "BSH.Common.Event.LowWaterPressure": { triggerKey: "lowWaterPressure", alert: "problem" },
-      "BSH.Common.Event.SoftwareUpdateAvailable": { triggerKey: "softwareUpdateAvailable" },
-    };
+  protected eventMap(): Record<string, EventSpec> {
+    return EVENT_MAPS.washer;
   }
 
   async onInit(): Promise<void> {

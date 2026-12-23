@@ -3,7 +3,8 @@
 import Homey from "homey";
 
 import { ApplianceDriver } from "../../lib/appliance-driver";
-import { EventTriggerSpec } from "../../lib/appliance-device";
+import { EventSpec } from "../../lib/appliance-device";
+import { EVENT_MAPS } from "../../lib/event-maps";
 
 type CoffeeMaker = Homey.Device & {
   listBeverages(query: string): Array<{ name: string; id: string }>;
@@ -13,46 +14,12 @@ type CoffeeMaker = Homey.Device & {
   ): Promise<void>;
 };
 
-const MAINTENANCE_EVENTS = [
-  "DescalingIn20Cups",
-  "DescalingIn15Cups",
-  "DescalingIn10Cups",
-  "DescalingIn5Cups",
-  "DeviceShouldBeDescaled",
-  "DeviceDescalingOverdue",
-  "DeviceDescalingBlockage",
-  "DeviceShouldBeCleaned",
-  "DeviceCleaningOverdue",
-  "CalcNCleanIn20Cups",
-  "CalcNCleanIn15Cups",
-  "CalcNCleanIn10Cups",
-  "CalcNCleanIn5Cups",
-  "DeviceShouldBeCalcNCleaned",
-  "DeviceCalcNCleanOverdue",
-  "DeviceCalcNCleanBlockage",
-];
-
 class CoffeeMakerDriver extends ApplianceDriver {
   protected readonly applianceType = "CoffeeMaker";
   protected readonly cardPrefix = "coffeemaker";
 
-  protected eventMap(): Record<string, EventTriggerSpec> {
-    const ev = "ConsumerProducts.CoffeeMaker.Event.";
-    const map: Record<string, EventTriggerSpec> = {
-      [`${ev}BeanContainerEmpty`]: { triggerKey: "beanContainerEmpty", alert: "maintenance" },
-      [`${ev}WaterTankEmpty`]: { triggerKey: "waterTankEmpty", alert: "maintenance" },
-      [`${ev}DripTrayFull`]: { triggerKey: "dripTrayFull", alert: "maintenance" },
-      [`${ev}KeepMilkTankCool`]: { triggerKey: "keepMilkTankCool" },
-      "BSH.Common.Event.SoftwareUpdateAvailable": { triggerKey: "softwareUpdateAvailable" },
-    };
-    for (const name of MAINTENANCE_EVENTS) {
-      map[`${ev}${name}`] = {
-        triggerKey: "maintenanceRequired",
-        alert: "maintenance",
-        tokens: () => ({ reminder: name }),
-      };
-    }
-    return map;
+  protected eventMap(): Record<string, EventSpec> {
+    return EVENT_MAPS.coffeemaker;
   }
 
   async onInit(): Promise<void> {

@@ -34,12 +34,12 @@ The extractor hood has its own mode picker. Hobs and fridges have no programs to
 These cards aren't tied to one appliance. Pick a specific appliance, or **Any appliance** so one Flow covers them all.
 
 - **Something is wrong with an appliance:** errors and safety alerts such as an Aqua-Stop, low water pressure or overheating, with the problem as a token.
-- **An appliance needs maintenance:** refills, filters and cleaning, such as salt, rinse aid, a grease filter or descaling.
+- **An appliance needs maintenance:** refills, filters and cleaning, such as salt, rinse aid, a grease, carbon or lint filter, drum cleaning, a water tank or descaling.
 - **An appliance became unreachable** and **is reachable again:** only after 5 minutes, so a short drop doesn't count.
 
 ## Oven
 
-Cavity temperature, meat probe (plugged in, temperature, target), fast preheat, oven light, kitchen timer, pyrolysis level and display settings. Triggers for preheat finished, meat probe target reached, kitchen timer elapsed, insert or turn food, and cleaning reminders. Actions to start a program, set the target temperature, meat probe target, kitchen timer, oven light and fast preheat.
+Cavity temperature, meat probe (plugged in, temperature, target), fast preheat, oven light, kitchen timer, pyrolysis level and display settings. Triggers for preheat finished, meat probe target reached, kitchen timer elapsed, insert or turn food, and cleaning reminders. Steam ovens also get **Descaling is needed** and **The water tank needs attention**, with the reason as a token: `fill`, `nearly_empty`, `empty` or `insert`. Actions to start a program, set the target temperature, meat probe target, kitchen timer, oven light and fast preheat.
 
 ## Dishwasher
 
@@ -47,15 +47,15 @@ Program phase, energy and water forecast, half load, silence, extra dry, hygiene
 
 ## Washing machine
 
-Wash temperature and spin speed (also as plain numbers for Flow comparisons), program phase, energy and water forecast, i-Dos, prewash, rinse plus, less ironing, soak and rinse hold. Triggers for i-Dos low and AquaStop. Actions to start, select, pause, resume or delay a program and to set temperature, spin speed and i-Dos dosing.
+Wash temperature and spin speed (also as plain numbers for Flow comparisons), program phase, energy and water forecast, i-Dos, prewash, rinse plus, less ironing, soak and rinse hold. Triggers for i-Dos low, AquaStop and **The drum needs cleaning**. Actions to start, select, pause, resume or delay a program and to set temperature, spin speed and i-Dos dosing.
 
 ## Tumble dryer
 
-Drying target, wrinkle guard, gentle drying and process phase. Actions to start, select, pause, resume or delay a program and to set the drying target.
+Drying target, wrinkle guard, gentle drying and process phase. Triggers for **The lint filter needs cleaning** and **The condensate container is full**. Actions to start, select, pause, resume or delay a program and to set the drying target.
 
 ## Extractor hood
 
-Mode (off, manual, automatic, run-on), fan level, intensive level, light, light brightness and ambient light. Triggers for fan level changed and grease filter nearly saturated or saturated. Actions to set the fan level and intensive level, start automatic mode or run-on, and control the lights.
+Mode (off, manual, automatic, run-on), fan level, intensive level, light, light brightness and ambient light. Triggers for fan level changed, the light turned on or off, and the grease or carbon filter nearly saturated or saturated. The carbon filter cards have the filter type as a token: `standard`, `regenerative` or `long_life`. Actions to set the fan level and intensive level, start automatic mode or run-on, and control the lights.
 
 {% hint style="info" %}
 Hood support is new and built from the Home Connect documentation. Please report how it works for your model.
@@ -63,7 +63,7 @@ Hood support is new and built from the Home Connect documentation. Please report
 
 ## Hob
 
-The cooking zones can't be controlled remotely. A tile per cooking zone shows its level (including keep warm, boost and residual heat), plus the number of zones in use, child lock and on/off. Triggers for cooking started or stopped (first zone on, last zone off), a zone changed, overheating, a zone reaching its time limit and the frying sensor reaching its temperature. Conditions for the hob or a specific zone being in use, and actions to switch the hob off or set the child lock.
+The cooking zones can't be controlled remotely. A tile per cooking zone shows its level (including keep warm, boost and residual heat), plus the number of zones in use, child lock and on/off. Triggers for cooking started or stopped (first zone on, last zone off), a zone changed, overheating, a zone reaching its time limit and the frying sensor reaching its temperature. Hobs with a built-in extractor also have the carbon filter triggers. Conditions for the hob or a specific zone being in use, and actions to switch the hob off or set the child lock.
 
 It also gets the operation state, local control, error and software update cards. Everyday hob notifications such as a zone timer or the minute minder running out don't count as errors.
 

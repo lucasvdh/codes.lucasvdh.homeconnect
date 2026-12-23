@@ -33,6 +33,7 @@ import { AlertKind, AppFlowCards } from "./app-flow";
 import { isRunningOnly, stateFirst } from "./running-values";
 import { ReachabilityReporter } from "./reachability";
 import { featureForCapability, planCapabilitySync } from "./capability-sync";
+import { ALIASED_ROWS } from "./feature-aliases";
 import {
   Decoder,
   Encoder,
@@ -86,6 +87,7 @@ const DERIVED_CAPABILITIES: Record<string, string> = {
 
 // Shared by all appliance types: a device only applies the rows whose capability it declares.
 const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
+  ...ALIASED_ROWS,
   // ===== Shared (BSH.Common) ===============================================
   "BSH.Common.Setting.PowerState": {
     capability: "onoff",
@@ -165,10 +167,6 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
   },
   // SetpointTemperature is deliberately a Flow action (oven_set_target_temperature), not a
   // capability: it only means something while a program is selected.
-  "Cooking.Oven.Status.Cavity.001.MeatprobePlugged": {
-    capability: "homeconnect_meat_probe_plugged",
-    decode: decodeBool,
-  },
   "Cooking.Oven.Status.Cavity.001.CurrentMeatprobeTemperature": {
     capability: "homeconnect_meat_probe_temp",
     decode: decodeNumber,
@@ -403,16 +401,6 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
   },
   "LaundryCare.Washer.Option.RinseHold": {
     capability: "homeconnect_rinse_hold",
-    decode: decodeBool,
-    encode: encodeBool,
-  },
-  "LaundryCare.Washer.Option.IDos1.Active": {
-    capability: "homeconnect_idos1_active",
-    decode: decodeBool,
-    encode: encodeBool,
-  },
-  "LaundryCare.Washer.Option.IDos2.Active": {
-    capability: "homeconnect_idos2_active",
     decode: decodeBool,
     encode: encodeBool,
   },

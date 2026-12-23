@@ -1280,6 +1280,22 @@ const HOOD_TRIGGERS = [
     },
   },
   ...carbonFilterTriggers("hood"),
+  {
+    id: "hood_light_changed",
+    title: {
+      en: "The light was turned on or off",
+      nl: "De verlichting is aan- of uitgezet",
+      de: "Die Beleuchtung wurde ein- oder ausgeschaltet",
+    },
+    tokens: [
+      {
+        name: "enabled",
+        type: "boolean",
+        title: { en: "On", nl: "Aan", de: "Ein" },
+        example: { en: "true", nl: "true", de: "true" },
+      },
+    ],
+  },
 ];
 
 const HOOD_CONDITIONS = [

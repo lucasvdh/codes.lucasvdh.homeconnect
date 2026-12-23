@@ -15,6 +15,7 @@ type Hood = ApplianceDevice & {
 
 class HoodDriver extends ApplianceDriver {
   ventingLevelChangedTrigger?: Homey.FlowCardTriggerDevice;
+  lightChangedTrigger?: Homey.FlowCardTriggerDevice;
 
   protected readonly applianceType = "Hood";
   protected readonly cardPrefix = "hood";
@@ -29,6 +30,7 @@ class HoodDriver extends ApplianceDriver {
     this.ventingLevelChangedTrigger = this.homey.flow.getDeviceTriggerCard(
       "hood_venting_level_changed",
     );
+    this.lightChangedTrigger = this.homey.flow.getDeviceTriggerCard("hood_light_changed");
 
     const action = (id: string): Homey.FlowCardAction => this.homey.flow.getActionCard(`hood_${id}`);
     const condition = (id: string): Homey.FlowCardCondition =>

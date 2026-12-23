@@ -55,7 +55,7 @@ Droogdoel, kreukbescherming, voorzichtig drogen en procesfase. Triggers voor **H
 
 ## Afzuigkap
 
-Modus (uit, handmatig, automatisch, nalooptijd), ventilatorstand, intensiefstand, verlichting, helderheid en sfeerverlichting. Triggers voor een gewijzigde ventilatorstand en een vet- of koolstoffilter dat bijna of helemaal verzadigd is. De kaarten voor het koolstoffilter geven het soort filter als token: `standard`, `regenerative` of `long_life`. Acties om de ventilator- en intensiefstand in te stellen, automatisch of nalooptijd te starten en de verlichting te bedienen.
+Modus (uit, handmatig, automatisch, nalooptijd), ventilatorstand, intensiefstand, verlichting, helderheid en sfeerverlichting. Triggers voor een gewijzigde ventilatorstand, verlichting die aan- of uitgaat en een vet- of koolstoffilter dat bijna of helemaal verzadigd is. De kaarten voor het koolstoffilter geven het soort filter als token: `standard`, `regenerative` of `long_life`. Acties om de ventilator- en intensiefstand in te stellen, automatisch of nalooptijd te starten en de verlichting te bedienen.
 
 {% hint style="info" %}
 Ondersteuning voor afzuigkappen is nieuw en gebouwd op basis van de Home Connect-documentatie. Laat weten hoe het werkt met jouw model.

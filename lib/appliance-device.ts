@@ -34,6 +34,7 @@ import { isRunningOnly, stateFirst } from "./running-values";
 import { ReachabilityReporter } from "./reachability";
 import { featureForCapability, planCapabilitySync } from "./capability-sync";
 import { ALIASED_ROWS } from "./feature-aliases";
+import { ChangeTracker, changeToken } from "./change-trigger";
 import {
   Decoder,
   Encoder,
@@ -447,6 +448,7 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
     capability: "homeconnect_light",
     decode: decodeBool,
     encode: encodeBool,
+    trigger: { key: "lightChanged", token: "enabled" },
   },
   "Cooking.Common.Setting.LightingBrightness": {
     capability: "homeconnect_light_brightness",
@@ -622,7 +624,7 @@ export class ApplianceDevice extends Homey.Device {
   private pickerTimer: NodeJS.Timeout | null = null;
   private pickerUpdate: Promise<void> = Promise.resolve();
   private readonly eventStates = new Map<string, unknown>();
-  private readonly lastTriggeredValues = new Map<string, unknown>();
+  private readonly changes = new ChangeTracker();
   private readonly reachability = new ReachabilityReporter<ConnectionReason>(
     (reachable, reason) => this.app.flow.reachabilityChanged(this, reachable, reason),
     {
@@ -838,7 +840,10 @@ export class ApplianceDevice extends Homey.Device {
     );
     for (const capability of writable) {
       this.registerCapabilityListener(capability, async (value: unknown) => {
+        const before = this.getCapabilityValue(capability);
         await this.setMappedCapabilityValue(capability, value);
+        // Homey stores the value itself, so the appliance's report may skip the trigger.
+        if (value !== before) this.fireMappedChangeTrigger(capability, value);
       });
     }
   }
@@ -1132,13 +1137,13 @@ export class ApplianceDevice extends Homey.Device {
     this.fireMappedChangeTrigger(capability, value);
   }
 
-  // Deduplicated: a tile write is reported by Homey and again by the appliance.
   protected fireMappedChangeTrigger(capability: string, value: unknown): void {
     const row = Object.values(CAPABILITY_MAP).find((e) => e.capability === capability && e.trigger);
     if (!row?.trigger) return;
-    if (this.lastTriggeredValues.get(capability) === value) return;
-    this.lastTriggeredValues.set(capability, value);
-    this.driverTrigger(row.trigger.key)?.trigger(this, { [row.trigger.token]: String(value) }, {}).catch(this.error);
+    if (!this.changes.isNew(capability, value)) return;
+    this.driverTrigger(row.trigger.key)
+      ?.trigger(this, { [row.trigger.token]: changeToken(value) }, {})
+      .catch(this.error);
   }
 
   private async applyIdleValues(): Promise<void> {

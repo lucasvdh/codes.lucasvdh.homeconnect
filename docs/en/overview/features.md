@@ -55,7 +55,7 @@ Drying target, wrinkle guard, gentle drying and process phase. Triggers for **Th
 
 ## Extractor hood
 
-Mode (off, manual, automatic, run-on), fan level, intensive level, light, light brightness and ambient light. Triggers for fan level changed and the grease or carbon filter nearly saturated or saturated. The carbon filter cards have the filter type as a token: `standard`, `regenerative` or `long_life`. Actions to set the fan level and intensive level, start automatic mode or run-on, and control the lights.
+Mode (off, manual, automatic, run-on), fan level, intensive level, light, light brightness and ambient light. Triggers for fan level changed, the light turned on or off, and the grease or carbon filter nearly saturated or saturated. The carbon filter cards have the filter type as a token: `standard`, `regenerative` or `long_life`. Actions to set the fan level and intensive level, start automatic mode or run-on, and control the lights.
 
 {% hint style="info" %}
 Hood support is new and built from the Home Connect documentation. Please report how it works for your model.

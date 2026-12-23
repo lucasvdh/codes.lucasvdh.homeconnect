@@ -500,6 +500,22 @@ function interiorLightCondition(prefix) {
   };
 }
 
+function estimatedTimeCondition(prefix) {
+  return {
+    id: `${prefix}_remaining_time_is_estimated`,
+    title: {
+      en: "Remaining time !{{is|is not}} an estimate",
+      nl: "Resterende tijd !{{is|is niet}} een schatting",
+      de: "Die Restzeit !{{ist|ist nicht}} geschätzt",
+    },
+    hint: {
+      en: "Only true while a program runs and the appliance marks its remaining time as an estimate.",
+      nl: "Alleen waar terwijl een programma loopt en het apparaat de resterende tijd als schatting aangeeft.",
+      de: "Nur wahr, während ein Programm läuft und das Gerät die Restzeit als Schätzung meldet.",
+    },
+  };
+}
+
 // ---- Oven-only -----------------------------------------------------------
 
 const OVEN_EVENT_TRIGGERS = [
@@ -2098,7 +2114,12 @@ if (want("oven")) {
 
   writeFlow("drivers/oven/driver.flow.compose.json", {
     triggers: [...sharedTriggers("oven"), ...OVEN_EVENT_TRIGGERS],
-    conditions: [...sharedConditions("oven"), ...OVEN_CONDITIONS, interiorLightCondition("oven")],
+    conditions: [
+      ...sharedConditions("oven"),
+      ...OVEN_CONDITIONS,
+      interiorLightCondition("oven"),
+      estimatedTimeCondition("oven"),
+    ],
     actions: [...ovenActions, ...OVEN_ACTIONS],
   });
 }
@@ -2114,6 +2135,7 @@ if (want("dishwasher")) {
       ...sharedConditions("dishwasher"),
       ...DISHWASHER_CONDITIONS,
       interiorLightCondition("dishwasher"),
+      estimatedTimeCondition("dishwasher"),
     ],
     actions: sharedActions("dishwasher"),
   });
@@ -2126,7 +2148,11 @@ if (want("washer")) {
 
   writeFlow("drivers/washer/driver.flow.compose.json", {
     triggers: [...sharedTriggers("washer"), ...WASHER_EVENT_TRIGGERS],
-    conditions: [...sharedConditions("washer"), ...WASHER_CONDITIONS],
+    conditions: [
+      ...sharedConditions("washer"),
+      ...WASHER_CONDITIONS,
+      estimatedTimeCondition("washer"),
+    ],
     actions: [...sharedActions("washer"), ...WASHER_ACTIONS],
   });
 }
@@ -2138,7 +2164,7 @@ if (want("dryer")) {
 
   writeFlow("drivers/dryer/driver.flow.compose.json", {
     triggers: [...sharedTriggers("dryer"), ...DRYER_EVENT_TRIGGERS],
-    conditions: sharedConditions("dryer"),
+    conditions: [...sharedConditions("dryer"), estimatedTimeCondition("dryer")],
     actions: [...sharedActions("dryer"), ...DRYER_ACTIONS],
   });
 }

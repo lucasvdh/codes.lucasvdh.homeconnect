@@ -629,6 +629,7 @@ export class ApplianceDevice extends Homey.Device {
   private reconnectAttempts = 0;
   private connectedAt = 0;
   private stopped = false;
+  private remainingTimeEstimated = false;
   private readonly programPicker = new ProgramPicker();
   private pickerTimer: NodeJS.Timeout | null = null;
   private pickerUpdate: Promise<void> = Promise.resolve();
@@ -989,6 +990,11 @@ export class ApplianceDevice extends Homey.Device {
         }
       }
 
+      if (name === "BSH.Common.Option.RemainingProgramTimeIsEstimated") {
+        this.remainingTimeEstimated = decodeBool(raw) === true;
+        continue;
+      }
+
       if (name.includes(".Event.")) {
         this.handleEvent(name, raw);
         continue;
@@ -1179,6 +1185,10 @@ export class ApplianceDevice extends Homey.Device {
     const state = this.getCapabilityValue("homeconnect_operation_state");
     const power = this.getCapabilityValue("onoff");
     return power !== false && typeof state === "string" && RUNNING_STATES.has(state);
+  }
+
+  isRemainingTimeEstimated(): boolean {
+    return this.isProgramRunning() && this.remainingTimeEstimated;
   }
 
   // The appliance stops sending progress once it stops running, so the last values would freeze.

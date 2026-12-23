@@ -14,6 +14,8 @@ Elk apparaat toont alleen de opties die het model zelf meldt. Ontbreekt er iets,
 - Triggers als een programma start, klaar is of wordt afgebroken, als de status of voortgang verandert en bij een fout
 - Acties om het programma te stoppen, een melding te bevestigen en naar stand-by te gaan
 
+Wasmachines, drogers, vaatwassers en ovens hebben een voorwaarde of de resterende tijd maar een schatting is, als het model dat meldt.
+
 De meeste types hebben ook deurstatus, kinderslot, uitgesteld starten en de actie **Start het geselecteerde programma**: stel alles in op het apparaat en laat een Flow bepalen wanneer het start, bijvoorbeeld als stroom goedkoop is.
 
 ## Een programma kiezen

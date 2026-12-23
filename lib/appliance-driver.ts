@@ -163,6 +163,9 @@ export abstract class ApplianceDriver extends Homey.Driver {
         return typeof v === "number" && v < minutes;
       },
     );
+    cond("remaining_time_is_estimated")?.registerRunListener(
+      async ({ device }: { device: ApplianceDevice }) => device.isRemainingTimeEstimated(),
+    );
     cond("program_progress_above")?.registerRunListener(
       async ({ device, percent }: { device: Homey.Device; percent: number }) => {
         const v = device.getCapabilityValue("homeconnect_program_progress");

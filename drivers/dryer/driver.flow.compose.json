@@ -506,6 +506,19 @@
           }
         }
       ]
+    },
+    {
+      "id": "dryer_remaining_time_is_estimated",
+      "title": {
+        "en": "Remaining time !{{is|is not}} an estimate",
+        "nl": "Resterende tijd !{{is|is niet}} een schatting",
+        "de": "Die Restzeit !{{ist|ist nicht}} geschätzt"
+      },
+      "hint": {
+        "en": "Only true while a program runs and the appliance marks its remaining time as an estimate.",
+        "nl": "Alleen waar terwijl een programma loopt en het apparaat de resterende tijd als schatting aangeeft.",
+        "de": "Nur wahr, während ein Programm läuft und das Gerät die Restzeit als Schätzung meldet."
+      }
     }
   ],
   "actions": [

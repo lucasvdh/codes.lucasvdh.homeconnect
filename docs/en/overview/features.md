@@ -14,6 +14,8 @@ Each appliance only shows the options its model reports. If something is missing
 - Triggers when a program starts, finishes or is aborted, when the operation state or progress changes, and when an error occurs
 - Actions to stop the program, acknowledge an event and switch to standby
 
+Washing machines, dryers, dishwashers and ovens have a condition for whether the remaining time is only an estimate, if the model reports that.
+
 Most types also have door state, child lock, delayed start, and the **Start the selected program** action: set everything up on the appliance and let a Flow decide when it starts, for example when energy is cheap.
 
 ## Choosing a program

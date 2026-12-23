@@ -676,6 +676,27 @@
         "nl": "Stiltemodus !{{is|is niet}} actief",
         "de": "Stillemodus !{{ist|ist nicht}} aktiv"
       }
+    },
+    {
+      "id": "dishwasher_interior_light_is_on",
+      "title": {
+        "en": "The interior light !{{is|is not}} on",
+        "nl": "De binnenverlichting !{{is|is niet}} aan",
+        "de": "Die Innenbeleuchtung !{{ist|ist nicht}} an"
+      }
+    },
+    {
+      "id": "dishwasher_remaining_time_is_estimated",
+      "title": {
+        "en": "Remaining time !{{is|is not}} an estimate",
+        "nl": "Resterende tijd !{{is|is niet}} een schatting",
+        "de": "Die Restzeit !{{ist|ist nicht}} geschätzt"
+      },
+      "hint": {
+        "en": "Only true while a program runs and the appliance marks its remaining time as an estimate.",
+        "nl": "Alleen waar terwijl een programma loopt en het apparaat de resterende tijd als schatting aangeeft.",
+        "de": "Nur wahr, während ein Programm läuft und das Gerät die Restzeit als Schätzung meldet."
+      }
     }
   ],
   "actions": [

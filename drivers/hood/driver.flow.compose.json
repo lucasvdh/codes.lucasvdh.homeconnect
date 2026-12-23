@@ -468,6 +468,146 @@
       }
     },
     {
+      "id": "hood_set_ambient_light_color",
+      "title": {
+        "en": "Set ambient light colour",
+        "nl": "Zet kleur sfeerverlichting",
+        "de": "Farbe des Ambientelichts einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set ambient light to [[color]]",
+        "nl": "Zet sfeerverlichting op [[color]]",
+        "de": "Ambientelicht auf [[color]] einstellen"
+      },
+      "hint": {
+        "en": "Turns the ambient light on if needed.",
+        "nl": "Zet de sfeerverlichting zo nodig aan.",
+        "de": "Schaltet das Ambientelicht bei Bedarf ein."
+      },
+      "args": [
+        {
+          "name": "color",
+          "type": "dropdown",
+          "title": {
+            "en": "Colour",
+            "nl": "Kleur",
+            "de": "Farbe"
+          },
+          "values": [
+            {
+              "id": "CustomColor",
+              "title": {
+                "en": "Custom",
+                "nl": "Eigen kleur",
+                "de": "Eigene Farbe"
+              }
+            },
+            {
+              "id": "Color32",
+              "title": {
+                "en": "Blue",
+                "nl": "Blauw",
+                "de": "Blau"
+              }
+            },
+            {
+              "id": "Color33",
+              "title": {
+                "en": "Warm white",
+                "nl": "Warmwit",
+                "de": "Warmweiß"
+              }
+            },
+            {
+              "id": "Color34",
+              "title": {
+                "en": "White",
+                "nl": "Wit",
+                "de": "Weiß"
+              }
+            },
+            {
+              "id": "Color35",
+              "title": {
+                "en": "Cool white",
+                "nl": "Koelwit",
+                "de": "Kaltweiß"
+              }
+            },
+            {
+              "id": "Color36",
+              "title": {
+                "en": "Red",
+                "nl": "Rood",
+                "de": "Rot"
+              }
+            },
+            {
+              "id": "Color37",
+              "title": {
+                "en": "Orange",
+                "nl": "Oranje",
+                "de": "Orange"
+              }
+            },
+            {
+              "id": "Color38",
+              "title": {
+                "en": "Yellow",
+                "nl": "Geel",
+                "de": "Gelb"
+              }
+            },
+            {
+              "id": "Color39",
+              "title": {
+                "en": "Green",
+                "nl": "Groen",
+                "de": "Grün"
+              }
+            },
+            {
+              "id": "Color40",
+              "title": {
+                "en": "Cyan",
+                "nl": "Cyaan",
+                "de": "Cyan"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hood_set_ambient_light_custom_color",
+      "title": {
+        "en": "Set ambient light to your own colour",
+        "nl": "Zet sfeerverlichting op een eigen kleur",
+        "de": "Ambientelicht auf eigene Farbe einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set ambient light to colour [[color]]",
+        "nl": "Zet sfeerverlichting op kleur [[color]]",
+        "de": "Ambientelicht auf Farbe [[color]] einstellen"
+      },
+      "hint": {
+        "en": "Turns the ambient light on if needed.",
+        "nl": "Zet de sfeerverlichting zo nodig aan.",
+        "de": "Schaltet das Ambientelicht bei Bedarf ein."
+      },
+      "args": [
+        {
+          "name": "color",
+          "type": "color",
+          "title": {
+            "en": "Colour",
+            "nl": "Kleur",
+            "de": "Farbe"
+          }
+        }
+      ]
+    },
+    {
       "id": "hood_set_venting_level",
       "highlight": true,
       "title": {

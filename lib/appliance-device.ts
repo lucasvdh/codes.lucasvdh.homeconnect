@@ -35,6 +35,14 @@ import { ReachabilityReporter } from "./reachability";
 import { featureForCapability, planCapabilitySync } from "./capability-sync";
 import { ALIASED_ROWS } from "./feature-aliases";
 import { ChangeTracker, changeToken } from "./change-trigger";
+import { CONSUMPTION_COUNTERS, ConsumptionCounter, nextConsumptionValue } from "./consumption";
+import {
+  AMBIENT_COLOR,
+  AMBIENT_CUSTOM_COLOR,
+  AmbientColor,
+  decodeAmbientColor,
+  setAmbientColor,
+} from "./ambient-light";
 import {
   Decoder,
   Encoder,
@@ -53,6 +61,7 @@ import {
   encodePowerState,
   decodePowerState,
   decodeDoorOpen,
+  decodeMicrowavePower,
 } from "./codecs";
 
 // Gentle on purpose: an appliance that refuses us (other controller, wrong key)
@@ -115,6 +124,15 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
     capability: "homeconnect_local_control_active",
     decode: decodeBool,
   },
+  // Read-only here: writing it takes a sequence, see setAmbientLightColor.
+  "BSH.Common.Setting.AmbientLightColor": {
+    capability: "homeconnect_ambient_light_color",
+    decode: decodeAmbientColor,
+  },
+  "BSH.Common.Status.InteriorIlluminationActive": {
+    capability: "homeconnect_interior_light",
+    decode: decodeBool,
+  },
   "BSH.Common.Status.Program.All.Count.Started": {
     capability: "homeconnect_program_count_started",
     decode: decodeNumber,
@@ -165,6 +183,10 @@ const CAPABILITY_MAP: Record<string, CapabilityMapEntry> = {
   "Cooking.Oven.Status.CurrentCavityTemperature": {
     capability: "measure_temperature",
     decode: decodeNumber,
+  },
+  "Cooking.Oven.Status.Cavity.001.MicrowavePower": {
+    capability: "homeconnect_microwave_power",
+    decode: decodeMicrowavePower,
   },
   // SetpointTemperature is deliberately a Flow action (oven_set_target_temperature), not a
   // capability: it only means something while a program is selected.
@@ -620,6 +642,7 @@ export class ApplianceDevice extends Homey.Device {
   private reconnectAttempts = 0;
   private connectedAt = 0;
   private stopped = false;
+  private remainingTimeEstimated = false;
   private readonly programPicker = new ProgramPicker();
   private pickerTimer: NodeJS.Timeout | null = null;
   private pickerUpdate: Promise<void> = Promise.resolve();
@@ -846,6 +869,27 @@ export class ApplianceDevice extends Homey.Device {
         if (value !== before) this.fireMappedChangeTrigger(capability, value);
       });
     }
+    if (this.hasCapability("homeconnect_ambient_light_color")) {
+      this.registerCapabilityListener("homeconnect_ambient_light_color", async (value: unknown) => {
+        await this.setAmbientLightColor({ preset: String(value) });
+      });
+    }
+  }
+
+  async setAmbientLightColor(color: AmbientColor): Promise<void> {
+    const needed = "hex" in color ? [AMBIENT_COLOR, AMBIENT_CUSTOM_COLOR] : [AMBIENT_COLOR];
+    if (needed.some((name) => this.findUid(name) == null)) {
+      throw new Error(this.homey.__("device.error.feature_not_supported"));
+    }
+    await setAmbientColor(
+      {
+        isOn: () => this.getCapabilityValue("homeconnect_ambient_light") === true,
+        isWritable: (name) => isFeatureWritableNow(this.findFeature(name)),
+        write: (name, value) => this.setSettingValue(name, value),
+        sleep: (ms) => new Promise((resolve) => this.homey.setTimeout(resolve, ms)),
+      },
+      color,
+    );
   }
 
   private async connect(): Promise<void> {
@@ -980,8 +1024,19 @@ export class ApplianceDevice extends Homey.Device {
         }
       }
 
+      if (name === "BSH.Common.Option.RemainingProgramTimeIsEstimated") {
+        this.remainingTimeEstimated = decodeBool(raw) === true;
+        continue;
+      }
+
       if (name.includes(".Event.")) {
         this.handleEvent(name, raw);
+        continue;
+      }
+
+      const counter = CONSUMPTION_COUNTERS[name];
+      if (counter) {
+        await this.applyConsumption(counter, raw);
         continue;
       }
 
@@ -1027,6 +1082,17 @@ export class ApplianceDevice extends Homey.Device {
     this.reconcileDerivedState();
     await this.observePrograms(values);
     await this.onValuesApplied(values);
+  }
+
+  private async applyConsumption(counter: ConsumptionCounter, raw: unknown): Promise<void> {
+    const { capability } = counter;
+    const current = this.hasCapability(capability) ? this.getCapabilityValue(capability) : null;
+    const value = nextConsumptionValue(counter, raw, current);
+    if (value == null) return;
+    if (!this.hasCapability(capability)) {
+      await this.addCapability(capability).catch(this.error);
+    }
+    await this.setCapabilityValue(capability, value as never).catch(this.error);
   }
 
   protected async onValuesApplied(_values: Record<string, unknown>): Promise<void> {}
@@ -1172,6 +1238,10 @@ export class ApplianceDevice extends Homey.Device {
     return power !== false && typeof state === "string" && RUNNING_STATES.has(state);
   }
 
+  isRemainingTimeEstimated(): boolean {
+    return this.isProgramRunning() && this.remainingTimeEstimated;
+  }
+
   // The appliance stops sending progress once it stops running, so the last values would freeze.
   private reconcileDerivedState(): void {
     if (this.isProgramRunning()) return;
@@ -1208,6 +1278,15 @@ export class ApplianceDevice extends Homey.Device {
         id,
       }))
       .filter((p) => !q || `${p.name} ${p.description} ${p.id}`.toLowerCase().includes(q));
+  }
+
+  listMicrowavePowers(query = ""): Array<{ name: string; id: string }> {
+    const q = query.trim().toLowerCase();
+    const feature = this.findFeature("Cooking.Oven.Option.MicrowavePower");
+    return Object.values(feature?.values ?? {})
+      .filter((member) => member !== "Off")
+      .map((member) => ({ name: String(decodeMicrowavePower(member) ?? member), id: member }))
+      .filter((power) => power.name.toLowerCase().includes(q));
   }
 
   async startProgram(

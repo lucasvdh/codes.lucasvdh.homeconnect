@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Microwave power",
+    "nl": "Magnetronvermogen",
+    "de": "Mikrowellenleistung"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability/homeconnect_microwave_power.svg"
+}

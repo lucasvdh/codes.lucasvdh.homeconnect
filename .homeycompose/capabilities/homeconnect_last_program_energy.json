@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Energy last program",
+    "nl": "Energie laatste programma",
+    "de": "Energie letztes Programm"
+  },
+  "units": {
+    "en": "kWh",
+    "nl": "kWh",
+    "de": "kWh"
+  },
+  "decimals": 2,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability/homeconnect_last_program_energy.svg"
+}

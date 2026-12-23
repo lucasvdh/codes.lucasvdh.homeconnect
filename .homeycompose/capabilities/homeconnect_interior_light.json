@@ -1,0 +1,12 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Interior light active",
+    "nl": "Binnenverlichting brandt",
+    "de": "Innenbeleuchtung an"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability/homeconnect_interior_light.svg"
+}

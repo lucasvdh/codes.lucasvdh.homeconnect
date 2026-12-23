@@ -149,6 +149,10 @@ export abstract class ApplianceDriver extends Homey.Driver {
       async ({ device }: { device: Homey.Device }) =>
         device.getCapabilityValue("homeconnect_local_control_active") === true,
     );
+    cond("interior_light_is_on")?.registerRunListener(
+      async ({ device }: { device: Homey.Device }) =>
+        device.getCapabilityValue("homeconnect_interior_light") === true,
+    );
     cond("child_lock_is_on")?.registerRunListener(
       async ({ device }: { device: Homey.Device }) =>
         device.getCapabilityValue("homeconnect_child_lock") === true,
@@ -158,6 +162,9 @@ export abstract class ApplianceDriver extends Homey.Driver {
         const v = device.getCapabilityValue("homeconnect_remaining_time");
         return typeof v === "number" && v < minutes;
       },
+    );
+    cond("remaining_time_is_estimated")?.registerRunListener(
+      async ({ device }: { device: ApplianceDevice }) => device.isRemainingTimeEstimated(),
     );
     cond("program_progress_above")?.registerRunListener(
       async ({ device, percent }: { device: Homey.Device; percent: number }) => {

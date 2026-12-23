@@ -813,6 +813,27 @@
         "nl": "Ovenverlichting !{{is|is niet}} aan",
         "de": "Backofenbeleuchtung !{{ist|ist nicht}} eingeschaltet"
       }
+    },
+    {
+      "id": "oven_interior_light_is_on",
+      "title": {
+        "en": "The interior light !{{is|is not}} on",
+        "nl": "De binnenverlichting !{{is|is niet}} aan",
+        "de": "Die Innenbeleuchtung !{{ist|ist nicht}} an"
+      }
+    },
+    {
+      "id": "oven_remaining_time_is_estimated",
+      "title": {
+        "en": "Remaining time !{{is|is not}} an estimate",
+        "nl": "Resterende tijd !{{is|is niet}} een schatting",
+        "de": "Die Restzeit !{{ist|ist nicht}} geschätzt"
+      },
+      "hint": {
+        "en": "Only true while a program runs and the appliance marks its remaining time as an estimate.",
+        "nl": "Alleen waar terwijl een programma loopt en het apparaat de resterende tijd als schatting aangeeft.",
+        "de": "Nur wahr, während ein Programm läuft und das Gerät die Restzeit als Schätzung meldet."
+      }
     }
   ],
   "actions": [
@@ -1041,6 +1062,35 @@
           "min": 30,
           "max": 300,
           "step": 5
+        }
+      ]
+    },
+    {
+      "id": "oven_set_microwave_power",
+      "title": {
+        "en": "Set microwave power",
+        "nl": "Stel magnetronvermogen in",
+        "de": "Mikrowellenleistung einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set microwave power to [[power]]",
+        "nl": "Stel magnetronvermogen in op [[power]]",
+        "de": "Mikrowellenleistung auf [[power]] einstellen"
+      },
+      "hint": {
+        "en": "For the selected or running program. Programs without a microwave setting refuse it.",
+        "nl": "Voor het geselecteerde of lopende programma. Programma's zonder magnetroninstelling weigeren dit.",
+        "de": "Für das ausgewählte oder laufende Programm. Programme ohne Mikrowelleneinstellung lehnen dies ab."
+      },
+      "args": [
+        {
+          "name": "power",
+          "type": "autocomplete",
+          "title": {
+            "en": "Power",
+            "nl": "Vermogen",
+            "de": "Leistung"
+          }
         }
       ]
     },

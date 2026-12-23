@@ -14,6 +14,8 @@ Elk apparaat toont alleen de opties die het model zelf meldt. Ontbreekt er iets,
 - Triggers als een programma start, klaar is of wordt afgebroken, als de status of voortgang verandert en bij een fout
 - Acties om het programma te stoppen, een melding te bevestigen en naar stand-by te gaan
 
+Wasmachines, drogers, vaatwassers en ovens hebben een voorwaarde of de resterende tijd maar een schatting is, als het model dat meldt.
+
 De meeste types hebben ook deurstatus, kinderslot, uitgesteld starten en de actie **Start het geselecteerde programma**: stel alles in op het apparaat en laat een Flow bepalen wanneer het start, bijvoorbeeld als stroom goedkoop is.
 
 ## Een programma kiezen
@@ -25,9 +27,15 @@ Ovens, vaatwassers, wasmachines, drogers, koffiemachines en warmhoudlades hebben
 - Vervolgprogramma's zoals warmhouden na het bakken, en programma's die het apparaat niet op afstand kan uitvoeren, staan ook niet in de keuzelijst.
 - Programmanamen komen van het apparaat en zijn in het Engels.
 
-Weigert het apparaat een programma, dan springt de keuzelijst terug en krijg je een foutmelding. Sommige ovens accepteren een verwarmingsstand niet vanuit Homey zonder instellingen. Kies die dan op het apparaat, of gebruik de actie **Start een programma** met een temperatuur.
+Weigert het apparaat een programma, dan springt de keuzelijst terug en krijg je een foutmelding. Sommige ovens accepteren een verwarmingsstand alleen samen met de standaardtemperatuur en -duur. Stond je oven al in Homey, log dan één keer opnieuw in bij de app-instellingen en herstart de app, zodat Homey die waarden kent.
 
 De afzuigkap heeft een eigen moduskeuze. Kookplaten en koelkasten hebben geen programma's om te kiezen.
+
+## Energie en water
+
+Apparaten die dit bijhouden, vooral nieuwere wasmachines en was-droogcombinaties, krijgen een energiemeter (kWh) en een watermeter (m³) die Homey Energie gebruikt, plus de energie en het water van het laatste programma. Ze verschijnen zodra het apparaat voor het eerst een waarde meldt, meestal als een programma klaar is, en veranderen alleen aan het einde van een programma. Een actueel vermogen in watt is er niet: het apparaat stuurt dat niet.
+
+Meet je het apparaat al met een slimme stekker, sluit dan een van de twee uit van Homey Energie (apparaatinstellingen), anders telt het dubbel.
 
 ## Flows voor alle apparaten
 
@@ -39,11 +47,11 @@ Deze kaarten horen niet bij één apparaat. Kies een apparaat, of **Elk apparaat
 
 ## Oven
 
-Ovenruimtetemperatuur, kerntemperatuurmeter (aangesloten, temperatuur, doel), snel voorverwarmen, ovenlamp, kookwekker, pyrolyseniveau en display-instellingen. Triggers voor voorverwarmen klaar, kerntemperatuur bereikt, kookwekker afgelopen, gerecht plaatsen of omdraaien en schoonmaakherinneringen. Stoomovens hebben ook **Ontkalken is nodig** en **Het waterreservoir vraagt aandacht**, met de reden als token: `fill` (vullen), `nearly_empty` (bijna leeg), `empty` (legen) of `insert` (plaatsen). Acties om een programma te starten en de doeltemperatuur, kerntemperatuur, kookwekker, ovenlamp en snel voorverwarmen in te stellen.
+Ovenruimtetemperatuur, kerntemperatuurmeter (aangesloten, temperatuur, doel), magnetronvermogen bij combi-ovens, of de binnenverlichting brandt, snel voorverwarmen, ovenlamp, kookwekker, pyrolyseniveau en display-instellingen. Triggers voor voorverwarmen klaar, kerntemperatuur bereikt, kookwekker afgelopen, gerecht plaatsen of omdraaien en schoonmaakherinneringen. Stoomovens hebben ook **Ontkalken is nodig** en **Het waterreservoir vraagt aandacht**, met de reden als token: `fill` (vullen), `nearly_empty` (bijna leeg), `empty` (legen) of `insert` (plaatsen). Acties om een programma te starten en de doeltemperatuur, het magnetronvermogen (van het geselecteerde of lopende programma), kerntemperatuur, kookwekker, ovenlamp en snel voorverwarmen in te stellen.
 
 ## Vaatwasser
 
-Programmafase, verwacht energie- en waterverbruik, halve belading, stil programma, extra droog, hygiëne en andere opties, glansmiddelniveau en de teller voor machineonderhoud. Triggers voor zout of glansmiddel bijna op, filter controleren, machineonderhoud, afvoerproblemen en AquaStop. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om het kinderslot in te stellen.
+Programmafase, verwacht energie- en waterverbruik, halve belading, stil programma, extra droog, hygiëne en andere opties, glansmiddelniveau de teller voor machineonderhoud en of de binnenverlichting brandt. Triggers voor zout of glansmiddel bijna op, filter controleren, machineonderhoud, afvoerproblemen en AquaStop. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om het kinderslot in te stellen.
 
 ## Wasmachine
 
@@ -55,7 +63,7 @@ Droogdoel, kreukbescherming, voorzichtig drogen en procesfase. Triggers voor **H
 
 ## Afzuigkap
 
-Modus (uit, handmatig, automatisch, nalooptijd), ventilatorstand, intensiefstand, verlichting, helderheid en sfeerverlichting. Triggers voor een gewijzigde ventilatorstand, verlichting die aan- of uitgaat en een vet- of koolstoffilter dat bijna of helemaal verzadigd is. De kaarten voor het koolstoffilter geven het soort filter als token: `standard`, `regenerative` of `long_life`. Acties om de ventilator- en intensiefstand in te stellen, automatisch of nalooptijd te starten en de verlichting te bedienen.
+Modus (uit, handmatig, automatisch, nalooptijd), ventilatorstand, intensiefstand, verlichting, helderheid, sfeerverlichting en, bij afzuigkappen die dat hebben, de kleur daarvan (negen voorkeuzes, of een eigen kleur vanuit een Flow). Triggers voor een gewijzigde ventilatorstand, verlichting die aan- of uitgaat en een vet- of koolstoffilter dat bijna of helemaal verzadigd is. De kaarten voor het koolstoffilter geven het soort filter als token: `standard`, `regenerative` of `long_life`. Acties om de ventilator- en intensiefstand in te stellen, automatisch of nalooptijd te starten, de verlichting te bedienen en de kleur van de sfeerverlichting in te stellen. Een kleur instellen zet de sfeerverlichting aan.
 
 {% hint style="info" %}
 Ondersteuning voor afzuigkappen is nieuw en gebouwd op basis van de Home Connect-documentatie. Laat weten hoe het werkt met jouw model.

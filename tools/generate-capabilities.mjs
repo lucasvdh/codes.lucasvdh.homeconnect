@@ -666,6 +666,90 @@ const caps = [
 <path d="M16 18l3 3"/>
 <path d="M19 18l-3 3"/>`),
   },
+  {
+    id: "homeconnect_microwave_power",
+    json: {
+      type: "string",
+      title: { en: "Microwave power", nl: "Magnetronvermogen", de: "Mikrowellenleistung" },
+      getable: true,
+      setable: false,
+      uiComponent: "sensor",
+    },
+    svg: svg(`<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="M15 5v14"/>
+<path d="M6 10q1.5-1.5 3 0t3 0"/>
+<path d="M6 14q1.5-1.5 3 0t3 0"/>`),
+  },
+  {
+    id: "homeconnect_interior_light",
+    json: {
+      type: "boolean",
+      title: { en: "Interior light active", nl: "Binnenverlichting brandt", de: "Innenbeleuchtung an" },
+      getable: true,
+      setable: false,
+      uiComponent: "sensor",
+    },
+    svg: svg(`<path d="M9 18h6"/>
+<path d="M10 21h4"/>
+<path d="M12 3a6 6 0 0 0-4 10.5c1 .9 1 1.8 1 2.500h6c0-.7 0-1.600 1-2.500A6 6 0 0 0 12 3z"/>`),
+  },
+  {
+    id: "homeconnect_last_program_energy",
+    json: {
+      type: "number",
+      title: { en: "Energy last program", nl: "Energie laatste programma", de: "Energie letztes Programm" },
+      units: { en: "kWh", nl: "kWh", de: "kWh" },
+      decimals: 2,
+      min: 0,
+      getable: true,
+      setable: false,
+      insights: true,
+      uiComponent: "sensor",
+    },
+    svg: svg(`<path d="M13 2L5 13h6l-1 9 8-11h-6l1-9z"/>`),
+  },
+  {
+    id: "homeconnect_last_program_water",
+    json: {
+      type: "number",
+      title: { en: "Water last program", nl: "Water laatste programma", de: "Wasser letztes Programm" },
+      units: { en: "L", nl: "L", de: "l" },
+      decimals: 1,
+      min: 0,
+      getable: true,
+      setable: false,
+      insights: true,
+      uiComponent: "sensor",
+    },
+    svg: svg(`<path d="M12 3C7 10 6 14 6 16a6 6 0 0 0 12 0c0-2-1-6-6-13z"/>`),
+  },
+  {
+    id: "homeconnect_ambient_light_color",
+    json: {
+      type: "enum",
+      title: { en: "Ambient light colour", nl: "Kleur sfeerverlichting", de: "Farbe Ambientelicht" },
+      getable: true,
+      setable: true,
+      uiComponent: "picker",
+      values: [
+        { id: "CustomColor", title: { en: "Custom", nl: "Eigen kleur", de: "Eigene Farbe" } },
+        { id: "Color32", title: { en: "Blue", nl: "Blauw", de: "Blau" } },
+        { id: "Color33", title: { en: "Warm white", nl: "Warmwit", de: "Warmweiß" } },
+        { id: "Color34", title: { en: "White", nl: "Wit", de: "Weiß" } },
+        { id: "Color35", title: { en: "Cool white", nl: "Koelwit", de: "Kaltweiß" } },
+        { id: "Color36", title: { en: "Red", nl: "Rood", de: "Rot" } },
+        { id: "Color37", title: { en: "Orange", nl: "Oranje", de: "Orange" } },
+        { id: "Color38", title: { en: "Yellow", nl: "Geel", de: "Gelb" } },
+        { id: "Color39", title: { en: "Green", nl: "Groen", de: "Grün" } },
+        { id: "Color40", title: { en: "Cyan", nl: "Cyaan", de: "Cyan" } },
+      ],
+    },
+    svg: svg(`<circle cx="12" cy="12" r="9"/>
+<circle cx="8" cy="10" r="1"/>
+<circle cx="12" cy="8" r="1"/>
+<circle cx="16" cy="10" r="1"/>
+<path d="M12 21c-2 0-1-3 1-4s5 1 7-2"/>`),
+  },
 ];
 
 function writeFile(p, content) {

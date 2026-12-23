@@ -14,6 +14,8 @@ Each appliance only shows the options its model reports. If something is missing
 - Triggers when a program starts, finishes or is aborted, when the operation state or progress changes, and when an error occurs
 - Actions to stop the program, acknowledge an event and switch to standby
 
+Washing machines, dryers, dishwashers and ovens have a condition for whether the remaining time is only an estimate, if the model reports that.
+
 Most types also have door state, child lock, delayed start, and the **Start the selected program** action: set everything up on the appliance and let a Flow decide when it starts, for example when energy is cheap.
 
 ## Choosing a program
@@ -25,9 +27,15 @@ Ovens, dishwashers, washing machines, tumble dryers, coffee machines and warming
 - Follow-up programs such as keeping warm after baking, and programs the appliance can't run remotely, are not in the picker either.
 - Program names come from the appliance and are in English.
 
-If the appliance refuses a program, the picker goes back and you see an error. Some ovens don't accept a heating mode from Homey without settings. Choose it on the appliance in that case, or use the **Start a program** action with a temperature.
+If the appliance refuses a program, the picker goes back and you see an error. Some ovens only accept a heating mode together with its default temperature and duration. If yours was already in Homey, log in again in the app settings and restart the app once, so Homey knows those defaults.
 
 The extractor hood has its own mode picker. Hobs and fridges have no programs to choose.
+
+## Energy and water
+
+Appliances that keep count, mostly newer washing machines and washer-dryers, get an energy meter (kWh) and a water meter (m³) that Homey Energy uses, plus the energy and water of the last program. They appear once the appliance first reports a value, usually when a program finishes, and only change at the end of a program. There is no live power reading in watts: the appliance doesn't send one.
+
+If you already measure the appliance with a smart plug, exclude one of the two from Homey Energy (device settings), otherwise it is counted twice.
 
 ## Flows for all appliances
 
@@ -39,11 +47,11 @@ These cards aren't tied to one appliance. Pick a specific appliance, or **Any ap
 
 ## Oven
 
-Cavity temperature, meat probe (plugged in, temperature, target), fast preheat, oven light, kitchen timer, pyrolysis level and display settings. Triggers for preheat finished, meat probe target reached, kitchen timer elapsed, insert or turn food, and cleaning reminders. Steam ovens also get **Descaling is needed** and **The water tank needs attention**, with the reason as a token: `fill`, `nearly_empty`, `empty` or `insert`. Actions to start a program, set the target temperature, meat probe target, kitchen timer, oven light and fast preheat.
+Cavity temperature, meat probe (plugged in, temperature, target), microwave power on combination ovens, whether the interior light is on, fast preheat, oven light, kitchen timer, pyrolysis level and display settings. Triggers for preheat finished, meat probe target reached, kitchen timer elapsed, insert or turn food, and cleaning reminders. Steam ovens also get **Descaling is needed** and **The water tank needs attention**, with the reason as a token: `fill`, `nearly_empty`, `empty` or `insert`. Actions to start a program, set the target temperature, microwave power (for the selected or running program), meat probe target, kitchen timer, oven light and fast preheat.
 
 ## Dishwasher
 
-Program phase, energy and water forecast, half load, silence, extra dry, hygiene and other options, rinse aid level and machine care counter. Triggers for salt or rinse aid low, filter check, machine care, drain problems and AquaStop. Actions to start, select, pause, resume or delay a program and to set the child lock.
+Program phase, energy and water forecast, half load, silence, extra dry, hygiene and other options, rinse aid level, machine care counter and whether the interior light is on. Triggers for salt or rinse aid low, filter check, machine care, drain problems and AquaStop. Actions to start, select, pause, resume or delay a program and to set the child lock.
 
 ## Washing machine
 
@@ -55,7 +63,7 @@ Drying target, wrinkle guard, gentle drying and process phase. Triggers for **Th
 
 ## Extractor hood
 
-Mode (off, manual, automatic, run-on), fan level, intensive level, light, light brightness and ambient light. Triggers for fan level changed, the light turned on or off, and the grease or carbon filter nearly saturated or saturated. The carbon filter cards have the filter type as a token: `standard`, `regenerative` or `long_life`. Actions to set the fan level and intensive level, start automatic mode or run-on, and control the lights.
+Mode (off, manual, automatic, run-on), fan level, intensive level, light, light brightness, ambient light and, on hoods that have it, its colour (nine presets, or your own colour from a Flow). Triggers for fan level changed, the light turned on or off, and the grease or carbon filter nearly saturated or saturated. The carbon filter cards have the filter type as a token: `standard`, `regenerative` or `long_life`. Actions to set the fan level and intensive level, start automatic mode or run-on, control the lights and set the ambient light colour. Setting a colour switches the ambient light on.
 
 {% hint style="info" %}
 Hood support is new and built from the Home Connect documentation. Please report how it works for your model.

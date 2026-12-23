@@ -31,6 +31,15 @@ class OvenDriver extends ApplianceDriver {
           Math.round(celsius),
         ),
     );
+    const microwavePower = "Cooking.Oven.Option.MicrowavePower";
+    const setMicrowavePower = action("set_microwave_power");
+    setMicrowavePower.registerRunListener(
+      async ({ device, power }: { device: Homey.Device; power: { id: string } }) =>
+        (device as ApplianceDevice).setSettingValue(microwavePower, power.id),
+    );
+    setMicrowavePower.registerArgumentAutocompleteListener("power", async (query, args) =>
+      (args.device as ApplianceDevice).listMicrowavePowers(query),
+    );
     action("set_meat_probe_target").registerRunListener(
       async ({ device, celsius }: { device: Homey.Device; celsius: number }) =>
         (device as ApplianceDevice).setMappedCapabilityValue(

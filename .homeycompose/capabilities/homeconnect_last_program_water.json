@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Water last program",
+    "nl": "Water laatste programma",
+    "de": "Wasser letztes Programm"
+  },
+  "units": {
+    "en": "L",
+    "nl": "L",
+    "de": "l"
+  },
+  "decimals": 1,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability/homeconnect_last_program_water.svg"
+}

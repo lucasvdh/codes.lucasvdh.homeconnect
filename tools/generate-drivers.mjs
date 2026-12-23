@@ -34,7 +34,9 @@ const SHARED_CAPS = [
 const OVEN_CAPS = [
   ...SHARED_CAPS,
   "measure_temperature",
+  "homeconnect_interior_light",
   "homeconnect_program_duration",
+  "homeconnect_microwave_power",
   "homeconnect_meat_probe_plugged",
   "homeconnect_meat_probe_temp",
   "homeconnect_meat_probe_target",
@@ -50,6 +52,7 @@ const OVEN_CAPS = [
 
 const DISHWASHER_CAPS = [
   ...SHARED_CAPS,
+  "homeconnect_interior_light",
   "homeconnect_program_phase",
   "homeconnect_energy_forecast",
   "homeconnect_water_forecast",
@@ -486,6 +489,33 @@ function sharedActions(prefix) {
   ];
 }
 
+function interiorLightCondition(prefix) {
+  return {
+    id: `${prefix}_interior_light_is_on`,
+    title: {
+      en: "The interior light !{{is|is not}} on",
+      nl: "De binnenverlichting !{{is|is niet}} aan",
+      de: "Die Innenbeleuchtung !{{ist|ist nicht}} an",
+    },
+  };
+}
+
+function estimatedTimeCondition(prefix) {
+  return {
+    id: `${prefix}_remaining_time_is_estimated`,
+    title: {
+      en: "Remaining time !{{is|is not}} an estimate",
+      nl: "Resterende tijd !{{is|is niet}} een schatting",
+      de: "Die Restzeit !{{ist|ist nicht}} geschätzt",
+    },
+    hint: {
+      en: "Only true while a program runs and the appliance marks its remaining time as an estimate.",
+      nl: "Alleen waar terwijl een programma loopt en het apparaat de resterende tijd als schatting aangeeft.",
+      de: "Nur wahr, während ein Programm läuft und das Gerät die Restzeit als Schätzung meldet.",
+    },
+  };
+}
+
 // ---- Oven-only -----------------------------------------------------------
 
 const OVEN_EVENT_TRIGGERS = [
@@ -639,6 +669,16 @@ const OVEN_ACTIONS = [
     ],
   },
   {
+    id: "oven_set_microwave_power",
+    title: { en: "Set microwave power", nl: "Stel magnetronvermogen in" },
+    titleFormatted: { en: "Set microwave power to [[power]]", nl: "Stel magnetronvermogen in op [[power]]" },
+    hint: {
+      en: "For the selected or running program. Programs without a microwave setting refuse it.",
+      nl: "Voor het geselecteerde of lopende programma. Programma's zonder magnetroninstelling weigeren dit.",
+    },
+    args: [{ name: "power", type: "autocomplete", title: { en: "Power", nl: "Vermogen" } }],
+  },
+  {
     id: "oven_set_meat_probe_target",
     title: { en: "Set meat probe target", nl: "Stel vleesthermometer-streefwaarde in" },
     titleFormatted: {
@@ -783,6 +823,10 @@ const DISHWASHER_CONDITIONS = [
 // ---------------------------------------------------------------------------
 
 const DE_DICT = {
+  "Set microwave power": "Mikrowellenleistung einstellen",
+  "Set microwave power to [[power]]": "Mikrowellenleistung auf [[power]] einstellen",
+  "For the selected or running program. Programs without a microwave setting refuse it.": "Für das ausgewählte oder laufende Programm. Programme ohne Mikrowelleneinstellung lehnen dies ab.",
+  "Power": "Leistung",
   "1": "1",
   "2": "2",
   "A program finished": "Ein Programm ist fertig",
@@ -1189,6 +1233,7 @@ const HOOD_CAPS = [
   "homeconnect_light_brightness",
   "homeconnect_ambient_light",
   "homeconnect_ambient_light_brightness",
+  "homeconnect_ambient_light_color",
   "homeconnect_program_progress",
   "homeconnect_remaining_time",
   "homeconnect_remaining_time_display",
@@ -1324,6 +1369,46 @@ const HOOD_CONDITIONS = [
 ];
 
 const HOOD_ACTIONS = [
+  {
+    id: "hood_set_ambient_light_color",
+    title: { en: "Set ambient light colour", nl: "Zet kleur sfeerverlichting", de: "Farbe des Ambientelichts einstellen" },
+    titleFormatted: { en: "Set ambient light to [[color]]", nl: "Zet sfeerverlichting op [[color]]", de: "Ambientelicht auf [[color]] einstellen" },
+    hint: {
+      en: "Turns the ambient light on if needed.",
+      nl: "Zet de sfeerverlichting zo nodig aan.",
+      de: "Schaltet das Ambientelicht bei Bedarf ein.",
+    },
+    args: [
+      {
+        name: "color",
+        type: "dropdown",
+        title: { en: "Colour", nl: "Kleur", de: "Farbe" },
+        values: [
+          { id: "CustomColor", title: { en: "Custom", nl: "Eigen kleur", de: "Eigene Farbe" } },
+          { id: "Color32", title: { en: "Blue", nl: "Blauw", de: "Blau" } },
+          { id: "Color33", title: { en: "Warm white", nl: "Warmwit", de: "Warmweiß" } },
+          { id: "Color34", title: { en: "White", nl: "Wit", de: "Weiß" } },
+          { id: "Color35", title: { en: "Cool white", nl: "Koelwit", de: "Kaltweiß" } },
+          { id: "Color36", title: { en: "Red", nl: "Rood", de: "Rot" } },
+          { id: "Color37", title: { en: "Orange", nl: "Oranje", de: "Orange" } },
+          { id: "Color38", title: { en: "Yellow", nl: "Geel", de: "Gelb" } },
+          { id: "Color39", title: { en: "Green", nl: "Groen", de: "Grün" } },
+          { id: "Color40", title: { en: "Cyan", nl: "Cyaan", de: "Cyan" } },
+        ],
+      },
+    ],
+  },
+  {
+    id: "hood_set_ambient_light_custom_color",
+    title: { en: "Set ambient light to your own colour", nl: "Zet sfeerverlichting op een eigen kleur", de: "Ambientelicht auf eigene Farbe einstellen" },
+    titleFormatted: { en: "Set ambient light to colour [[color]]", nl: "Zet sfeerverlichting op kleur [[color]]", de: "Ambientelicht auf Farbe [[color]] einstellen" },
+    hint: {
+      en: "Turns the ambient light on if needed.",
+      nl: "Zet de sfeerverlichting zo nodig aan.",
+      de: "Schaltet das Ambientelicht bei Bedarf ein.",
+    },
+    args: [{ name: "color", type: "color", title: { en: "Colour", nl: "Kleur", de: "Farbe" } }],
+  },
   {
     id: "hood_set_venting_level",
     title: { en: "Set fan level", nl: "Zet ventilatorstand", de: "Lüfterstufe einstellen" },
@@ -2070,7 +2155,12 @@ if (want("oven")) {
 
   writeFlow("drivers/oven/driver.flow.compose.json", {
     triggers: [...sharedTriggers("oven"), ...OVEN_EVENT_TRIGGERS],
-    conditions: [...sharedConditions("oven"), ...OVEN_CONDITIONS],
+    conditions: [
+      ...sharedConditions("oven"),
+      ...OVEN_CONDITIONS,
+      interiorLightCondition("oven"),
+      estimatedTimeCondition("oven"),
+    ],
     actions: [...ovenActions, ...OVEN_ACTIONS],
   });
 }
@@ -2082,7 +2172,12 @@ if (want("dishwasher")) {
 
   writeFlow("drivers/dishwasher/driver.flow.compose.json", {
     triggers: [...sharedTriggers("dishwasher"), ...DISHWASHER_EVENT_TRIGGERS],
-    conditions: [...sharedConditions("dishwasher"), ...DISHWASHER_CONDITIONS],
+    conditions: [
+      ...sharedConditions("dishwasher"),
+      ...DISHWASHER_CONDITIONS,
+      interiorLightCondition("dishwasher"),
+      estimatedTimeCondition("dishwasher"),
+    ],
     actions: sharedActions("dishwasher"),
   });
 }
@@ -2094,7 +2189,11 @@ if (want("washer")) {
 
   writeFlow("drivers/washer/driver.flow.compose.json", {
     triggers: [...sharedTriggers("washer"), ...WASHER_EVENT_TRIGGERS],
-    conditions: [...sharedConditions("washer"), ...WASHER_CONDITIONS],
+    conditions: [
+      ...sharedConditions("washer"),
+      ...WASHER_CONDITIONS,
+      estimatedTimeCondition("washer"),
+    ],
     actions: [...sharedActions("washer"), ...WASHER_ACTIONS],
   });
 }
@@ -2106,7 +2205,7 @@ if (want("dryer")) {
 
   writeFlow("drivers/dryer/driver.flow.compose.json", {
     triggers: [...sharedTriggers("dryer"), ...DRYER_EVENT_TRIGGERS],
-    conditions: sharedConditions("dryer"),
+    conditions: [...sharedConditions("dryer"), estimatedTimeCondition("dryer")],
     actions: [...sharedActions("dryer"), ...DRYER_ACTIONS],
   });
 }

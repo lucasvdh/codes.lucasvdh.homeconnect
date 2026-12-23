@@ -34,12 +34,12 @@ De afzuigkap heeft een eigen moduskeuze. Kookplaten en koelkasten hebben geen pr
 Deze kaarten horen niet bij één apparaat. Kies een apparaat, of **Elk apparaat** zodat één Flow ze allemaal afvangt.
 
 - **Er is iets mis met een apparaat:** storingen en veiligheidsmeldingen zoals Aqua-Stop, lage waterdruk of oververhitting, met het probleem als token.
-- **Een apparaat heeft onderhoud nodig:** bijvullen, filters en schoonmaken, zoals zout, glansspoelmiddel, een vetfilter of ontkalken.
+- **Een apparaat heeft onderhoud nodig:** bijvullen, filters en schoonmaken, zoals zout, glansspoelmiddel, een vetfilter, koolstoffilter of pluizenfilter, de trommel reinigen, een waterreservoir of ontkalken.
 - **Een apparaat is niet meer bereikbaar** en **is weer bereikbaar:** pas na 5 minuten, dus een korte onderbreking telt niet mee.
 
 ## Oven
 
-Ovenruimtetemperatuur, kerntemperatuurmeter (aangesloten, temperatuur, doel), snel voorverwarmen, ovenlamp, kookwekker, pyrolyseniveau en display-instellingen. Triggers voor voorverwarmen klaar, kerntemperatuur bereikt, kookwekker afgelopen, gerecht plaatsen of omdraaien en schoonmaakherinneringen. Acties om een programma te starten en de doeltemperatuur, kerntemperatuur, kookwekker, ovenlamp en snel voorverwarmen in te stellen.
+Ovenruimtetemperatuur, kerntemperatuurmeter (aangesloten, temperatuur, doel), snel voorverwarmen, ovenlamp, kookwekker, pyrolyseniveau en display-instellingen. Triggers voor voorverwarmen klaar, kerntemperatuur bereikt, kookwekker afgelopen, gerecht plaatsen of omdraaien en schoonmaakherinneringen. Stoomovens hebben ook **Ontkalken is nodig** en **Het waterreservoir vraagt aandacht**, met de reden als token: `fill` (vullen), `nearly_empty` (bijna leeg), `empty` (legen) of `insert` (plaatsen). Acties om een programma te starten en de doeltemperatuur, kerntemperatuur, kookwekker, ovenlamp en snel voorverwarmen in te stellen.
 
 ## Vaatwasser
 
@@ -47,15 +47,15 @@ Programmafase, verwacht energie- en waterverbruik, halve belading, stil programm
 
 ## Wasmachine
 
-Wastemperatuur en centrifugetoerental (ook als getal voor vergelijkingen in Flows), programmafase, verwacht energie- en waterverbruik, i-Dos, voorwas, extra spoelen, minder strijken, weken en spoelstop. Triggers voor i-Dos bijna leeg en AquaStop. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om temperatuur, toerental en i-Dos-dosering in te stellen.
+Wastemperatuur en centrifugetoerental (ook als getal voor vergelijkingen in Flows), programmafase, verwacht energie- en waterverbruik, i-Dos, voorwas, extra spoelen, minder strijken, weken en spoelstop. Triggers voor i-Dos bijna leeg, AquaStop en **De trommel moet worden gereinigd**. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om temperatuur, toerental en i-Dos-dosering in te stellen.
 
 ## Wasdroger
 
-Droogdoel, kreukbescherming, voorzichtig drogen en procesfase. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om het droogdoel in te stellen.
+Droogdoel, kreukbescherming, voorzichtig drogen en procesfase. Triggers voor **Het pluizenfilter moet worden gereinigd** en **Het condenswaterreservoir is vol**. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om het droogdoel in te stellen.
 
 ## Afzuigkap
 
-Modus (uit, handmatig, automatisch, nalooptijd), ventilatorstand, intensiefstand, verlichting, helderheid en sfeerverlichting. Triggers voor een gewijzigde ventilatorstand en een vetfilter dat bijna of helemaal verzadigd is. Acties om de ventilator- en intensiefstand in te stellen, automatisch of nalooptijd te starten en de verlichting te bedienen.
+Modus (uit, handmatig, automatisch, nalooptijd), ventilatorstand, intensiefstand, verlichting, helderheid en sfeerverlichting. Triggers voor een gewijzigde ventilatorstand en een vet- of koolstoffilter dat bijna of helemaal verzadigd is. De kaarten voor het koolstoffilter geven het soort filter als token: `standard`, `regenerative` of `long_life`. Acties om de ventilator- en intensiefstand in te stellen, automatisch of nalooptijd te starten en de verlichting te bedienen.
 
 {% hint style="info" %}
 Ondersteuning voor afzuigkappen is nieuw en gebouwd op basis van de Home Connect-documentatie. Laat weten hoe het werkt met jouw model.
@@ -63,7 +63,7 @@ Ondersteuning voor afzuigkappen is nieuw en gebouwd op basis van de Home Connect
 
 ## Kookplaat
 
-De kookzones zijn niet op afstand te bedienen. Per kookzone een tegel met de stand (ook warmhouden, boost en restwarmte), plus het aantal zones in gebruik, kinderslot en aan/uit. Triggers voor koken begonnen of gestopt (eerste zone aan, laatste zone uit), een zone gewijzigd, oververhitting, een zone die de tijdslimiet bereikt en de braadsensor die op temperatuur is. Condities voor de kookplaat of een bepaalde zone in gebruik, en acties om de kookplaat uit te zetten of het kinderslot in te stellen.
+De kookzones zijn niet op afstand te bedienen. Per kookzone een tegel met de stand (ook warmhouden, boost en restwarmte), plus het aantal zones in gebruik, kinderslot en aan/uit. Triggers voor koken begonnen of gestopt (eerste zone aan, laatste zone uit), een zone gewijzigd, oververhitting, een zone die de tijdslimiet bereikt en de braadsensor die op temperatuur is. Kookplaten met ingebouwde afzuiging hebben ook de triggers voor het koolstoffilter. Condities voor de kookplaat of een bepaalde zone in gebruik, en acties om de kookplaat uit te zetten of het kinderslot in te stellen.
 
 Daarnaast zijn er de kaarten voor bedrijfsstatus, lokale bediening, fouten en software-updates. Gewone meldingen van de kookplaat, zoals een zonetimer of de kookwekker die afloopt, tellen niet als fout.
 

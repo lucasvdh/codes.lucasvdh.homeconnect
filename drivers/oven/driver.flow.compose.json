@@ -452,6 +452,38 @@
       }
     },
     {
+      "id": "oven_descaling_required",
+      "title": {
+        "en": "Descaling is needed",
+        "nl": "Ontkalken is nodig",
+        "de": "Entkalken ist nötig"
+      }
+    },
+    {
+      "id": "oven_water_container_attention",
+      "title": {
+        "en": "The water tank needs attention",
+        "nl": "Het waterreservoir vraagt aandacht",
+        "de": "Der Wassertank benötigt Aufmerksamkeit"
+      },
+      "tokens": [
+        {
+          "name": "kind",
+          "type": "string",
+          "title": {
+            "en": "Reason",
+            "nl": "Reden",
+            "de": "Grund"
+          },
+          "example": {
+            "en": "fill",
+            "nl": "fill",
+            "de": "fill"
+          }
+        }
+      ]
+    },
+    {
       "id": "oven_pyrolysis_remove_tank",
       "title": {
         "en": "Remove pyrolysis tank",

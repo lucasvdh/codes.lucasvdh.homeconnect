@@ -593,7 +593,7 @@ type TriggerDriver = Homey.Driver & {
 
 export interface EventTriggerSpec {
   /** Fires `<triggerKey>Trigger` on the driver. */
-  triggerKey: string;
+  triggerKey?: string;
   tokens?: (featureName: string) => Record<string, unknown>;
   // Also fires the app-wide card; events missing from the eventMap count as a problem.
   alert?: AlertKind;
@@ -1040,7 +1040,7 @@ export class ApplianceDevice extends Homey.Device {
     const code = featureName.split(".").pop() ?? featureName;
     const alert = spec ? spec.alert : "problem";
     if (alert) this.app.flow.alert(alert, this, code);
-    if (spec) {
+    if (spec?.triggerKey) {
       const trigger = this.driverTrigger(spec.triggerKey);
       if (trigger) {
         const tokens = spec.tokens ? spec.tokens(featureName) : {};
@@ -1048,7 +1048,7 @@ export class ApplianceDevice extends Homey.Device {
       } else {
         this.error(`event ${featureName} mapped to unknown trigger ${spec.triggerKey}`);
       }
-    } else if (driver.errorOccurredTrigger) {
+    } else if (!spec && driver.errorOccurredTrigger) {
       driver.errorOccurredTrigger.trigger(this, { error_code: code }, {}).catch(this.error);
     }
     this.acknowledgeEvent();

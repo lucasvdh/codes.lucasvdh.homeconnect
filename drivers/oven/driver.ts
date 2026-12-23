@@ -3,7 +3,8 @@
 import Homey from "homey";
 
 import { ApplianceDriver } from "../../lib/appliance-driver";
-import { ApplianceDevice, EventTriggerSpec } from "../../lib/appliance-device";
+import { ApplianceDevice, EventSpec } from "../../lib/appliance-device";
+import { EVENT_MAPS } from "../../lib/event-maps";
 
 class OvenDriver extends ApplianceDriver {
   protected readonly applianceType = "Oven";
@@ -11,69 +12,8 @@ class OvenDriver extends ApplianceDriver {
 
   // Per-event tokens for combined cards: variants share one trigger but the
   // token tells the user which sub-event fired.
-  protected eventMap(): Record<string, EventTriggerSpec> {
-    const preheat: EventTriggerSpec = {
-      triggerKey: "preheatFinished",
-      tokens: (name) => ({
-        mode: name.includes("FastPreheat") ? "fast" : "regular",
-      }),
-    };
-    const probeAlert = (kind: string): EventTriggerSpec => ({
-      triggerKey: "meatProbeAttention",
-      tokens: () => ({ kind }),
-    });
-    const doorAttn = (kind: string): EventTriggerSpec => ({
-      triggerKey: "doorAttention",
-      tokens: () => ({ kind }),
-    });
-    const insertFood = (when: string): EventTriggerSpec => ({
-      triggerKey: "insertFood",
-      tokens: () => ({ when }),
-    });
-    const turnFood = (when: string): EventTriggerSpec => ({
-      triggerKey: "turnFood",
-      tokens: () => ({ when }),
-    });
-    return {
-      "Cooking.Oven.Event.Cavity.001.FastPreheatFinished": preheat,
-      "Cooking.Oven.Event.Cavity.001.RegularPreheatFinished": preheat,
-      "Cooking.Oven.Event.Cavity.001.AlarmClockElapsed": { triggerKey: "alarmClockElapsed" },
-      "Cooking.Oven.Event.Cavity.001.MeatprobeTemperatureReached": {
-        triggerKey: "meatProbeTempReached",
-      },
-      "Cooking.Oven.Event.Cavity.001.MeatprobeNecessary": probeAlert("necessary"),
-      "Cooking.Oven.Event.Cavity.001.MaxMeatprobeTemperatureExceeded": probeAlert("max_exceeded"),
-      "Cooking.Oven.Event.Cavity.001.UnplugMeatprobe": probeAlert("unplug"),
-      "Cooking.Oven.Event.Cavity.001.InsertFoodNow": insertFood("now"),
-      "Cooking.Oven.Event.Cavity.001.InsertFoodLater": insertFood("later"),
-      "Cooking.Oven.Event.Cavity.001.TurnFoodNow": turnFood("now"),
-      "Cooking.Oven.Event.Cavity.001.TurnFoodLater": turnFood("later"),
-      "Cooking.Oven.Event.Cavity.001.OpenDoor": doorAttn("open"),
-      "Cooking.Oven.Event.Cavity.001.CloseDoor": doorAttn("close"),
-      "Cooking.Oven.Event.Cavity.001.LeaveDoorOpen": doorAttn("leave_open"),
-      "Cooking.Oven.Event.Cavity.001.OpenDoorInfrequently": doorAttn("open_infrequently"),
-      "Cooking.Oven.Event.Cavity.001.CavityTemperatureTooHigh": {
-        triggerKey: "cavityTempTooHigh",
-        alert: "problem",
-      },
-      "Cooking.Oven.Event.Cavity.001.EasyClean": { triggerKey: "easyCleanRequired", alert: "maintenance" },
-      "Cooking.Oven.Event.Cavity.001.PyrolysisRemoveTank": {
-        triggerKey: "pyrolysisRemoveTank",
-      },
-      "Cooking.Oven.Event.Cavity.001.SubsequentCookingRequest": {
-        triggerKey: "subsequentCookingRequest",
-      },
-      "Cooking.Oven.Event.Cavity.001.OperatingTimeLimitReached": {
-        triggerKey: "operatingTimeLimitReached",
-        alert: "problem",
-      },
-      "Cooking.Oven.Event.Cavity.001.OvenLockWhileCoolingDown": {
-        triggerKey: "coolingLockActive",
-      },
-      "BSH.Common.Event.AquaStopOccured": { triggerKey: "aquaStopOccurred", alert: "problem" },
-      "BSH.Common.Event.LowWaterPressure": { triggerKey: "lowWaterPressure", alert: "problem" },
-      "BSH.Common.Event.SoftwareUpdateAvailable": { triggerKey: "softwareUpdateAvailable" },
-    };
+  protected eventMap(): Record<string, EventSpec> {
+    return EVENT_MAPS.oven;
   }
 
   async onInit(): Promise<void> {

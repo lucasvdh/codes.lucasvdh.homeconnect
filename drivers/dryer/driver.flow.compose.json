@@ -297,6 +297,22 @@
         "nl": "Er is een software-update beschikbaar",
         "de": "Ein Software-Update ist verfügbar"
       }
+    },
+    {
+      "id": "dryer_lint_filter_full",
+      "title": {
+        "en": "The lint filter needs cleaning",
+        "nl": "Het pluizenfilter moet worden gereinigd",
+        "de": "Das Flusensieb muss gereinigt werden"
+      }
+    },
+    {
+      "id": "dryer_condensate_container_full",
+      "title": {
+        "en": "The condensate container is full",
+        "nl": "Het condenswaterreservoir is vol",
+        "de": "Der Kondenswasserbehälter ist voll"
+      }
     }
   ],
   "conditions": [

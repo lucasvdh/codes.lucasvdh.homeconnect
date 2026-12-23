@@ -3,7 +3,8 @@
 import Homey from "homey";
 
 import { ApplianceDriver } from "../../lib/appliance-driver";
-import { ApplianceDevice, EventSpec, EventTriggerSpec } from "../../lib/appliance-device";
+import { ApplianceDevice, EventSpec } from "../../lib/appliance-device";
+import { EVENT_MAPS } from "../../lib/event-maps";
 import { Compartment, FRIDGE_TYPES } from "../../lib/fridge";
 
 type Fridge = ApplianceDevice & { isDoorOpen(compartment: Compartment | "any"): boolean };
@@ -22,35 +23,7 @@ class FridgeDriver extends ApplianceDriver {
   }
 
   protected eventMap(): Record<string, EventSpec> {
-    const doorAlarm = (compartment: string): EventTriggerSpec => ({
-      triggerKey: "doorAlarm",
-      tokens: () => ({ compartment }),
-    });
-    const temperatureAlarm = (compartment: string): EventTriggerSpec => ({
-      triggerKey: "temperatureAlarm",
-      tokens: () => ({ compartment }),
-      alert: "problem",
-    });
-    const waterFilter: EventTriggerSpec = { triggerKey: "waterFilter", alert: "maintenance" };
-    const ignore: EventSpec = { ignore: true };
-    return {
-      "Refrigeration.FridgeFreezer.Event.DoorAlarmRefrigerator": doorAlarm("Fridge"),
-      "Refrigeration.Common.Event.Door.AlarmRefrigerator": doorAlarm("Fridge"),
-      "Refrigeration.FridgeFreezer.Event.DoorAlarmFreezer": doorAlarm("Freezer"),
-      "Refrigeration.Common.Event.Door.AlarmFreezer": doorAlarm("Freezer"),
-      "Refrigeration.FridgeFreezer.Event.DoorAlarmChillerCommon": doorAlarm("Chiller"),
-      "Refrigeration.Common.Event.Door.AlarmChillerCommon": doorAlarm("Chiller"),
-      "Refrigeration.FridgeFreezer.Event.TemperatureAlarmFreezer": temperatureAlarm("Freezer"),
-      "Refrigeration.Common.Event.Freezer.TemperatureAlarm": temperatureAlarm("Freezer"),
-      "Refrigeration.Common.Event.ChillerCommon.TemperatureAlarm": temperatureAlarm("Chiller"),
-      "Refrigeration.Common.Event.Dispenser.WaterFilterFull": waterFilter,
-      "Refrigeration.Common.Event.Dispenser.WaterFilterAlmostFull": waterFilter,
-      // Dispenser reminders, not errors.
-      "Refrigeration.Common.Event.Dispenser.IceExpired": ignore,
-      "Refrigeration.Common.Event.WaterExpired": ignore,
-      "Refrigeration.Common.Event.Dispenser.PartyModeEmptyIceHopper": ignore,
-      "BSH.Common.Event.SoftwareUpdateAvailable": { triggerKey: "softwareUpdateAvailable" },
-    };
+    return EVENT_MAPS.fridge;
   }
 
   async onInit(): Promise<void> {

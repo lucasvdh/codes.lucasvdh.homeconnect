@@ -185,6 +185,54 @@
         "nl": "Vetfilter is verzadigd",
         "de": "Fettfilter ist gesättigt"
       }
+    },
+    {
+      "id": "hood_carbon_filter_nearly_saturated",
+      "title": {
+        "en": "Carbon filter is nearly saturated",
+        "nl": "Koolstoffilter is bijna verzadigd",
+        "de": "Aktivkohlefilter ist fast gesättigt"
+      },
+      "tokens": [
+        {
+          "name": "filter",
+          "type": "string",
+          "title": {
+            "en": "Filter type",
+            "nl": "Soort filter",
+            "de": "Filterart"
+          },
+          "example": {
+            "en": "standard",
+            "nl": "standard",
+            "de": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hood_carbon_filter_saturated",
+      "title": {
+        "en": "Carbon filter is saturated",
+        "nl": "Koolstoffilter is verzadigd",
+        "de": "Aktivkohlefilter ist gesättigt"
+      },
+      "tokens": [
+        {
+          "name": "filter",
+          "type": "string",
+          "title": {
+            "en": "Filter type",
+            "nl": "Soort filter",
+            "de": "Filterart"
+          },
+          "example": {
+            "en": "standard",
+            "nl": "standard",
+            "de": "standard"
+          }
+        }
+      ]
     }
   ],
   "conditions": [

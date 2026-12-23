@@ -3,7 +3,8 @@
 import Homey from "homey";
 
 import { ApplianceDriver } from "../../lib/appliance-driver";
-import { ApplianceDevice, EventTriggerSpec } from "../../lib/appliance-device";
+import { ApplianceDevice, EventSpec } from "../../lib/appliance-device";
+import { EVENT_MAPS } from "../../lib/event-maps";
 
 type Hood = ApplianceDevice & {
   setVentingLevel(level: string): Promise<void>;
@@ -18,18 +19,8 @@ class HoodDriver extends ApplianceDriver {
   protected readonly applianceType = "Hood";
   protected readonly cardPrefix = "hood";
 
-  protected eventMap(): Record<string, EventTriggerSpec> {
-    return {
-      "Cooking.Common.Event.Hood.GreaseFilterMaxSaturationNearlyReached": {
-        triggerKey: "greaseFilterNearlySaturated",
-        alert: "maintenance",
-      },
-      "Cooking.Common.Event.Hood.GreaseFilterMaxSaturationReached": {
-        triggerKey: "greaseFilterSaturated",
-        alert: "maintenance",
-      },
-      "BSH.Common.Event.SoftwareUpdateAvailable": { triggerKey: "softwareUpdateAvailable" },
-    };
+  protected eventMap(): Record<string, EventSpec> {
+    return EVENT_MAPS.hood;
   }
 
   async onInit(): Promise<void> {

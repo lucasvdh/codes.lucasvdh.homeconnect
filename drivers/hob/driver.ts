@@ -4,6 +4,7 @@ import Homey from "homey";
 
 import { ApplianceDriver } from "../../lib/appliance-driver";
 import { ApplianceDevice, EventSpec } from "../../lib/appliance-device";
+import { EVENT_MAPS } from "../../lib/event-maps";
 
 type Hob = ApplianceDevice & {
   isCooking(): boolean;
@@ -19,19 +20,7 @@ class HobDriver extends ApplianceDriver {
   protected readonly cardPrefix = "hob";
 
   protected eventMap(): Record<string, EventSpec> {
-    const ignore: EventSpec = { ignore: true };
-    return {
-      "Cooking.Common.Event.ApplianceOverheated": { triggerKey: "overheated", alert: "problem" },
-      "Cooking.Hob.Event.Error.OperatingTimeLimitReached": { triggerKey: "operatingTimeLimitReached", alert: "problem" },
-      "Cooking.Common.Event.PreheatFinished": { triggerKey: "preheatFinished" },
-      "BSH.Common.Event.SoftwareUpdateAvailable": { triggerKey: "softwareUpdateAvailable" },
-      // Hob notifications that aren't errors; the shared ones are in COMMON_EVENTS.
-      "BSH.Common.Event.Favorite.001.ExternalTrigger": ignore,
-      "BSH.Common.Event.Favorite.002.ExternalTrigger": ignore,
-      "Cooking.Common.Event.ConfirmActionAtAppliance": ignore,
-      "Cooking.Hob.Event.Error.MaxNumberBLEGadgets": ignore,
-      "Cooking.Hob.Event.Error.BLEGadgetNeedsPairing": ignore,
-    };
+    return EVENT_MAPS.hob;
   }
 
   async onInit(): Promise<void> {

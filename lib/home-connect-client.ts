@@ -13,6 +13,8 @@ export interface ClientOptions extends OpenOptions {
   heartbeatMs?: number;
 }
 
+export class ApplianceRejectedError extends Error {}
+
 // The client must not speak first: the appliance opens with POST /ei/initialValues. Speaking
 // first, or answering with an empty data array, closes the socket with "Header Error" (1008).
 export class HomeConnectClient extends EventEmitter {
@@ -272,7 +274,7 @@ export class HomeConnectClient extends EventEmitter {
         handledPendingResponse = true;
         if (msg.code != null) {
           pending.reject(
-            new Error(
+            new ApplianceRejectedError(
               `${pending.resource} rejected by appliance (code ${msg.code}, data=${JSON.stringify(pending.data ?? [])})`,
             ),
           );

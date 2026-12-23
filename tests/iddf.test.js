@@ -33,6 +33,18 @@ test("an enumerationType becomes the feature's value table", () => {
   assert.equal("enumerationType" in features["512"], false);
 });
 
+test("an enum subset takes its names from the enum it is part of", () => {
+  const description = DEVICE_DESCRIPTION.replace('enumerationType="0010"', 'enumerationType="8010"').replace(
+    "</device>",
+    `<enumerationTypeList>
+      <enumerationType enid="8010" subsetOf="0010"><enumeration value="0"/><enumeration value="1"/></enumerationType>
+      <enumerationType enid="0010"><enumeration value="0"/></enumerationType>
+    </enumerationTypeList></device>`,
+  );
+  const { features } = parseIddfXml(FEATURE_MAPPING, description);
+  assert.deepEqual(features["512"].values, { 0: "Open", 1: "Closed" });
+});
+
 test("a uid the feature mapping doesn't name gets a placeholder name", () => {
   const { features } = parseIddfXml(FEATURE_MAPPING, DEVICE_DESCRIPTION);
   assert.equal(features["4096"].name, "uid:4096");

@@ -6,6 +6,8 @@ import Homey from "homey";
 import { DeviceConfig, FeatureDescriptor } from "./types";
 import { HomeConnectClient } from "./home-connect-client";
 import { mergeStoredConfig } from "./device-config";
+import { withStandardEnums } from "./standard-enums";
+import { EnumOption, supportedOptions } from "./enum-options";
 import {
   ConnectionReason,
   QUIET_RETRY_MS,
@@ -653,6 +655,7 @@ export class ApplianceDevice extends Homey.Device {
       return;
     }
 
+    this.config = withStandardEnums(this.config);
     this.capabilitySyncFeatures = this.cloneFeatureMap(this.config.features ?? {});
 
     // Migration: early oven builds had target_temperature.
@@ -720,6 +723,24 @@ export class ApplianceDevice extends Homey.Device {
           this.error,
         );
       }
+    }
+  }
+
+  protected async offerSupportedOptions(capability: string, featureName: string): Promise<void> {
+    if (!this.hasCapability(capability)) return;
+    const all = this.homey.manifest.capabilities[capability].values as EnumOption[];
+    const values = supportedOptions(all, this.findFeature(featureName));
+    // setCapabilityOptions is expensive.
+    if (JSON.stringify(this.optionsOf(capability)) === JSON.stringify(values)) return;
+    await this.setCapabilityOptions(capability, { values }).catch(this.error);
+  }
+
+  private optionsOf(capability: string): unknown {
+    try {
+      return this.getCapabilityOptions(capability).values;
+    } catch {
+      // Throws as long as no options were ever set.
+      return undefined;
     }
   }
 
@@ -1151,6 +1172,10 @@ export class ApplianceDevice extends Homey.Device {
     programName: string,
     options: Record<string, unknown> = {},
   ): Promise<void> {
+    await this.logFailure(`startProgram ${programName}`, this.requestProgram(programName, options));
+  }
+
+  private async requestProgram(programName: string, options: Record<string, unknown>): Promise<void> {
     const programUid = this.findUid(programName);
     if (programUid == null) throw new Error(this.homey.__("device.error.unknown_program"));
     this.assertCanStartRemotely();
@@ -1166,7 +1191,7 @@ export class ApplianceDevice extends Homey.Device {
 
     if (!this.client) throw new Error("not connected");
     this.log(`startProgram ${programName} uid=${programUid} options=${JSON.stringify(wire)}`);
-    await this.logFailure(`startProgram ${programName}`, this.client.startProgram(programUid, wire));
+    await this.client.startProgram(programUid, wire);
   }
 
   async selectProgram(programName: string): Promise<void> {

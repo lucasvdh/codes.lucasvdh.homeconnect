@@ -111,6 +111,21 @@ export function parseIddfXml(
   const ddRoot = rootElement(parser.parse(deviceDescriptionXml) as PNode[], "device");
   const ddChildren = childrenOf(ddRoot);
 
+  // Features can point to a subset: the members this appliance has of a named enum.
+  const subsetList = findChild(ddRoot, "enumerationTypeList");
+  for (const enumType of subsetList ? childrenOf(subsetList) : []) {
+    const { enid, subsetOf } = attrsOf(enumType);
+    const names = subsetOf && enums[String(parseInt(subsetOf, 16))];
+    const id = String(parseInt(enid, 16));
+    if (!names || enums[id]) continue;
+    enums[id] = {};
+    for (const member of childrenOf(enumType)) {
+      if (tagOf(member) !== "enumeration") continue;
+      const value = String(parseInt(attrsOf(member).value, 10));
+      if (names[value]) enums[id][value] = names[value];
+    }
+  }
+
   // Like hcpy, only the descendants of each top-level element: the uids on <statusList>,
   // <activeProgram> etc. themselves keep just their name.
   const walk = (nodes: PNode[]): void => {

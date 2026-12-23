@@ -6,7 +6,12 @@ import WebSocket from "ws";
 
 import { DeviceConfig, HomeConnectMessage, HomeConnectValue } from "./types";
 import { AesHmacCodec } from "./aes-hmac-codec";
+import { Heartbeat } from "./heartbeat";
 import { OpenOptions, openConnection } from "./home-connect-socket";
+
+export interface ClientOptions extends OpenOptions {
+  heartbeatMs?: number;
+}
 
 // The client must not speak first: the appliance opens with POST /ei/initialValues. Speaking
 // first, or answering with an empty data array, closes the socket with "Header Error" (1008).
@@ -21,6 +26,8 @@ export class HomeConnectClient extends EventEmitter {
   private readonly services: Record<string, { version: number }> = {};
   private servicesKnown = false;
   private closed = false;
+  private heartbeat: Heartbeat | null = null;
+  private readonly unansweredWrites = new Map<number, unknown[]>();
   private readonly pendingRequests = new Map<
     number,
     {
@@ -39,12 +46,12 @@ export class HomeConnectClient extends EventEmitter {
   // An HTTP 403 on the upgrade arrives as an error first, then as a close.
   lastError: Error | null = null;
 
-  private readonly openOptions: OpenOptions;
+  private readonly options: ClientOptions;
 
-  constructor(dev: DeviceConfig, openOptions: OpenOptions = {}) {
+  constructor(dev: DeviceConfig, options: ClientOptions = {}) {
     super();
     this.dev = dev;
-    this.openOptions = openOptions;
+    this.options = options;
   }
 
   get handshakeDone(): boolean {
@@ -52,7 +59,7 @@ export class HomeConnectClient extends EventEmitter {
   }
 
   async connect(): Promise<void> {
-    const { ws, codec, address } = await openConnection(this.dev, this.openOptions);
+    const { ws, codec, address } = await openConnection(this.dev, this.options);
     // close() can come while the socket was still opening (e.g. a new mDNS address).
     if (this.closed) {
       ws.terminate();
@@ -61,6 +68,13 @@ export class HomeConnectClient extends EventEmitter {
     this.ws = ws;
     this.codec = codec;
     this.address = address;
+    this.heartbeat = new Heartbeat(ws, {
+      intervalMs: this.options.heartbeatMs,
+      isReady: () => this.servicesKnown,
+      onDead: (reason) => {
+        this.lastError = new Error(reason);
+      },
+    });
 
     ws.on("message", (raw: Buffer) => {
       // A replaced socket still delivers in-flight frames (often /ci/services after a reconnect).
@@ -76,6 +90,7 @@ export class HomeConnectClient extends EventEmitter {
     ws.on("close", (code: number, reason: Buffer) => {
       if (this.ws !== ws) return;
       this.ws = null;
+      this.stopHeartbeat();
       this.rejectPending(new Error(`connection closed (${code} ${reason?.toString()})`));
       this.emit("close", code, reason?.toString());
     });
@@ -89,9 +104,15 @@ export class HomeConnectClient extends EventEmitter {
 
   close(): void {
     this.closed = true;
+    this.stopHeartbeat();
     this.rejectPending(new Error("connection closed"));
     this.ws?.close();
     this.ws = null;
+  }
+
+  private stopHeartbeat(): void {
+    this.heartbeat?.stop();
+    this.heartbeat = null;
   }
 
   // EventEmitter throws on "error" when nobody listens.
@@ -112,7 +133,8 @@ export class HomeConnectClient extends EventEmitter {
     if (this.sessionId == null) throw new Error("not connected (handshake not finished)");
     // Fire-and-forget: some appliances answer 400 to writes that do apply, and rejecting
     // would make Homey roll the capability back. The real state follows as a NOTIFY.
-    this.get("/ro/values", { version: 1, action: "POST", data: [{ uid, value }] });
+    const data = [{ uid, value }];
+    this.unansweredWrites.set(this.get("/ro/values", { version: 1, action: "POST", data }), data);
   }
 
   // A delayed start is the StartInRelative option, in seconds.
@@ -241,6 +263,9 @@ export class HomeConnectClient extends EventEmitter {
 
     let handledPendingResponse = false;
     if (msg.action === "RESPONSE") {
+      const written = this.unansweredWrites.get(msg.msgID);
+      this.unansweredWrites.delete(msg.msgID);
+      if (written && msg.code != null) this.emit("writeRejected", msg.code, written);
       const pending = this.pendingRequests.get(msg.msgID);
       if (pending) {
         this.pendingRequests.delete(msg.msgID);
@@ -331,7 +356,8 @@ export class HomeConnectClient extends EventEmitter {
     }
   }
 
-  // Mirrors hcpy HCDevice.handle_message for /ro/descriptionChange (HCDevice.py:454-487).
+  // Mirrors hcpy HCDevice.handle_message for /ro/descriptionChange. Only real changes are emitted:
+  // some washers repeat the same descriptor every second, and each emit fetches all values.
   private applyDescriptionChanges(changes: Array<Record<string, unknown>>): void {
     const features = this.dev.features ?? {};
     const changedNames: string[] = [];
@@ -341,7 +367,7 @@ export class HomeConnectClient extends EventEmitter {
       const feature = features[uid] ?? ({} as Record<string, unknown>);
       let touched = false;
       for (const key of ["access", "available", "min", "max", "default"] as const) {
-        if (key in change) {
+        if (key in change && String(change[key]) !== String((feature as Record<string, unknown>)[key])) {
           (feature as Record<string, unknown>)[key] = change[key];
           touched = true;
         }
@@ -403,5 +429,6 @@ export class HomeConnectClient extends EventEmitter {
       pending.reject(err);
       this.pendingRequests.delete(msgId);
     }
+    this.unansweredWrites.clear();
   }
 }

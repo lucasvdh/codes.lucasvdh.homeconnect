@@ -17,6 +17,7 @@ import { ConnectionStatusStore } from "./connection-status";
 import { matchMdnsResult } from "./mdns-match";
 import { describeFeatureState, isFeatureWritableNow } from "./feature-state";
 import { AlertKind, AppFlowCards } from "./app-flow";
+import { isRunningOnly, stateFirst } from "./running-values";
 import { ReachabilityReporter } from "./reachability";
 import { featureForCapability, planCapabilitySync } from "./capability-sync";
 import {
@@ -51,14 +52,6 @@ interface AppApi {
 }
 
 const RUNNING_STATES = new Set(["Run", "DelayedStart", "Pause", "ActionRequired"]);
-
-// An idle appliance still sends stale values for these; applying them fights
-// reconcileDerivedState() and makes the tiles flicker.
-const RUNNING_ONLY_FEATURES = new Set([
-  "BSH.Common.Option.RemainingProgramTime",
-  "BSH.Common.Option.ElapsedProgramTime",
-  "BSH.Common.Option.StartInRelative",
-]);
 
 interface CapabilityMapEntry {
   capability: string;
@@ -829,6 +822,10 @@ export class ApplianceDevice extends Homey.Device {
       this.markUnavailable(classified.reason, classified.detail);
     });
 
+    client.on("writeRejected", (code: number, data: unknown[]) => {
+      this.error(`[write] /ro/values rejected by appliance (code ${code}, data=${JSON.stringify(data)})`);
+    });
+
     client.on("error", (err: Error) => {
       if (!isCurrent()) return;
       this.error("[conn] client error:", err.message);
@@ -857,7 +854,7 @@ export class ApplianceDevice extends Homey.Device {
 
   private async applyValues(values: Record<string, unknown>): Promise<void> {
     const wasRunning = this.isProgramRunning();
-    for (const [name, raw] of Object.entries(values)) {
+    for (const [name, raw] of stateFirst(values)) {
       // Some dishwashers report the program roots as "001"; BaseProgram has the readable name.
       if (name === "BSH.Common.Option.BaseProgram" && typeof raw === "string" && raw.trim()) {
         const fallback = decodeLastSegment(raw);
@@ -897,7 +894,7 @@ export class ApplianceDevice extends Homey.Device {
         continue;
       }
 
-      if (RUNNING_ONLY_FEATURES.has(name) && !this.isProgramRunning()) continue;
+      if (isRunningOnly(name) && !this.isProgramRunning()) continue;
 
       const feature = this.findFeature(name);
       const value = mapping.decode(raw, feature);
@@ -1137,7 +1134,7 @@ export class ApplianceDevice extends Homey.Device {
     const name = this.config.features?.[String(programUid)]?.name ?? String(programUid);
     this.log(`startSelectedProgram ${name} uid=${programUid}`);
     // No options: the appliance keeps the options already set for the selection.
-    await this.client.startProgram(programUid, []);
+    await this.logFailure(`startSelectedProgram ${name}`, this.client.startProgram(programUid, []));
   }
 
   private assertCanStartRemotely(): void {
@@ -1169,7 +1166,7 @@ export class ApplianceDevice extends Homey.Device {
 
     if (!this.client) throw new Error("not connected");
     this.log(`startProgram ${programName} uid=${programUid} options=${JSON.stringify(wire)}`);
-    await this.client.startProgram(programUid, wire);
+    await this.logFailure(`startProgram ${programName}`, this.client.startProgram(programUid, wire));
   }
 
   async selectProgram(programName: string): Promise<void> {
@@ -1177,7 +1174,17 @@ export class ApplianceDevice extends Homey.Device {
     if (programUid == null) throw new Error(this.homey.__("device.error.unknown_program"));
     if (!this.client) throw new Error("not connected");
     this.log(`selectProgram ${programName} uid=${programUid}`);
-    await this.client.selectProgram(programUid, []);
+    await this.logFailure(`selectProgram ${programName}`, this.client.selectProgram(programUid, []));
+  }
+
+  // A Flow shows the error only to the user; a diagnostics report needs it in the log too.
+  private async logFailure(what: string, request: Promise<void>): Promise<void> {
+    try {
+      await request;
+    } catch (err) {
+      this.error(`${what} failed: ${(err as Error).message}`);
+      throw err;
+    }
   }
 
   async sendCommand(command: "AbortProgram" | "PauseProgram" | "ResumeProgram"): Promise<void> {

@@ -6,7 +6,7 @@
  * for a fake so no appliance or network is needed.
  */
 
-const { test, beforeEach } = require("node:test");
+const { test, beforeEach, afterEach } = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("path");
 const { EventEmitter } = require("events");
@@ -20,6 +20,12 @@ class FakeWs extends EventEmitter {
     this.readyState = 1; // OPEN
     this.sent = [];
     this.terminated = false;
+    this.pings = 0;
+    this.answersPings = true;
+  }
+  ping() {
+    this.pings++;
+    if (this.answersPings) this.emit("pong");
   }
   send(text) {
     this.sent.push(JSON.parse(text));
@@ -37,6 +43,7 @@ class FakeWs extends EventEmitter {
 }
 
 let sockets = [];
+let clients = [];
 let openDelay = null;
 
 require.cache[require.resolve(path.join(BUILD, "home-connect-socket.js"))] = {
@@ -68,8 +75,9 @@ const servicesResponse = (msgID = 100) =>
     ],
   });
 
-function newClient() {
-  const client = new HomeConnectClient({ features: {} });
+function newClient({ features = {}, ...options } = {}) {
+  const client = new HomeConnectClient({ features }, options);
+  clients.push(client);
   const events = { errors: [], closes: 0, connected: 0 };
   client.on("error", (err) => events.errors.push(err));
   client.on("close", () => events.closes++);
@@ -77,7 +85,12 @@ function newClient() {
   return { client, events };
 }
 
+afterEach(() => {
+  for (const client of clients) client.close();
+});
+
 beforeEach(() => {
+  clients = [];
   sockets = [];
   openDelay = null;
 });
@@ -153,4 +166,109 @@ test("no error listener: a failing frame still does not throw", async () => {
   const [ws] = sockets;
   assert.doesNotThrow(() => ws.emit("message", initialValues(null)));
   assert.equal(ws.terminated, true);
+});
+
+const HEARTBEAT_MS = 1_000;
+
+async function connectedClient(options) {
+  const setup = newClient({ heartbeatMs: HEARTBEAT_MS, ...options });
+  await setup.client.connect();
+  const [ws] = sockets;
+  ws.emit("message", initialValues());
+  ws.emit("message", servicesResponse());
+  return { ...setup, ws };
+}
+
+test("regression: a connection that goes silent without a close is terminated", async (t) => {
+  t.mock.timers.enable({ apis: ["setInterval"] });
+  const { client, events, ws } = await connectedClient();
+  ws.answersPings = false;
+
+  t.mock.timers.tick(HEARTBEAT_MS);
+  assert.equal(ws.pings, 1);
+  assert.equal(events.closes, 0);
+
+  t.mock.timers.tick(HEARTBEAT_MS);
+  assert.equal(ws.terminated, true);
+  assert.equal(events.closes, 1, "close lets the device schedule a reconnect");
+  assert.equal(client.connected, false);
+});
+
+test("an idle appliance that answers pings stays connected", async (t) => {
+  t.mock.timers.enable({ apis: ["setInterval"] });
+  const { client, events, ws } = await connectedClient();
+  for (let i = 0; i < 10; i++) t.mock.timers.tick(HEARTBEAT_MS);
+  assert.equal(ws.pings, 10);
+  assert.equal(events.closes, 0);
+  client.close();
+});
+
+test("values count as a sign of life when pings go unanswered", async (t) => {
+  t.mock.timers.enable({ apis: ["setInterval"] });
+  const { client, events, ws } = await connectedClient();
+  ws.answersPings = false;
+  for (let i = 0; i < 5; i++) {
+    t.mock.timers.tick(HEARTBEAT_MS);
+    ws.emit("message", frame({ sID: 7, msgID: 50 + i, resource: "/ro/values", version: 1, action: "NOTIFY", data: [] }));
+  }
+  assert.equal(events.closes, 0);
+  client.close();
+});
+
+test("a handshake that never finishes is given up, although pings are answered", async (t) => {
+  t.mock.timers.enable({ apis: ["setInterval"] });
+  const { client, events } = newClient({ heartbeatMs: HEARTBEAT_MS });
+  await client.connect();
+  const [ws] = sockets;
+  ws.emit("message", initialValues());
+  t.mock.timers.tick(HEARTBEAT_MS);
+  t.mock.timers.tick(HEARTBEAT_MS);
+  assert.equal(ws.terminated, true);
+  assert.equal(events.closes, 1);
+  assert.match(client.lastError.message, /handshake timed out/);
+});
+
+test("close() stops the heartbeat", async (t) => {
+  t.mock.timers.enable({ apis: ["setInterval"] });
+  const { client, ws } = await connectedClient();
+  client.close();
+  for (let i = 0; i < 3; i++) t.mock.timers.tick(HEARTBEAT_MS);
+  assert.equal(ws.pings, 0);
+  assert.equal(ws.terminated, false);
+});
+
+test("regression: a repeated description change is reported once", async () => {
+  const features = { 256: { name: "BSH.Common.Root.ActiveProgram", access: "readWrite" } };
+  const { client, ws } = await connectedClient({ features });
+  let changes = 0;
+  client.on("description", () => changes++);
+  const describe = (msgID, access) =>
+    ws.emit("message", frame({ sID: 7, msgID, resource: "/ro/descriptionChange", version: 1, action: "NOTIFY", data: [{ uid: 256, access }] }));
+
+  describe(60, "READ");
+  describe(61, "READ");
+  describe(62, "READ");
+  assert.equal(changes, 1);
+  describe(63, "READWRITE");
+  assert.equal(changes, 2);
+  client.close();
+});
+
+test("a refused write is reported with what was written", async () => {
+  const { client, ws } = await connectedClient();
+  const refused = [];
+  client.on("writeRejected", (code, data) => refused.push({ code, data }));
+  const answerLastWrite = (extra) => {
+    const { msgID } = ws.sent[ws.sent.length - 1];
+    ws.emit("message", frame({ sID: 7, msgID, resource: "/ro/values", version: 1, action: "RESPONSE", ...extra }));
+  };
+
+  await client.setValue(539, 2);
+  answerLastWrite({});
+  assert.deepEqual(refused, []);
+
+  await client.setValue(539, 1);
+  answerLastWrite({ code: 400 });
+  assert.deepEqual(refused, [{ code: 400, data: [{ uid: 539, value: 1 }] }]);
+  client.close();
 });

@@ -4,7 +4,18 @@ import net from "net";
 import Homey from "homey";
 
 import { DeviceConfig, FeatureDescriptor } from "./types";
-import { HomeConnectClient } from "./home-connect-client";
+import { ApplianceRejectedError, HomeConnectClient } from "./home-connect-client";
+import {
+  Favorites,
+  Language,
+  ProgramUse,
+  hasProgramPicker,
+  offeredPrograms,
+  programChoices,
+  programFeatures,
+  updateFavorites,
+} from "./program-list";
+import { PICK_SETTLE_MS, ProgramPicker } from "./program-picker";
 import { mergeStoredConfig } from "./device-config";
 import { withStandardEnums } from "./standard-enums";
 import { EnumOption, supportedOptions } from "./enum-options";
@@ -52,6 +63,8 @@ interface AppApi {
   findMdnsAddress(haId: string): { address: string; via?: string } | null;
   flow: AppFlowCards;
 }
+
+const PICKER = "homeconnect_program_picker";
 
 const RUNNING_STATES = new Set(["Run", "DelayedStart", "Pause", "ActionRequired"]);
 
@@ -569,13 +582,6 @@ const NUMERIC_MIRRORS: Record<string, string> = {
   homeconnect_wash_temperature: "homeconnect_wash_temperature_celsius",
 };
 
-function prettify(segment: string): string {
-  return segment
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .replace(/([A-Za-z])(\d)/g, "$1 $2")
-    .trim();
-}
-
 // Optional: a driver leaves out the cards it doesn't declare.
 type TriggerDriver = Homey.Driver & {
   programFinishedTrigger?: Homey.FlowCardTriggerDevice;
@@ -624,6 +630,9 @@ export class ApplianceDevice extends Homey.Device {
   private reconnectAttempts = 0;
   private connectedAt = 0;
   private stopped = false;
+  private readonly programPicker = new ProgramPicker();
+  private pickerTimer: NodeJS.Timeout | null = null;
+  private pickerUpdate: Promise<void> = Promise.resolve();
   private readonly eventStates = new Map<string, unknown>();
   private readonly lastTriggeredValues = new Map<string, unknown>();
   private readonly reachability = new ReachabilityReporter<ConnectionReason>(
@@ -664,6 +673,7 @@ export class ApplianceDevice extends Homey.Device {
     }
 
     await this.syncCapabilities();
+    await this.syncProgramPicker();
     await this.syncDriverCapabilities(this.capabilitySyncFeatures);
     this.registerWritableCapabilities();
 
@@ -729,7 +739,10 @@ export class ApplianceDevice extends Homey.Device {
   protected async offerSupportedOptions(capability: string, featureName: string): Promise<void> {
     if (!this.hasCapability(capability)) return;
     const all = this.homey.manifest.capabilities[capability].values as EnumOption[];
-    const values = supportedOptions(all, this.findFeature(featureName));
+    await this.offerOptions(capability, supportedOptions(all, this.findFeature(featureName)));
+  }
+
+  private async offerOptions(capability: string, values: EnumOption[]): Promise<void> {
     // setCapabilityOptions is expensive.
     if (JSON.stringify(this.optionsOf(capability)) === JSON.stringify(values)) return;
     await this.setCapabilityOptions(capability, { values }).catch(this.error);
@@ -744,6 +757,78 @@ export class ApplianceDevice extends Homey.Device {
     }
   }
 
+  // Not in CAPABILITY_MAP: it follows from the programs, not from one feature.
+  private async syncProgramPicker(): Promise<void> {
+    const declared = (this.driver.manifest.capabilities ?? []).includes(PICKER);
+    const supported = declared && hasProgramPicker(this.capabilitySyncFeatures);
+    const has = this.hasCapability(PICKER);
+    if (supported && !has) await this.addCapability(PICKER).catch(this.error);
+    if (!supported && has) await this.removeCapability(PICKER).catch(this.error);
+
+    this.programPicker.favorites = (this.getStoreValue("favorites") as Favorites | null) ?? {};
+    await this.refreshProgramPicker();
+  }
+
+  private async observePrograms(values: Record<string, unknown>): Promise<void> {
+    const nameOf = (uid: number | null | undefined): string | null =>
+      uid == null ? null : (this.config.features?.[String(uid)]?.name ?? null);
+    if ("BSH.Common.Root.SelectedProgram" in values) {
+      this.programPicker.reportSelected(nameOf(this.client?.selectedProgramUid));
+    }
+    if ("BSH.Common.Option.BaseProgram" in values) {
+      this.programPicker.reportBase(nameOf(this.client?.baseProgramUid));
+    }
+    const favorites = updateFavorites(this.programPicker.favorites, values);
+    if (favorites !== this.programPicker.favorites) {
+      this.programPicker.favorites = favorites;
+      await this.setStoreValue("favorites", favorites).catch(this.error);
+    }
+    await this.refreshProgramPicker();
+  }
+
+  // Serialized: overlapping value reports must not write an older list last.
+  private refreshProgramPicker(): Promise<void> {
+    this.pickerUpdate = this.pickerUpdate.then(() => this.showProgramPicker()).catch(this.error);
+    return this.pickerUpdate;
+  }
+
+  private async showProgramPicker(): Promise<void> {
+    if (!this.hasCapability(PICKER)) return;
+    const shown = (this.getCapabilityValue(PICKER) as string | null) ?? null;
+    const view = this.programPicker.view(
+      programFeatures(this.capabilitySyncFeatures),
+      shown,
+      Date.now(),
+    );
+    await this.offerOptions(PICKER, view.values);
+    if (view.value !== undefined && view.value !== this.getCapabilityValue(PICKER)) {
+      await this.setCapabilityValue(PICKER, view.value as never);
+    }
+  }
+
+  private async pickProgram(programName: string): Promise<void> {
+    this.programPicker.pick(programName, Date.now());
+    try {
+      await this.requestSelection(programName);
+    } catch (err) {
+      this.programPicker.forgetPick();
+      void this.refreshProgramPicker();
+      throw err;
+    }
+    // Show what the appliance really has in case it never confirms the choice.
+    this.clearPickerTimer();
+    this.pickerTimer = this.homey.setTimeout(() => {
+      void this.refreshProgramPicker();
+    }, PICK_SETTLE_MS);
+  }
+
+  private clearPickerTimer(): void {
+    if (this.pickerTimer) {
+      this.homey.clearTimeout(this.pickerTimer);
+      this.pickerTimer = null;
+    }
+  }
+
   // For capabilities outside CAPABILITY_MAP; runs before the first values arrive.
   protected async syncDriverCapabilities(_features: Record<string, FeatureDescriptor>): Promise<void> {}
 
@@ -753,6 +838,11 @@ export class ApplianceDevice extends Homey.Device {
   }
 
   private registerWritableCapabilities(): void {
+    if (this.hasCapability(PICKER)) {
+      this.registerCapabilityListener(PICKER, async (value: unknown) => {
+        await this.pickProgram(String(value));
+      });
+    }
     const writable = new Set(
       Object.values(CAPABILITY_MAP)
         .filter((entry) => entry.encode && this.hasCapability(entry.capability))
@@ -942,6 +1032,7 @@ export class ApplianceDevice extends Homey.Device {
     }
     if (wasRunning && !this.isProgramRunning()) await this.applyIdleValues();
     this.reconcileDerivedState();
+    await this.observePrograms(values);
     await this.onValuesApplied(values);
   }
 
@@ -1109,14 +1200,21 @@ export class ApplianceDevice extends Homey.Device {
     }
   }
 
-  listPrograms(query = ""): Array<{ name: string; id: string }> {
+  listPrograms(
+    query = "",
+    use: ProgramUse = "any",
+  ): Array<{ name: string; description: string; id: string }> {
     const q = query.trim().toLowerCase();
-    return Object.values(this.config.features ?? {})
-      .map((f) => f.name)
-      .filter((name): name is string => typeof name === "string" && name.includes(".Program."))
-      .map((name) => ({ name: prettify(name.split(".").pop() as string), id: name }))
-      .filter((p) => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q))
-      .sort((a, b) => a.name.localeCompare(b.name));
+    const language = this.homey.i18n.getLanguage() as Language;
+    const { favorites } = this.programPicker;
+    const names = offeredPrograms(programFeatures(this.config.features ?? {}), favorites, use);
+    return programChoices(names, favorites)
+      .map(({ id, title, category }) => ({
+        name: title[language] ?? title.en,
+        description: category[language] ?? category.en,
+        id,
+      }))
+      .filter((p) => !q || `${p.name} ${p.description} ${p.id}`.toLowerCase().includes(q));
   }
 
   async startProgram(
@@ -1143,8 +1241,10 @@ export class ApplianceDevice extends Homey.Device {
     if (programUid == null) {
       const selected = this.getCapabilityValue("homeconnect_selected_program");
       if (typeof selected === "string" && selected) {
-        const match = this.listPrograms().find((p) => p.id.split(".").pop() === selected);
-        if (match) programUid = this.findUid(match.id);
+        const match = programFeatures(this.config.features ?? {}).find(
+          (p) => p.name.split(".").pop() === selected,
+        );
+        if (match) programUid = this.findUid(match.name);
       }
     }
     if (programUid == null) {
@@ -1195,11 +1295,23 @@ export class ApplianceDevice extends Homey.Device {
   }
 
   async selectProgram(programName: string): Promise<void> {
+    // A Flow overrides a choice the picker is still waiting on.
+    this.programPicker.forgetPick();
+    await this.requestSelection(programName);
+  }
+
+  private async requestSelection(programName: string): Promise<void> {
     const programUid = this.findUid(programName);
     if (programUid == null) throw new Error(this.homey.__("device.error.unknown_program"));
     if (!this.client) throw new Error("not connected");
     this.log(`selectProgram ${programName} uid=${programUid}`);
-    await this.logFailure(`selectProgram ${programName}`, this.client.selectProgram(programUid, []));
+    const request = this.client.selectProgram(programUid, []);
+    try {
+      await this.logFailure(`selectProgram ${programName}`, request);
+    } catch (err) {
+      if (!(err instanceof ApplianceRejectedError)) throw err;
+      throw new Error(this.homey.__("device.error.program_refused"));
+    }
   }
 
   // A Flow shows the error only to the user; a diagnostics report needs it in the log too.
@@ -1403,6 +1515,7 @@ export class ApplianceDevice extends Homey.Device {
     this.reachability.stop();
     this.clearReconnect();
     this.clearValueRefresh();
+    this.clearPickerTimer();
     this.client?.close();
     this.client = null;
   }
@@ -1414,6 +1527,7 @@ export class ApplianceDevice extends Homey.Device {
     this.reachability.stop();
     this.clearReconnect();
     this.clearValueRefresh();
+    this.clearPickerTimer();
     this.client?.close();
     this.client = null;
   }

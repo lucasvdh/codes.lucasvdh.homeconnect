@@ -205,7 +205,7 @@ export abstract class ApplianceDriver extends Homey.Driver {
         }),
     );
     startProgram?.registerArgumentAutocompleteListener("program", async (query, args) =>
-      (args.device as ApplianceDevice).listPrograms(query),
+      (args.device as ApplianceDevice).listPrograms(query, "start"),
     );
 
     const startDelayed = action("start_program_delayed");
@@ -220,7 +220,7 @@ export abstract class ApplianceDriver extends Homey.Driver {
         }),
     );
     startDelayed?.registerArgumentAutocompleteListener("program", async (query, args) =>
-      (args.device as ApplianceDevice).listPrograms(query),
+      (args.device as ApplianceDevice).listPrograms(query, "start"),
     );
 
     action("start_selected_program")
@@ -234,7 +234,7 @@ export abstract class ApplianceDriver extends Homey.Driver {
         (args.device as ApplianceDevice).selectProgram(args.program.id),
     );
     selectProgram?.registerArgumentAutocompleteListener("program", async (query, args) =>
-      (args.device as ApplianceDevice).listPrograms(query),
+      (args.device as ApplianceDevice).listPrograms(query, "select"),
     );
 
     action("stop_program")

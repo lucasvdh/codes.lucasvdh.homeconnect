@@ -43,6 +43,7 @@ export class HomeConnectClient extends EventEmitter {
 
   // Raw, because the capability only holds the last name segment.
   selectedProgramUid: number | null = null;
+  baseProgramUid: number | null = null;
 
   address: string | null = null;
   // An HTTP 403 on the upgrade arrives as an error first, then as a close.
@@ -411,6 +412,9 @@ export class HomeConnectClient extends EventEmitter {
         const programName = features[String(value)]?.name;
         if (key === "BSH.Common.Root.SelectedProgram") {
           this.selectedProgramUid = programName ? Number(value) : null;
+        }
+        if (key === "BSH.Common.Option.BaseProgram") {
+          this.baseProgramUid = programName ? Number(value) : null;
         }
         out[key] = programName ? programName.split(".").pop() : null;
         continue;

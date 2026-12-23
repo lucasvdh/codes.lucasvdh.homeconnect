@@ -1,0 +1,13 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Program",
+    "nl": "Programma",
+    "de": "Programm"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capability/homeconnect_program.svg",
+  "values": []
+}

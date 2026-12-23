@@ -8,6 +8,7 @@
       "no_keys": "No local keys found for this appliance. Re-pair the app.",
       "unreachable": "Appliance is unreachable on the local network.",
       "unknown_program": "That program is not valid for this appliance.",
+      "program_refused": "The appliance refused this program. It may be switched off or busy, or this program can only be chosen on the appliance itself.",
       "remote_start_not_allowed": "Remote start is not enabled on the appliance. Enable it on the appliance first.",
       "feature_not_supported": "This appliance does not support that setting.",
       "feature_not_available": "That setting is not currently available on the appliance.",

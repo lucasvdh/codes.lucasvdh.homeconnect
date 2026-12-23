@@ -57,7 +57,9 @@ require.cache[require.resolve(path.join(BUILD, "home-connect-socket.js"))] = {
   },
 };
 
-const { HomeConnectClient } = require(path.join(BUILD, "home-connect-client.js"));
+const { ApplianceRejectedError, HomeConnectClient } = require(
+  path.join(BUILD, "home-connect-client.js"),
+);
 
 const frame = (msg) => Buffer.from(JSON.stringify(msg));
 const initialValues = (data = [{ edMsgID: 100 }]) =>
@@ -270,5 +272,42 @@ test("a refused write is reported with what was written", async () => {
   await client.setValue(539, 1);
   answerLastWrite({ code: 400 });
   assert.deepEqual(refused, [{ code: 400, data: [{ uid: 539, value: 1 }] }]);
+  client.close();
+});
+
+test("the selected and base program are kept by uid, a refused select is told apart", async () => {
+  const client = new HomeConnectClient({
+    features: {
+      257: { name: "BSH.Common.Root.SelectedProgram" },
+      32773: { name: "BSH.Common.Option.BaseProgram" },
+      32828: { name: "BSH.Common.Program.Favorite.001" },
+      8196: { name: "Dishcare.Dishwasher.Program.Eco50" },
+    },
+  });
+  await client.connect();
+  const ws = sockets.at(-1);
+  ws.emit("message", initialValues());
+  ws.emit("message", servicesResponse());
+  ws.emit(
+    "message",
+    frame({
+      sID: 7,
+      msgID: 2,
+      resource: "/ro/values",
+      version: 1,
+      action: "NOTIFY",
+      data: [
+        { uid: 257, value: 32828 },
+        { uid: 32773, value: 8196 },
+      ],
+    }),
+  );
+  assert.equal(client.selectedProgramUid, 32828);
+  assert.equal(client.baseProgramUid, 8196);
+
+  const refused = client.selectProgram(8196);
+  const request = ws.sent.at(-1);
+  ws.emit("message", frame({ ...request, action: "RESPONSE", data: [], code: 526 }));
+  await assert.rejects(refused, ApplianceRejectedError);
   client.close();
 });

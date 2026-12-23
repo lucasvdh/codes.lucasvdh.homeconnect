@@ -11,6 +11,7 @@
     "homeconnect_door_state",
     "homeconnect_program",
     "homeconnect_selected_program",
+    "homeconnect_program_picker",
     "homeconnect_program_progress",
     "homeconnect_remaining_time",
     "homeconnect_remaining_time_display",

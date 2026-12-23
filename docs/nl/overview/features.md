@@ -27,7 +27,7 @@ Ovens, vaatwassers, wasmachines, drogers, was-droogcombinaties, koffiemachines e
 - Vervolgprogramma's zoals warmhouden na het bakken, en programma's die het apparaat niet op afstand kan uitvoeren, staan ook niet in de keuzelijst.
 - Programmanamen komen van het apparaat en zijn in het Engels.
 
-Weigert het apparaat een programma, dan springt de keuzelijst terug en krijg je een foutmelding. Sommige ovens accepteren een verwarmingsstand alleen samen met de standaardtemperatuur en -duur. Stond je oven al in Homey, log dan één keer opnieuw in bij de app-instellingen en herstart de app, zodat Homey die waarden kent.
+Weigert het apparaat een programma, dan springt de keuzelijst terug en krijg je een foutmelding. Sommige ovens accepteren een verwarmingsstand alleen samen met de standaardtemperatuur en -duur. Stond je oven al in Homey, druk dan in de app-instellingen op **Apparaten verversen** en herstart de app één keer, zodat Homey die waarden kent. Heb je met een `devices.json` gekoppeld, dan is die knop grijs: log dan één keer in met je browser via **Opnieuw koppelen**.
 
 De afzuigkap heeft een eigen moduskeuze. Kookplaten en koelkasten hebben geen programma's om te kiezen.
 

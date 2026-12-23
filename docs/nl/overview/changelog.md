@@ -4,6 +4,10 @@ description: Wat er per versie veranderd is
 
 # Wijzigingen
 
+## 1.7.0
+
+Nieuwe apparaten: kookplaten, warmhoudlades, koelkasten, vriezers en was-droogcombinaties. Kies een programma op het apparaat zelf, met je favorieten bovenaan. Afzuigkappen: de ventilatorstand wijzigen en uitzetten zou nu op meer modellen moeten werken. Een verbinding die stilletjes wegvalt wordt binnen een minuut opgemerkt en hersteld. Nieuw zijn energie- en waterverbruik voor apparaten die dat bijhouden, magnetronvermogen, de binnenverlichting, de kleur van de sfeerverlichting van een afzuigkap, en Flow-kaarten voor onderhoud en voor al je apparaten tegelijk. Alledaagse meldingen tellen niet meer als probleem. Veel hiervan is nieuw, laat weten hoe het werkt.
+
 ## 1.6.0
 
 Nieuw: kookplaten, met per kookzone een tegel met de stand, en Flows voor koken gestart of gestopt, een zone die verandert en oververhitting. Ondersteuning voor kookplaten is nieuw, laat weten hoe het werkt. Ook nieuw zijn Flow-kaarten voor al je apparaten tegelijk: er is iets mis met een apparaat, een apparaat heeft onderhoud nodig, en een apparaat is niet meer bereikbaar (na 5 minuten) of weer bereikbaar.

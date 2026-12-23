@@ -16,6 +16,19 @@ Elk apparaat toont alleen de opties die het model zelf meldt. Ontbreekt er iets,
 
 De meeste types hebben ook deurstatus, kinderslot, uitgesteld starten en de actie **Start het geselecteerde programma**: stel alles in op het apparaat en laat een Flow bepalen wanneer het start, bijvoorbeeld als stroom goedkoop is.
 
+## Een programma kiezen
+
+Ovens, vaatwassers, wasmachines, drogers, koffiemachines en warmhoudlades hebben een keuzelijst **Programma** op het apparaat. Een programma kiezen selecteert het op het apparaat, maar **start** het niet. Start het op het apparaat of, behalve bij koffiemachines, met de actie **Start het geselecteerde programma**. De keuzelijst volgt ook wat je op het apparaat selecteert.
+
+- Favorieten die je op het apparaat hebt opgeslagen staan bovenaan, met de naam die je ze gaf.
+- Ovens hebben honderden automatische recepten. Die staan niet in de keuzelijst, zodat die bruikbaar blijft. Je vindt ze door te typen in het programmaveld van een Flow-kaart. Een recept dat je op het apparaat selecteert zie je wel in de keuzelijst.
+- Vervolgprogramma's zoals warmhouden na het bakken, en programma's die het apparaat niet op afstand kan uitvoeren, staan ook niet in de keuzelijst.
+- Programmanamen komen van het apparaat en zijn in het Engels.
+
+Weigert het apparaat een programma, dan springt de keuzelijst terug en krijg je een foutmelding. Sommige ovens accepteren een verwarmingsstand niet vanuit Homey zonder instellingen. Kies die dan op het apparaat, of gebruik de actie **Start een programma** met een temperatuur.
+
+De afzuigkap heeft een eigen moduskeuze. Kookplaten en koelkasten hebben geen programma's om te kiezen.
+
 ## Flows voor alle apparaten
 
 Deze kaarten horen niet bij één apparaat. Kies een apparaat, of **Elk apparaat** zodat één Flow ze allemaal afvangt.

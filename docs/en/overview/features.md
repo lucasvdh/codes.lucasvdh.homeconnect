@@ -16,6 +16,19 @@ Each appliance only shows the options its model reports. If something is missing
 
 Most types also have door state, child lock, delayed start, and the **Start the selected program** action: set everything up on the appliance and let a Flow decide when it starts, for example when energy is cheap.
 
+## Choosing a program
+
+Ovens, dishwashers, washing machines, tumble dryers, coffee machines and warming drawers have a **Program** picker on the device. Picking a program selects it on the appliance, it does **not** start it. Start it on the appliance or, except on coffee machines, with the **Start the selected program** action. The picker also follows what you select on the appliance.
+
+- Favorites you saved on the appliance are listed first, under the name you gave them.
+- Ovens have hundreds of automatic recipes. These are not in the picker, to keep it usable. You can find them by typing in the program field of a Flow card. A recipe you select on the appliance does show in the picker.
+- Follow-up programs such as keeping warm after baking, and programs the appliance can't run remotely, are not in the picker either.
+- Program names come from the appliance and are in English.
+
+If the appliance refuses a program, the picker goes back and you see an error. Some ovens don't accept a heating mode from Homey without settings. Choose it on the appliance in that case, or use the **Start a program** action with a temperature.
+
+The extractor hood has its own mode picker. Hobs and fridges have no programs to choose.
+
 ## Flows for all appliances
 
 These cards aren't tied to one appliance. Pick a specific appliance, or **Any appliance** so one Flow covers them all.

@@ -1305,7 +1305,9 @@ export class ApplianceDevice extends Homey.Device {
     if (programUid == null) throw new Error(this.homey.__("device.error.unknown_program"));
     if (!this.client) throw new Error("not connected");
     this.log(`selectProgram ${programName} uid=${programUid}`);
-    const request = this.client.selectProgram(programUid, []);
+    const defaults = this.config.features?.[String(programUid)]?.selectOptions ?? {};
+    const options = Object.entries(defaults).map(([uid, value]) => ({ uid: Number(uid), value }));
+    const request = this.client.selectProgram(programUid, options);
     try {
       await this.logFailure(`selectProgram ${programName}`, request);
     } catch (err) {

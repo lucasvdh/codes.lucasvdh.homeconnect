@@ -57,6 +57,32 @@ function rootElement(doc: PNode[], tag: string): PNode {
   return root;
 }
 
+function parseDefault(value: string | undefined): number | boolean | undefined {
+  if (value === "true" || value === "false") return value === "true";
+  return value?.trim() && Number.isFinite(Number(value)) ? Number(value) : undefined;
+}
+
+// With fullOptionSet an oven refuses a heating mode selected without its default options (526).
+function addSelectOptions(nodes: PNode[], features: Record<string, FeatureDescriptor>): void {
+  for (const node of nodes) {
+    if (tagOf(node) !== "program") {
+      addSelectOptions(childrenOf(node), features);
+      continue;
+    }
+    const options: Record<string, number | boolean> = {};
+    for (const option of childrenOf(node)) {
+      const attrs = attrsOf(option);
+      if (tagOf(option) !== "option" || attrs.access?.toLowerCase() !== "readwrite") continue;
+      if (attrs.available === "false") continue;
+      const uid = String(parseInt(attrs.refUID, 16));
+      const value = parseDefault(attrs.default ?? (features[uid]?.default as string | undefined));
+      if (value !== undefined) options[uid] = value;
+    }
+    const program = features[String(parseInt(attrsOf(node).uid, 16))];
+    if (program && Object.keys(options).length > 0) program.selectOptions = options;
+  }
+}
+
 // The file names in the ZIP are prefixed with the haId, so they're matched by suffix.
 export function parseIddfZip(zipData: Uint8Array): ParsedIddf {
   const files = unzipSync(zipData);
@@ -150,6 +176,9 @@ export function parseIddfXml(
   for (const topLevel of ddChildren) {
     walk(childrenOf(topLevel));
   }
+
+  const selector = findChild(ddRoot, "selectedProgram");
+  if (selector && attrsOf(selector).fullOptionSet === "true") addSelectOptions(ddChildren, features);
 
   const descEl = findChild(ddRoot, "description");
   const description: Partial<DeviceDescription> = {};

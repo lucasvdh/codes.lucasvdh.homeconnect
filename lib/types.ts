@@ -39,6 +39,8 @@ export interface FeatureDescriptor {
   values?: Record<string, string>;
   min?: string;
   max?: string;
+  /** Programs only: option uid -> value to send along when selecting it. */
+  selectOptions?: Record<string, number | boolean>;
   [attr: string]: unknown;
 }
 

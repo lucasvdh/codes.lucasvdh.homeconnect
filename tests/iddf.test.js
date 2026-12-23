@@ -45,6 +45,26 @@ test("an enum subset takes its names from the enum it is part of", () => {
   assert.deepEqual(features["512"].values, { 0: "Open", 1: "Closed" });
 });
 
+const OVEN_PROGRAMS = `
+  <programGroup uid="0003"><program uid="2010" available="true">
+    <option refUID="1400" access="readWrite" available="true" default="160"/>
+    <option refUID="0224" access="readWrite" available="true"/>
+    <option refUID="1403" access="readWrite" available="true" default="false"/>
+    <option refUID="1405" access="readWrite" available="true"/>
+    <option refUID="0210" access="read" available="true" default="0"/>
+  </program></programGroup>
+  <optionList uid="0002"><option uid="0224" access="readWrite" default="60"/></optionList>`;
+
+test("a program carries its default options when the appliance wants the full set", () => {
+  const parse = (fullOptionSet) =>
+    parseIddfXml(
+      FEATURE_MAPPING,
+      `<device><selectedProgram uid="0101" fullOptionSet="${fullOptionSet}"/>${OVEN_PROGRAMS}</device>`,
+    ).features["8208"];
+  assert.deepEqual(parse(true).selectOptions, { 5120: 160, 548: 60, 5123: false });
+  assert.equal("selectOptions" in parse(false), false);
+});
+
 test("a uid the feature mapping doesn't name gets a placeholder name", () => {
   const { features } = parseIddfXml(FEATURE_MAPPING, DEVICE_DESCRIPTION);
   assert.equal(features["4096"].name, "uid:4096");

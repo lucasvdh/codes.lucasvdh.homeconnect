@@ -112,8 +112,7 @@ export abstract class ApplianceDriver extends Homey.Driver {
         device.getCapabilityValue("homeconnect_operation_state") === "Run",
     );
     cond("is_finished")?.registerRunListener(
-      async ({ device }: { device: Homey.Device }) =>
-        device.getCapabilityValue("homeconnect_operation_state") === "Finished",
+      async ({ device }: { device: ApplianceDevice }) => device.isProgramFinished(),
     );
     cond("is_paused")?.registerRunListener(
       async ({ device }: { device: Homey.Device }) =>

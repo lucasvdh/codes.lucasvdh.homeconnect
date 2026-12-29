@@ -15,6 +15,7 @@ import {
   programFeatures,
   updateFavorites,
 } from "./program-list";
+import { ProgramFinishTracker, isFinishEvent } from "./program-finish";
 import { PICK_SETTLE_MS, ProgramPicker } from "./program-picker";
 import { mergeStoredConfig } from "./device-config";
 import { withStandardEnums } from "./standard-enums";
@@ -648,6 +649,7 @@ export class ApplianceDevice extends Homey.Device {
   private pickerTimer: NodeJS.Timeout | null = null;
   private pickerUpdate: Promise<void> = Promise.resolve();
   private readonly eventStates = new Map<string, unknown>();
+  private readonly programFinish = new ProgramFinishTracker();
   private readonly changes = new ChangeTracker();
   private readonly reachability = new ReachabilityReporter<ConnectionReason>(
     (reachable, reason) => this.app.flow.reachabilityChanged(this, reachable, reason),
@@ -1003,6 +1005,8 @@ export class ApplianceDevice extends Homey.Device {
 
   private async applyValues(values: Record<string, unknown>): Promise<void> {
     const wasRunning = this.isProgramRunning();
+    // The first values after a start can hold the finish event of an earlier program.
+    const finishEventsCount = this.programFinish.hasState();
     for (const [name, raw] of stateFirst(values)) {
       // Some dishwashers report the program roots as "001"; BaseProgram has the readable name.
       if (name === "BSH.Common.Option.BaseProgram" && typeof raw === "string" && raw.trim()) {
@@ -1031,7 +1035,10 @@ export class ApplianceDevice extends Homey.Device {
       }
 
       if (name.includes(".Event.")) {
-        this.handleEvent(name, raw);
+        const isNew = this.handleEvent(name, raw);
+        if (isNew && finishEventsCount && isFinishEvent(name) && this.programFinish.onFinishEvent()) {
+          this.fireProgramFinished();
+        }
         continue;
       }
 
@@ -1058,6 +1065,9 @@ export class ApplianceDevice extends Homey.Device {
 
       const feature = this.findFeature(name);
       const value = mapping.decode(raw, feature);
+      // Before the unchanged check: after a restart Homey still has the last state.
+      const finished =
+        mapping.capability === "homeconnect_operation_state" && this.programFinish.onState(String(value));
       if (value === this.getCapabilityValue(mapping.capability)) continue;
 
       try {
@@ -1067,6 +1077,7 @@ export class ApplianceDevice extends Homey.Device {
         continue;
       }
       this.fireTriggers(mapping.capability, value);
+      if (finished) this.fireProgramFinished();
       if (Object.values(DERIVED_CAPABILITIES).includes(mapping.capability)) {
         await this.updateDerivedCapabilities();
       }
@@ -1099,15 +1110,16 @@ export class ApplianceDevice extends Homey.Device {
   protected async onValuesApplied(_values: Record<string, unknown>): Promise<void> {}
 
   // Fires on the edge to "Present" and acknowledges, or the appliance keeps re-sending it.
-  private handleEvent(featureName: string, raw: unknown): void {
+  // Returns whether this was that edge.
+  private handleEvent(featureName: string, raw: unknown): boolean {
     const previous = this.eventStates.get(featureName);
     this.eventStates.set(featureName, raw);
-    if (raw !== "Present" || previous === "Present") return;
+    if (raw !== "Present" || previous === "Present") return false;
     const driver = this.driver as TriggerDriver;
     const spec = this.eventMap()[featureName];
     if (spec && "ignore" in spec) {
       this.log(`[event] ${featureName} ignored`);
-      return;
+      return true;
     }
     const code = featureName.split(".").pop() ?? featureName;
     const alert = spec ? spec.alert : "problem";
@@ -1124,6 +1136,18 @@ export class ApplianceDevice extends Homey.Device {
       driver.errorOccurredTrigger.trigger(this, { error_code: code }, {}).catch(this.error);
     }
     this.acknowledgeEvent();
+    return true;
+  }
+
+  private fireProgramFinished(): void {
+    (this.driver as TriggerDriver).programFinishedTrigger?.trigger(this, {}, {}).catch(this.error);
+  }
+
+  isProgramFinished(): boolean {
+    return (
+      this.getCapabilityValue("homeconnect_operation_state") === "Finished" ||
+      this.programFinish.isFinished()
+    );
   }
 
   private acknowledgeEvent(): void {
@@ -1143,9 +1167,6 @@ export class ApplianceDevice extends Homey.Device {
       driver.operationStateChangedTrigger
         ?.trigger(this, { operation_state: String(value) }, {})
         .catch(this.error);
-      if (value === "Finished") {
-        driver.programFinishedTrigger?.trigger(this, {}, {}).catch(this.error);
-      }
       if (value === "Run") {
         driver.programStartedTrigger?.trigger(this, {}, {}).catch(this.error);
       }

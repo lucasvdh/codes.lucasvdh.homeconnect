@@ -4,6 +4,10 @@ description: Wat er per versie veranderd is
 
 # Wijzigingen
 
+## 1.8.0
+
+Een droogprogramma telt nu als klaar zodra het drogen stopt, in plaats van tot twee uur later als de kreukbescherming afloopt. Koken met de braadsensor van de kookplaat telt nu ook als koken, en de zone toont de temperatuur. Nieuwe Flow-kaarten: SpeedPerfect en EcoPerfect instellen op wasmachines en was-droogcombinaties, de droger moet worden gereinigd, en onderhoud aan een apparaat is gedaan, bijvoorbeeld om een taak af te vinken. Laat weten hoe dit bij jou werkt.
+
 ## 1.7.1
 
 Koelkasten, vriezers en warmhoudlades hebben nu een echte foto.

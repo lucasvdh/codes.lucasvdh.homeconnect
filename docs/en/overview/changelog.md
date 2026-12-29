@@ -4,6 +4,10 @@ description: What changed in each version
 
 # Changelog
 
+## 1.8.0
+
+A dryer program now counts as finished when drying ends, instead of up to two hours later when wrinkle guard stops. Cooking with the hob's frying sensor now counts as cooking, and the zone shows its temperature. New Flow cards: set SpeedPerfect and EcoPerfect on washing machines and washer dryers, the dryer needs cleaning, and maintenance on an appliance is done, for example to tick off a task. Please report how these work for you.
+
 ## 1.7.1
 
 Fridges, freezers and warming drawers now have a proper photo.

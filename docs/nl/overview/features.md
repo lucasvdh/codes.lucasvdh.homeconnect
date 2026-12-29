@@ -55,7 +55,7 @@ Programmafase, verwacht energie- en waterverbruik, halve belading, stil programm
 
 ## Wasmachine
 
-Wastemperatuur en centrifugetoerental (ook als getal voor vergelijkingen in Flows), programmafase, verwacht energie- en waterverbruik, i-Dos, voorwas, extra spoelen, minder strijken, weken en spoelstop. Triggers voor i-Dos bijna leeg, AquaStop en **De trommel moet worden gereinigd**. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om temperatuur, toerental en i-Dos-dosering in te stellen.
+Wastemperatuur en centrifugetoerental (ook als getal voor vergelijkingen in Flows), programmafase, verwacht energie- en waterverbruik, i-Dos, voorwas, extra spoelen, minder strijken, weken en spoelstop. Triggers voor i-Dos bijna leeg, AquaStop en **De trommel moet worden gereinigd**. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om temperatuur, toerental, i-Dos-dosering, SpeedPerfect en EcoPerfect in te stellen.
 
 ## Wasdroger
 

@@ -996,6 +996,54 @@
           }
         }
       ]
+    },
+    {
+      "id": "washer_set_speed_perfect",
+      "title": {
+        "en": "Set SpeedPerfect",
+        "nl": "Stel SpeedPerfect in",
+        "de": "SpeedPerfect einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set SpeedPerfect to [[enabled]]",
+        "nl": "Zet SpeedPerfect op [[enabled]]",
+        "de": "SpeedPerfect auf [[enabled]] setzen"
+      },
+      "args": [
+        {
+          "name": "enabled",
+          "type": "checkbox",
+          "title": {
+            "en": "Enabled",
+            "nl": "Ingeschakeld",
+            "de": "Aktiviert"
+          }
+        }
+      ]
+    },
+    {
+      "id": "washer_set_eco_perfect",
+      "title": {
+        "en": "Set EcoPerfect",
+        "nl": "Stel EcoPerfect in",
+        "de": "EcoPerfect einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set EcoPerfect to [[enabled]]",
+        "nl": "Zet EcoPerfect op [[enabled]]",
+        "de": "EcoPerfect auf [[enabled]] setzen"
+      },
+      "args": [
+        {
+          "name": "enabled",
+          "type": "checkbox",
+          "title": {
+            "en": "Enabled",
+            "nl": "Ingeschakeld",
+            "de": "Aktiviert"
+          }
+        }
+      ]
     }
   ]
 }

@@ -55,7 +55,7 @@ Program phase, energy and water forecast, half load, silence, extra dry, hygiene
 
 ## Washing machine
 
-Wash temperature and spin speed (also as plain numbers for Flow comparisons), program phase, energy and water forecast, i-Dos, prewash, rinse plus, less ironing, soak and rinse hold. Triggers for i-Dos low, AquaStop and **The drum needs cleaning**. Actions to start, select, pause, resume or delay a program and to set temperature, spin speed and i-Dos dosing.
+Wash temperature and spin speed (also as plain numbers for Flow comparisons), program phase, energy and water forecast, i-Dos, prewash, rinse plus, less ironing, soak and rinse hold. Triggers for i-Dos low, AquaStop and **The drum needs cleaning**. Actions to start, select, pause, resume or delay a program and to set temperature, spin speed, i-Dos dosing, SpeedPerfect and EcoPerfect.
 
 ## Tumble dryer
 

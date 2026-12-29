@@ -59,7 +59,7 @@ Wash temperature and spin speed (also as plain numbers for Flow comparisons), pr
 
 ## Tumble dryer
 
-Drying target, wrinkle guard, gentle drying and process phase. Triggers for **The lint filter needs cleaning** and **The condensate container is full**. Actions to start, select, pause, resume or delay a program and to set the drying target.
+Drying target, wrinkle guard, gentle drying and process phase. Triggers for **The lint filter needs cleaning**, **The condensate container is full** and **The dryer needs cleaning**. A program counts as finished when drying ends, even if wrinkle guard keeps the drum turning. Actions to start, select, pause, resume or delay a program and to set the drying target.
 
 ## Washer dryer
 

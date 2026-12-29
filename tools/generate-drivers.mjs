@@ -1261,6 +1261,19 @@ const DRYER_EVENT_TRIGGERS = [
       de: "Der Kondenswasserbehälter ist voll",
     },
   },
+  {
+    id: "dryer_machine_care_reminder",
+    title: {
+      en: "The dryer needs cleaning",
+      nl: "De droger moet worden gereinigd",
+      de: "Der Trockner muss gereinigt werden",
+    },
+    hint: {
+      en: "Asks for a care program or for cleaning the self-cleaning unit. The lint filter has its own card.",
+      nl: "Vraagt om een onderhoudsprogramma of om het reinigen van de zelfreinigingsunit. Het pluizenfilter heeft een eigen kaart.",
+      de: "Fordert ein Pflegeprogramm oder das Reinigen der Selbstreinigungseinheit an. Das Flusensieb hat eine eigene Karte.",
+    },
+  },
 ];
 
 const DRYER_ACTIONS = [

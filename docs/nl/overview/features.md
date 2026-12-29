@@ -59,7 +59,7 @@ Wastemperatuur en centrifugetoerental (ook als getal voor vergelijkingen in Flow
 
 ## Wasdroger
 
-Droogdoel, kreukbescherming, voorzichtig drogen en procesfase. Triggers voor **Het pluizenfilter moet worden gereinigd** en **Het condenswaterreservoir is vol**. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om het droogdoel in te stellen.
+Droogdoel, kreukbescherming, voorzichtig drogen en procesfase. Triggers voor **Het pluizenfilter moet worden gereinigd**, **Het condenswaterreservoir is vol** en **De droger moet worden gereinigd**. Een programma telt als klaar zodra het drogen stopt, ook als de kreukbescherming de trommel nog laat draaien. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om het droogdoel in te stellen.
 
 ## Was-droogcombinatie
 

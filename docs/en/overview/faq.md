@@ -44,6 +44,6 @@ Check that **Remote start** is enabled on the appliance. On some models you have
 ## How do I report a problem?
 
 1. In the Homey app, open Home Connect (Local) and choose **Create diagnostics report**. Do this right after the problem happens.
-2. Post the report ID, a screenshot of the appliance's card in the app settings and what you did, in the [forum topic](https://community.homey.app/t/155077) or as a [GitHub issue](https://github.com/lucasvdh/codes.lucasvdh.homeconnect/issues).
+2. Post the report ID, a screenshot of the appliance's card in the app settings and what you did, in the [forum topic](https://community.homey.app/t/163189) or as a [GitHub issue](https://github.com/lucasvdh/codes.lucasvdh.homeconnect/issues).
 
 Never share your `devices.json` or the `key` and `iv` values in it.

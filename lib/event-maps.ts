@@ -214,6 +214,8 @@ const washer: Record<string, EventSpec> = {
 
 const lintFilter: EventTriggerSpec = { triggerKey: "lintFilterFull", alert: "maintenance" };
 
+const dryerCare: EventTriggerSpec = { triggerKey: "machineCareReminder", alert: "maintenance" };
+
 const dryer: Record<string, EventSpec> = {
   "LaundryCare.Dryer.Event.LintFilterFull": lintFilter,
   "LaundryCare.Dryer.Event.DryerSelfCleaning.CleanLintFilter": lintFilter,
@@ -222,11 +224,9 @@ const dryer: Record<string, EventSpec> = {
     triggerKey: "condensateContainerFull",
     alert: "maintenance",
   },
-  ...maintenanceOnly("LaundryCare.Dryer.Event.", [
-    "DryerSelfCleaning.CleanSelfCleaningModule",
-    "Maintenance.Remind",
-    "RefresherContainerEmpty",
-  ]),
+  "LaundryCare.Dryer.Event.DryerSelfCleaning.CleanSelfCleaningModule": dryerCare,
+  "LaundryCare.Dryer.Event.Maintenance.Remind": dryerCare,
+  ...maintenanceOnly("LaundryCare.Dryer.Event.", ["RefresherContainerEmpty"]),
   ...ignored("LaundryCare.Dryer.Event.", [
     "ConnectedDry.DontDry",
     "ConnectedDry.DontDrySilk",

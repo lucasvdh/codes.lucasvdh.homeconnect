@@ -47,8 +47,17 @@ export function availableZones(features: Record<string, FeatureDescriptor>): str
 
 export interface ZoneReading {
   power?: string;
+  frying?: string;
   state?: string;
 }
+
+const READING_FIELDS: Record<string, keyof ZoneReading | undefined> = {
+  PowerLevel: "power",
+  FryingSensorLevel: "frying",
+  State: "state",
+};
+
+const isSet = (level?: string): level is string => level != null && level !== "Off";
 
 // Returns the zones that changed.
 export function applyZoneValues(
@@ -59,17 +68,18 @@ export function applyZoneValues(
   if (values[POWER_STATE] === "Off") {
     // A hob switched off at its main switch may not report every zone as Off.
     for (const [zone, reading] of readings) {
-      if (reading.power !== "Off") changed.add(zone);
+      if (zoneIsOn(reading)) changed.add(zone);
       reading.power = "Off";
+      reading.frying = "Off";
     }
   }
   for (const [name, raw] of Object.entries(values)) {
     const parsed = parseZoneFeature(name);
     if (!parsed || typeof raw !== "string") continue;
-    if (parsed.key !== "PowerLevel" && parsed.key !== "State") continue;
+    const field = READING_FIELDS[parsed.key];
+    if (!field) continue;
     const reading = readings.get(parsed.zone) ?? {};
-    if (parsed.key === "PowerLevel") reading.power = raw;
-    else reading.state = raw;
+    reading[field] = raw;
     readings.set(parsed.zone, reading);
     changed.add(parsed.zone);
   }
@@ -78,14 +88,15 @@ export function applyZoneValues(
 
 // Must match the values in homeconnect_hob_zone.json.
 export function zoneDisplay(reading: ZoneReading): string {
-  const power = reading.power ?? "Off";
-  if (power !== "Off") return power;
+  // A zone on the frying sensor holds a temperature and has no power level.
+  if (isSet(reading.frying)) return reading.frying;
+  if (isSet(reading.power)) return reading.power;
   // "ResiduelHeat" is how the appliance spells it.
   return reading.state === "ResiduelHeat" ? "ResidualHeat" : "Off";
 }
 
 export function zoneIsOn(reading: ZoneReading): boolean {
-  return reading.power != null && reading.power !== "Off";
+  return isSet(reading.power) || isSet(reading.frying);
 }
 
 // Joined flex zones have no tile but still count.

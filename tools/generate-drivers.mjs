@@ -1158,6 +1158,26 @@ const WASHER_ACTIONS = [
       { name: "enabled", type: "checkbox", title: { en: "Enabled", nl: "Ingeschakeld" } },
     ],
   },
+  {
+    id: "washer_set_speed_perfect",
+    title: { en: "Set SpeedPerfect", nl: "Stel SpeedPerfect in", de: "SpeedPerfect einstellen" },
+    titleFormatted: {
+      en: "Set SpeedPerfect to [[enabled]]",
+      nl: "Zet SpeedPerfect op [[enabled]]",
+      de: "SpeedPerfect auf [[enabled]] setzen",
+    },
+    args: [{ name: "enabled", type: "checkbox", title: { en: "Enabled", nl: "Ingeschakeld" } }],
+  },
+  {
+    id: "washer_set_eco_perfect",
+    title: { en: "Set EcoPerfect", nl: "Stel EcoPerfect in", de: "EcoPerfect einstellen" },
+    titleFormatted: {
+      en: "Set EcoPerfect to [[enabled]]",
+      nl: "Zet EcoPerfect op [[enabled]]",
+      de: "EcoPerfect auf [[enabled]] setzen",
+    },
+    args: [{ name: "enabled", type: "checkbox", title: { en: "Enabled", nl: "Ingeschakeld" } }],
+  },
 ];
 
 const DRYING_TARGET_VALUES = [
@@ -1239,6 +1259,19 @@ const DRYER_EVENT_TRIGGERS = [
       en: "The condensate container is full",
       nl: "Het condenswaterreservoir is vol",
       de: "Der Kondenswasserbehälter ist voll",
+    },
+  },
+  {
+    id: "dryer_machine_care_reminder",
+    title: {
+      en: "The dryer needs cleaning",
+      nl: "De droger moet worden gereinigd",
+      de: "Der Trockner muss gereinigt werden",
+    },
+    hint: {
+      en: "Asks for a care program or for cleaning the self-cleaning unit. The lint filter has its own card.",
+      nl: "Vraagt om een onderhoudsprogramma of om het reinigen van de zelfreinigingsunit. Het pluizenfilter heeft een eigen kaart.",
+      de: "Fordert ein Pflegeprogramm oder das Reinigen der Selbstreinigungseinheit an. Das Flusensieb hat eine eigene Karte.",
     },
   },
 ];
@@ -1617,9 +1650,9 @@ const HOB_TRIGGERS = [
     highlight: true,
     title: { en: "Cooking started", nl: "Koken is begonnen", de: "Kochvorgang gestartet" },
     hint: {
-      en: "Triggers when the first zone is switched on.",
-      nl: "Wordt geactiveerd wanneer de eerste zone aangaat.",
-      de: "Wird ausgelöst, wenn die erste Kochzone eingeschaltet wird.",
+      en: "Triggers when the first zone is switched on, also with the frying sensor.",
+      nl: "Wordt geactiveerd wanneer de eerste zone aangaat, ook met de braadsensor.",
+      de: "Wird ausgelöst, wenn die erste Kochzone eingeschaltet wird, auch mit dem Bratsensor.",
     },
   },
   {

@@ -1,6 +1,7 @@
 import Homey from "homey";
 
 import type { ApplianceDevice } from "./appliance-device";
+import { Perfect, perfectWrite } from "./perfect-option";
 
 /** The cards washing machines and washer dryers share, as `<prefix>_<id>`. */
 export function registerWasherCards(flow: Homey.Driver["homey"]["flow"], prefix: string): void {
@@ -25,6 +26,22 @@ export function registerWasherCards(flow: Homey.Driver["homey"]["flow"], prefix:
         enabled,
       ),
   );
+
+  const setPerfect = (id: string, option: Perfect): void => {
+    action(id).registerRunListener(
+      async ({ device, enabled }: { device: Homey.Device; enabled: boolean }) => {
+        const write = perfectWrite(option, enabled, {
+          has: (capability) => device.hasCapability(capability),
+          varioPerfect: device.getCapabilityValue("homeconnect_vario_perfect"),
+        });
+        if (write) {
+          await (device as ApplianceDevice).setMappedCapabilityValue(write.capability, write.value);
+        }
+      },
+    );
+  };
+  setPerfect("set_speed_perfect", "SpeedPerfect");
+  setPerfect("set_eco_perfect", "EcoPerfect");
 
   cond("idos_is_active").registerRunListener(
     async ({ device, dispenser }: { device: Homey.Device; dispenser: string }) =>

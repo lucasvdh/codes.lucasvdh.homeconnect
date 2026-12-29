@@ -43,6 +43,7 @@ Deze kaarten horen niet bij één apparaat. Kies een apparaat, of **Elk apparaat
 
 - **Er is iets mis met een apparaat:** storingen en veiligheidsmeldingen zoals Aqua-Stop, lage waterdruk of oververhitting, met het probleem als token.
 - **Een apparaat heeft onderhoud nodig:** bijvullen, filters en schoonmaken, zoals zout, glansspoelmiddel, een vetfilter, koolstoffilter of pluizenfilter, de trommel reinigen, een waterreservoir of ontkalken.
+- **Onderhoud aan een apparaat is gedaan:** het apparaat heeft de melding ingetrokken, bijvoorbeeld nadat je het zout hebt bijgevuld. De kaart heeft dezelfde token `code` als de kaart hierboven, zodat je een taak op een lijst kunt afvinken.
 - **Een apparaat is niet meer bereikbaar** en **is weer bereikbaar:** pas na 5 minuten, dus een korte onderbreking telt niet mee.
 
 ## Oven
@@ -55,11 +56,11 @@ Programmafase, verwacht energie- en waterverbruik, halve belading, stil programm
 
 ## Wasmachine
 
-Wastemperatuur en centrifugetoerental (ook als getal voor vergelijkingen in Flows), programmafase, verwacht energie- en waterverbruik, i-Dos, voorwas, extra spoelen, minder strijken, weken en spoelstop. Triggers voor i-Dos bijna leeg, AquaStop en **De trommel moet worden gereinigd**. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om temperatuur, toerental en i-Dos-dosering in te stellen.
+Wastemperatuur en centrifugetoerental (ook als getal voor vergelijkingen in Flows), programmafase, verwacht energie- en waterverbruik, i-Dos, voorwas, extra spoelen, minder strijken, weken en spoelstop. Triggers voor i-Dos bijna leeg, AquaStop en **De trommel moet worden gereinigd**. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om temperatuur, toerental, i-Dos-dosering, SpeedPerfect en EcoPerfect in te stellen.
 
 ## Wasdroger
 
-Droogdoel, kreukbescherming, voorzichtig drogen en procesfase. Triggers voor **Het pluizenfilter moet worden gereinigd** en **Het condenswaterreservoir is vol**. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om het droogdoel in te stellen.
+Droogdoel, kreukbescherming, voorzichtig drogen en procesfase. Triggers voor **Het pluizenfilter moet worden gereinigd**, **Het condenswaterreservoir is vol** en **De droger moet worden gereinigd**. Een programma telt als klaar zodra het drogen stopt, ook als de kreukbescherming de trommel nog laat draaien. Acties om een programma te starten, te selecteren, te pauzeren, te hervatten of uitgesteld te starten en om het droogdoel in te stellen.
 
 ## Was-droogcombinatie
 
@@ -79,7 +80,7 @@ Ondersteuning voor afzuigkappen is nieuw en gebouwd op basis van de Home Connect
 
 ## Kookplaat
 
-De kookzones zijn niet op afstand te bedienen. Per kookzone een tegel met de stand (ook warmhouden, boost en restwarmte), plus het aantal zones in gebruik, kinderslot en aan/uit. Triggers voor koken begonnen of gestopt (eerste zone aan, laatste zone uit), een zone gewijzigd, oververhitting, een zone die de tijdslimiet bereikt en de braadsensor die op temperatuur is. Kookplaten met ingebouwde afzuiging hebben ook de triggers voor het koolstoffilter. Condities voor de kookplaat of een bepaalde zone in gebruik, en acties om de kookplaat uit te zetten of het kinderslot in te stellen.
+De kookzones zijn niet op afstand te bedienen. Per kookzone een tegel met de stand (ook warmhouden, boost, restwarmte en de temperatuur van de braadsensor), plus het aantal zones in gebruik, kinderslot en aan/uit. Triggers voor koken begonnen of gestopt (eerste zone aan, laatste zone uit), een zone gewijzigd, oververhitting, een zone die de tijdslimiet bereikt en de braadsensor die op temperatuur is. Kookplaten met ingebouwde afzuiging hebben ook de triggers voor het koolstoffilter. Condities voor de kookplaat of een bepaalde zone in gebruik, en acties om de kookplaat uit te zetten of het kinderslot in te stellen.
 
 Daarnaast zijn er de kaarten voor bedrijfsstatus, lokale bediening, fouten en software-updates. Gewone meldingen van de kookplaat, zoals een zonetimer of de kookwekker die afloopt, tellen niet als fout.
 

@@ -106,6 +106,7 @@ test("ovens with and without Cavity.001 use the same triggers", () => {
 test("maintenance events fire a maintenance alert and their card", () => {
   const cases = [
     ["dryer", "LaundryCare.Dryer.Event.LintFilterFull", "lintFilterFull"],
+    ["dryer", "LaundryCare.Dryer.Event.DryerSelfCleaning.CleanSelfCleaningModule", "machineCareReminder"],
     ["washer", "LaundryCare.Washer.Event.DrumCleanReminder", "drumCleanReminder"],
     ["hood", "Cooking.Common.Event.Hood.CarbonFilterMaxSaturationReached", "carbonFilterSaturated"],
     ["hood", "Cooking.Hood.Event.LongLifeCarbonFilterSaturationNearlyReached", "carbonFilterNearlySaturated"],

@@ -3,7 +3,7 @@ import type { EventSpec } from "./appliance-device";
 const ignore: EventSpec = { ignore: true };
 
 // Everyday notifications any appliance can send. Unmapped events count as a problem, so these
-// are listed for every driver; program_finished already fires from the operation state.
+// are listed for every driver; program_finished fires from ProgramFinishTracker.
 export const COMMON_EVENTS: Record<string, EventSpec> = {
   "BSH.Common.Event.ProgramFinished": ignore,
   "BSH.Common.Event.ProgramAborted": ignore,

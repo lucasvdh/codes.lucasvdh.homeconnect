@@ -56,5 +56,10 @@
     "en": "Fridges, freezers and warming drawers now have a proper photo.",
     "nl": "Koelkasten, vriezers en warmhoudlades hebben nu een echte foto.",
     "de": "Kühlschränke, Gefrierschränke und Wärmeschubladen haben jetzt ein richtiges Foto."
+  },
+  "1.8.0": {
+    "en": "A dryer program now counts as finished when drying ends, instead of up to two hours later when wrinkle guard stops. Cooking with the hob's frying sensor now counts as cooking, and the zone shows its temperature. New Flow cards: set SpeedPerfect and EcoPerfect on washing machines and washer dryers, the dryer needs cleaning, and maintenance on an appliance is done, for example to tick off a task. Please report how these work for you.",
+    "nl": "Een droogprogramma telt nu als klaar zodra het drogen stopt, in plaats van tot twee uur later als de kreukbescherming afloopt. Koken met de braadsensor van de kookplaat telt nu ook als koken, en de zone toont de temperatuur. Nieuwe Flow-kaarten: SpeedPerfect en EcoPerfect instellen op wasmachines en was-droogcombinaties, de droger moet worden gereinigd, en onderhoud aan een apparaat is gedaan, bijvoorbeeld om een taak af te vinken. Laat weten hoe dit bij jou werkt.",
+    "de": "Ein Trockenprogramm gilt jetzt als beendet, sobald das Trocknen endet, statt erst bis zu zwei Stunden später, wenn der Knitterschutz endet. Kochen mit dem Bratsensor des Kochfelds zählt jetzt als Kochen, und die Kochzone zeigt ihre Temperatur. Neue Flow-Karten: SpeedPerfect und EcoPerfect bei Waschmaschinen und Waschtrocknern einstellen, der Trockner muss gereinigt werden, und Wartung an einem Gerät ist erledigt, zum Beispiel um eine Aufgabe abzuhaken. Bitte gib Rückmeldung, wie das bei dir funktioniert."
   }
 }

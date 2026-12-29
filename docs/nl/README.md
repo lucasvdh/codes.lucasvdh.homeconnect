@@ -21,6 +21,6 @@ Dit is een onafhankelijke community-app, niet gelieerd aan of goedgekeurd door B
 
 - [Installeren via de Homey App Store](https://homey.app/a/codes.lucasvdh.homeconnect)
 - [Testversie](https://homey.app/a/codes.lucasvdh.homeconnect/test/)
-- [Topic op het community-forum](https://community.homey.app/t/155077)
+- [Topic op het community-forum](https://community.homey.app/t/163189)
 - [Broncode op GitHub](https://github.com/lucasvdh/codes.lucasvdh.homeconnect)
 - [Een probleem melden](https://github.com/lucasvdh/codes.lucasvdh.homeconnect/issues)

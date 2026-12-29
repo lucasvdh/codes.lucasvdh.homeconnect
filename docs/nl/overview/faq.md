@@ -44,6 +44,6 @@ Controleer of **Op afstand starten** op het apparaat is ingeschakeld. Bij sommig
 ## Hoe meld ik een probleem?
 
 1. Open Home Connect (Lokaal) in de Homey-app en kies **Diagnoserapport maken**. Doe dat direct nadat het probleem optreedt.
-2. Plaats het rapport-ID, een screenshot van de kaart van het apparaat in de app-instellingen en wat je deed in het [forumtopic](https://community.homey.app/t/155077) of als [GitHub-issue](https://github.com/lucasvdh/codes.lucasvdh.homeconnect/issues).
+2. Plaats het rapport-ID, een screenshot van de kaart van het apparaat in de app-instellingen en wat je deed in het [forumtopic](https://community.homey.app/t/163189) of als [GitHub-issue](https://github.com/lucasvdh/codes.lucasvdh.homeconnect/issues).
 
 Deel nooit je `devices.json` of de waarden van `key` en `iv` daarin.

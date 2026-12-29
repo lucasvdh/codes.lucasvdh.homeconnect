@@ -1617,9 +1617,9 @@ const HOB_TRIGGERS = [
     highlight: true,
     title: { en: "Cooking started", nl: "Koken is begonnen", de: "Kochvorgang gestartet" },
     hint: {
-      en: "Triggers when the first zone is switched on.",
-      nl: "Wordt geactiveerd wanneer de eerste zone aangaat.",
-      de: "Wird ausgelöst, wenn die erste Kochzone eingeschaltet wird.",
+      en: "Triggers when the first zone is switched on, also with the frying sensor.",
+      nl: "Wordt geactiveerd wanneer de eerste zone aangaat, ook met de braadsensor.",
+      de: "Wird ausgelöst, wenn die erste Kochzone eingeschaltet wird, auch mit dem Bratsensor.",
     },
   },
   {

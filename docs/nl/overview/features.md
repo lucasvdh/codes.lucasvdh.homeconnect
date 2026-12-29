@@ -79,7 +79,7 @@ Ondersteuning voor afzuigkappen is nieuw en gebouwd op basis van de Home Connect
 
 ## Kookplaat
 
-De kookzones zijn niet op afstand te bedienen. Per kookzone een tegel met de stand (ook warmhouden, boost en restwarmte), plus het aantal zones in gebruik, kinderslot en aan/uit. Triggers voor koken begonnen of gestopt (eerste zone aan, laatste zone uit), een zone gewijzigd, oververhitting, een zone die de tijdslimiet bereikt en de braadsensor die op temperatuur is. Kookplaten met ingebouwde afzuiging hebben ook de triggers voor het koolstoffilter. Condities voor de kookplaat of een bepaalde zone in gebruik, en acties om de kookplaat uit te zetten of het kinderslot in te stellen.
+De kookzones zijn niet op afstand te bedienen. Per kookzone een tegel met de stand (ook warmhouden, boost, restwarmte en de temperatuur van de braadsensor), plus het aantal zones in gebruik, kinderslot en aan/uit. Triggers voor koken begonnen of gestopt (eerste zone aan, laatste zone uit), een zone gewijzigd, oververhitting, een zone die de tijdslimiet bereikt en de braadsensor die op temperatuur is. Kookplaten met ingebouwde afzuiging hebben ook de triggers voor het koolstoffilter. Condities voor de kookplaat of een bepaalde zone in gebruik, en acties om de kookplaat uit te zetten of het kinderslot in te stellen.
 
 Daarnaast zijn er de kaarten voor bedrijfsstatus, lokale bediening, fouten en software-updates. Gewone meldingen van de kookplaat, zoals een zonetimer of de kookwekker die afloopt, tellen niet als fout.
 

@@ -84,6 +84,25 @@ test("keep warm and boost count as on, residual heat does not", () => {
   assert.equal(zoneIsOn({ state: "Active" }), false);
 });
 
+test("a zone on the frying sensor counts as on and shows its temperature", () => {
+  const readings = new Map();
+  const changed = applyZoneValues(readings, {
+    "Cooking.Hob.Status.Zone.300.PowerLevel": "Off",
+    "Cooking.Hob.Status.Zone.300.FryingSensorLevel": "180dC",
+  });
+  assert.deepEqual(changed, ["300"]);
+  assert.equal(activeZoneCount(readings), 1);
+  assert.equal(zoneDisplay(readings.get("300")), "180dC");
+  applyZoneValues(readings, { "BSH.Common.Setting.PowerState": "Off" });
+  assert.equal(activeZoneCount(readings), 0);
+});
+
+test("every frying sensor level is a value of the zone tile", () => {
+  const { values } = require("../.homeycompose/capabilities/homeconnect_hob_zone.json");
+  const ids = new Set(values.map((value) => value.id));
+  for (const level of [70, 80, 90, 100, 110, 120, 140, 160, 180, 200, 220]) assert.ok(ids.has(`${level}dC`));
+});
+
 test("cooking starts with the first zone and stops with the last", () => {
   assert.equal(cookingEdge(0, 1), "started");
   assert.equal(cookingEdge(1, 2), null);

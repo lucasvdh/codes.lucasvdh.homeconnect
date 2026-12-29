@@ -79,7 +79,7 @@ Hood support is new and built from the Home Connect documentation. Please report
 
 ## Hob
 
-The cooking zones can't be controlled remotely. A tile per cooking zone shows its level (including keep warm, boost and residual heat), plus the number of zones in use, child lock and on/off. Triggers for cooking started or stopped (first zone on, last zone off), a zone changed, overheating, a zone reaching its time limit and the frying sensor reaching its temperature. Hobs with a built-in extractor also have the carbon filter triggers. Conditions for the hob or a specific zone being in use, and actions to switch the hob off or set the child lock.
+The cooking zones can't be controlled remotely. A tile per cooking zone shows its level (including keep warm, boost, residual heat and the frying sensor temperature), plus the number of zones in use, child lock and on/off. Triggers for cooking started or stopped (first zone on, last zone off), a zone changed, overheating, a zone reaching its time limit and the frying sensor reaching its temperature. Hobs with a built-in extractor also have the carbon filter triggers. Conditions for the hob or a specific zone being in use, and actions to switch the hob off or set the child lock.
 
 It also gets the operation state, local control, error and software update cards. Everyday hob notifications such as a zone timer or the minute minder running out don't count as errors.
 

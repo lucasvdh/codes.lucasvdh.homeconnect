@@ -1,0 +1,92 @@
+{
+  "id": "appliance_maintenance_resolved",
+  "title": {
+    "en": "Maintenance on an appliance is done",
+    "nl": "Onderhoud aan een apparaat is gedaan",
+    "de": "Wartung an einem Gerät ist erledigt"
+  },
+  "titleFormatted": {
+    "en": "Maintenance on [[appliance]] is done",
+    "nl": "Onderhoud aan [[appliance]] is gedaan",
+    "de": "Wartung an [[appliance]] ist erledigt"
+  },
+  "hint": {
+    "en": "When the appliance clears a maintenance message, for example after refilling salt. The code is the same as on the card for maintenance needed.",
+    "nl": "Als het apparaat een onderhoudsmelding intrekt, bijvoorbeeld nadat het zout is bijgevuld. De code is gelijk aan die van de kaart voor nodig onderhoud.",
+    "de": "Wenn das Gerät eine Wartungsmeldung zurücknimmt, etwa nach dem Nachfüllen von Salz. Der Code ist derselbe wie bei der Karte für nötige Wartung."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "appliance",
+      "title": {
+        "en": "Appliance",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "placeholder": {
+        "en": "Any appliance",
+        "nl": "Elk apparaat",
+        "de": "Jedes Gerät"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "appliance",
+      "type": "string",
+      "title": {
+        "en": "Appliance",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "example": {
+        "en": "Dishwasher",
+        "nl": "Vaatwasser",
+        "de": "Geschirrspüler"
+      }
+    },
+    {
+      "name": "appliance_type",
+      "type": "string",
+      "title": {
+        "en": "Type",
+        "nl": "Type",
+        "de": "Typ"
+      },
+      "example": {
+        "en": "Dishwasher",
+        "nl": "Vaatwasser",
+        "de": "Geschirrspüler"
+      }
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "nl": "Melding",
+        "de": "Meldung"
+      },
+      "example": {
+        "en": "Salt is running low",
+        "nl": "Het zout raakt op",
+        "de": "Das Salz geht zur Neige"
+      }
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "title": {
+        "en": "Code",
+        "nl": "Code",
+        "de": "Code"
+      },
+      "example": {
+        "en": "SaltNearlyEmpty",
+        "nl": "SaltNearlyEmpty",
+        "de": "SaltNearlyEmpty"
+      }
+    }
+  ]
+}

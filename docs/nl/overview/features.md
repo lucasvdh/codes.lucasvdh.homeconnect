@@ -43,6 +43,7 @@ Deze kaarten horen niet bij één apparaat. Kies een apparaat, of **Elk apparaat
 
 - **Er is iets mis met een apparaat:** storingen en veiligheidsmeldingen zoals Aqua-Stop, lage waterdruk of oververhitting, met het probleem als token.
 - **Een apparaat heeft onderhoud nodig:** bijvullen, filters en schoonmaken, zoals zout, glansspoelmiddel, een vetfilter, koolstoffilter of pluizenfilter, de trommel reinigen, een waterreservoir of ontkalken.
+- **Onderhoud aan een apparaat is gedaan:** het apparaat heeft de melding ingetrokken, bijvoorbeeld nadat je het zout hebt bijgevuld. De kaart heeft dezelfde token `code` als de kaart hierboven, zodat je een taak op een lijst kunt afvinken.
 - **Een apparaat is niet meer bereikbaar** en **is weer bereikbaar:** pas na 5 minuten, dus een korte onderbreking telt niet mee.
 
 ## Oven

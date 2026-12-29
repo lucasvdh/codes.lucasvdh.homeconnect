@@ -17,18 +17,28 @@ interface ApplianceState {
 export class AppFlowCards {
   private readonly problem: Homey.FlowCardTrigger;
   private readonly maintenance: Homey.FlowCardTrigger;
+  private readonly resolved: Homey.FlowCardTrigger;
   private readonly unreachable: Homey.FlowCardTrigger;
   private readonly reachable: Homey.FlowCardTrigger;
 
   constructor(private readonly homey: Homey.App["homey"]) {
     this.problem = this.applianceTrigger("appliance_problem");
     this.maintenance = this.applianceTrigger("appliance_maintenance");
+    this.resolved = this.applianceTrigger("appliance_maintenance_resolved");
     this.unreachable = this.applianceTrigger("appliance_unreachable");
     this.reachable = this.applianceTrigger("appliance_reachable");
   }
 
   alert(kind: AlertKind, device: Homey.Device, code: string): void {
     const card = kind === "problem" ? this.problem : this.maintenance;
+    this.fireAlert(card, device, code);
+  }
+
+  maintenanceResolved(device: Homey.Device, code: string): void {
+    this.fireAlert(this.resolved, device, code);
+  }
+
+  private fireAlert(card: Homey.FlowCardTrigger, device: Homey.Device, code: string): void {
     const tokens = { ...this.applianceTokens(device), message: this.alertMessage(code), code };
     card.trigger(tokens, this.stateFor(device)).catch(device.error);
   }

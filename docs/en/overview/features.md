@@ -43,6 +43,7 @@ These cards aren't tied to one appliance. Pick a specific appliance, or **Any ap
 
 - **Something is wrong with an appliance:** errors and safety alerts such as an Aqua-Stop, low water pressure or overheating, with the problem as a token.
 - **An appliance needs maintenance:** refills, filters and cleaning, such as salt, rinse aid, a grease, carbon or lint filter, drum cleaning, a water tank or descaling.
+- **Maintenance on an appliance is done:** the appliance cleared its message, for example after you refilled the salt. It has the same `code` token as the card above, so you can tick off a task on a list.
 - **An appliance became unreachable** and **is reachable again:** only after 5 minutes, so a short drop doesn't count.
 
 ## Oven
